@@ -1,0 +1,5 @@
+csat_band,accounts,churned,churn_rate_pct
+High CSAT (4.0+),99,21,21.21
+Medium CSAT (3.0-3.99),40,8,20.0
+Low CSAT (<3.0),15,3,20.0
+No Support Tickets,46,8,17.39

@@ -1,0 +1,85 @@
+order_id,raw_date,country,raw_qty,raw_price,source_file,exception_reason
+INV-1244,2026-03-14,India,1,USD 350.00,apac_sales.csv,Duplicate Order ID
+INV-1245,05-17-2026,Singapore,,USD 240.00,apac_sales.csv,Invalid or Missing Qty
+INV-1268,10-01-2026,India,-1,120.00,apac_sales.csv,Invalid or Missing Qty
+INV-1270,23/10/2026,Australia,1,$120.00,apac_sales.csv,Duplicate Order ID
+INV-1272,2026-02-11,India,-1,240.00,apac_sales.csv,Invalid or Missing Qty
+INV-1273,2026-04-18,India,,240.00,apac_sales.csv,Invalid or Missing Qty
+INV-1275,16/05/2026,India,,85.00,apac_sales.csv,Invalid or Missing Qty
+INV-1276,09-11-2026,India,-1,85.00,apac_sales.csv,Invalid or Missing Qty
+INV-1280,2026-07-08,India,5,$240.00,apac_sales.csv,Duplicate Order ID
+INV-1281,2026-07-27,Australia,2,85.00,apac_sales.csv,Duplicate Order ID
+INV-1283,22/05/2026,India,5,240.00,apac_sales.csv,Duplicate Order ID
+INV-1285,24/08/2026,India,,USD 85.00,apac_sales.csv,Invalid or Missing Qty
+INV-1287,2026-01-21,Australia,2,$85.00,apac_sales.csv,Duplicate Order ID
+INV-1293,10/10/2026,Singapore,-1,$240.00,apac_sales.csv,Invalid or Missing Qty
+INV-1299,2026-09-04,India,,USD 120.00,apac_sales.csv,Invalid or Missing Qty
+INV-1306,02-01-2026,Australia,,350.00,apac_sales.csv,Invalid or Missing Qty
+INV-1306,02-01-2026,Australia,,350.00,apac_sales.csv,Invalid or Missing Qty
+INV-1319,22/01/2026,India,1,$240.00,apac_sales.csv,Duplicate Order ID
+INV-1325,2026-06-05,India,,$240.00,apac_sales.csv,Invalid or Missing Qty
+INV-1326,2026-10-26,India,,350.00,apac_sales.csv,Invalid or Missing Qty
+INV-1333,07-26-2026,Australia,1,USD 350.00,apac_sales.csv,Duplicate Order ID
+INV-1335,03-03-2026,India,-1,USD 120.00,apac_sales.csv,Invalid or Missing Qty
+INV-1340,2026-11-28,India,-1,350.00,apac_sales.csv,Invalid or Missing Qty
+INV-1341,2026-05-28,India,-1,$350.00,apac_sales.csv,Invalid or Missing Qty
+INV-1347,05-13-2026,India,-1,240.00,apac_sales.csv,Invalid or Missing Qty
+INV-1350,2026-05-23,India,5,USD 240.00,apac_sales.csv,Duplicate Order ID
+INV-1355,21/02/2026,India,-1,120.00,apac_sales.csv,Invalid or Missing Qty
+INV-1363,2026-99-99,India,2,$240.00,apac_sales.csv,Invalid Order Date
+INV-1126,04-02-2026,UK,,350.00,europe_sales.csv,Invalid or Missing Qty
+INV-1133,02-13-2026,Germany,2,120.00,europe_sales.csv,Duplicate Order ID
+INV-1135,2026-11-21,UK,-1,240.00,europe_sales.csv,Invalid or Missing Qty
+INV-1144,2026-06-08,France,-1,$350.00,europe_sales.csv,Invalid or Missing Qty
+INV-1145,01-22-2026,Germany,,$85.00,europe_sales.csv,Invalid or Missing Qty
+INV-1149,24/08/2026,UK,,350.00,europe_sales.csv,Invalid or Missing Qty
+INV-1150,01-03-2026,UK,,$85.00,europe_sales.csv,Invalid or Missing Qty
+INV-1152,2026-05-05,UK,-1,120.00,europe_sales.csv,Invalid or Missing Qty
+INV-1157,2026-08-04,France,1,85.00,europe_sales.csv,Duplicate Order ID
+INV-1160,2026-05-18,UK,5,120.00,europe_sales.csv,Duplicate Order ID
+INV-1166,06-14-2026,Germany,,$85.00,europe_sales.csv,Invalid or Missing Qty
+INV-1172,2026-05-11,UK,2,350.00,europe_sales.csv,Duplicate Order ID
+INV-1173,15/01/2026,UK,,USD 85.00,europe_sales.csv,Invalid or Missing Qty
+INV-1182,2026-09-23,France,1,350.00,europe_sales.csv,Duplicate Order ID
+INV-1185,07-18-2026,Germany,,240.00,europe_sales.csv,Invalid or Missing Qty
+INV-1202,01-19-2026,UK,,USD 350.00,europe_sales.csv,Invalid or Missing Qty
+INV-1203,03-08-2026,UK,-1,350.00,europe_sales.csv,Invalid or Missing Qty
+INV-1207,07-16-2026,UK,1,USD 120.00,europe_sales.csv,Duplicate Order ID
+INV-1211,2026-10-07,Germany,,$85.00,europe_sales.csv,Invalid or Missing Qty
+INV-1221,2026-08-03,France,-1,USD 85.00,europe_sales.csv,Invalid or Missing Qty
+INV-1225,2026-05-01,UK,-1,240.00,europe_sales.csv,Invalid or Missing Qty
+INV-1229,25/05/2026,UK,-1,$350.00,europe_sales.csv,Invalid or Missing Qty
+INV-1231,08-12-2026,Germany,-1,120.00,europe_sales.csv,Invalid or Missing Qty
+INV-1231,08-12-2026,Germany,-1,120.00,europe_sales.csv,Invalid or Missing Qty
+INV-1234,2026-08-08,France,3,USD 85.00,europe_sales.csv,Duplicate Order ID
+INV-1235,16/05/2026,Germany,-1,240.00,europe_sales.csv,Invalid or Missing Qty
+INV-1236,2026-09-16,Germany,2,$350.00,europe_sales.csv,Duplicate Order ID
+INV-1240,23/03/2026,France,-1,240.00,europe_sales.csv,Invalid or Missing Qty
+INV-1242,2026-99-99,UK,2,$240.00,europe_sales.csv,Invalid Order Date
+INV-1005,02-04-2026,Canada,,120.00,north_america_sales.csv,Invalid or Missing Qty
+INV-1016,25/04/2026,USA,-1,350.00,north_america_sales.csv,Invalid or Missing Qty
+INV-1020,01-15-2026,Canada,2,350.00,north_america_sales.csv,Duplicate Order ID
+INV-1032,2026-07-08,USA,1,350.00,north_america_sales.csv,Duplicate Order ID
+INV-1037,09-11-2026,USA,,240.00,north_america_sales.csv,Invalid or Missing Qty
+INV-1037,09-11-2026,USA,,240.00,north_america_sales.csv,Invalid or Missing Qty
+INV-1041,2026-08-17,USA,,USD 350.00,north_america_sales.csv,Invalid or Missing Qty
+INV-1042,2026-06-15,USA,,85.00,north_america_sales.csv,Invalid or Missing Qty
+INV-1046,2026-10-15,USA,1,USD 350.00,north_america_sales.csv,Duplicate Order ID
+INV-1048,23/02/2026,Canada,1,350.00,north_america_sales.csv,Duplicate Order ID
+INV-1050,10-17-2026,Canada,-1,USD 85.00,north_america_sales.csv,Invalid or Missing Qty
+INV-1050,10-17-2026,Canada,-1,USD 85.00,north_america_sales.csv,Invalid or Missing Qty
+INV-1053,2026-09-20,USA,1,USD 240.00,north_america_sales.csv,Duplicate Order ID
+INV-1063,07-04-2026,Canada,3,$120.00,north_america_sales.csv,Duplicate Order ID
+INV-1067,11/08/2026,USA,-1,USD 350.00,north_america_sales.csv,Invalid or Missing Qty
+INV-1071,02/07/2026,USA,-1,$240.00,north_america_sales.csv,Invalid or Missing Qty
+INV-1079,17/05/2026,Canada,,85.00,north_america_sales.csv,Invalid or Missing Qty
+INV-1081,10-12-2026,Canada,2,USD 350.00,north_america_sales.csv,Duplicate Order ID
+INV-1082,11-26-2026,Canada,3,USD 240.00,north_america_sales.csv,Duplicate Order ID
+INV-1085,27/06/2026,Canada,,USD 240.00,north_america_sales.csv,Invalid or Missing Qty
+INV-1086,09/02/2026,USA,-1,$240.00,north_america_sales.csv,Invalid or Missing Qty
+INV-1091,10-01-2026,USA,,$120.00,north_america_sales.csv,Invalid or Missing Qty
+INV-1101,09/05/2026,USA,5,120.00,north_america_sales.csv,Duplicate Order ID
+INV-1108,2026-05-12,USA,2,$120.00,north_america_sales.csv,Duplicate Order ID
+INV-1117,2026-01-05,USA,1,USD 350.00,north_america_sales.csv,Duplicate Order ID
+INV-1120,10-05-2026,Canada,1,120.00,north_america_sales.csv,Duplicate Order ID
+INV-1121,2026-99-99,USA,2,$240.00,north_america_sales.csv,Invalid Order Date

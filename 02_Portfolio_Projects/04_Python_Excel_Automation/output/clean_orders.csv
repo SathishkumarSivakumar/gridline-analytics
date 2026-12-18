@@ -1,0 +1,313 @@
+order_id,order_date,order_month,country,product,quantity,unit_price_usd,discount_rate,gross_amount,net_amount,status,source_file
+INV-1243,2026-03-17,2026-03,Australia,Automation Pack,3,240.0,0.0,720.0,720.0,Paid,apac_sales.csv
+INV-1244,2026-03-14,2026-03,India,Executive Support,1,350.0,0.1,350.0,315.0,Paid,apac_sales.csv
+INV-1246,2026-06-02,2026-06,Singapore,Cloud Analytics Seat,1,120.0,0.0,120.0,120.0,Pending,apac_sales.csv
+INV-1247,2026-05-15,2026-05,Australia,Executive Support,1,350.0,0.1,350.0,315.0,Refunded,apac_sales.csv
+INV-1248,2026-03-14,2026-03,India,Automation Pack,1,240.0,0.05,240.0,228.0,Paid,apac_sales.csv
+INV-1249,2026-05-12,2026-05,India,BI Connector Pro,1,85.0,0.15,85.0,72.25,Paid,apac_sales.csv
+INV-1250,2026-09-20,2026-09,Singapore,Cloud Analytics Seat,1,120.0,0.05,120.0,114.0,Paid,apac_sales.csv
+INV-1251,2026-09-08,2026-09,India,BI Connector Pro,3,85.0,0.15,255.0,216.75,Paid,apac_sales.csv
+INV-1252,2026-10-15,2026-10,India,Automation Pack,3,240.0,0.0,720.0,720.0,Cancelled,apac_sales.csv
+INV-1253,2026-05-16,2026-05,India,BI Connector Pro,1,85.0,0.0,85.0,85.0,Pending,apac_sales.csv
+INV-1254,2026-10-06,2026-10,Australia,Automation Pack,2,240.0,0.0,480.0,480.0,Pending,apac_sales.csv
+INV-1255,2026-06-03,2026-06,Australia,BI Connector Pro,2,85.0,0.0,170.0,170.0,Paid,apac_sales.csv
+INV-1256,2026-01-06,2026-01,India,BI Connector Pro,2,85.0,0.0,170.0,170.0,Pending,apac_sales.csv
+INV-1257,2026-07-26,2026-07,Australia,Executive Support,1,350.0,0.0,350.0,350.0,Paid,apac_sales.csv
+INV-1258,2026-06-17,2026-06,India,Executive Support,1,350.0,0.05,350.0,332.5,Cancelled,apac_sales.csv
+INV-1259,2026-08-28,2026-08,Singapore,Executive Support,1,350.0,0.15,350.0,297.5,Paid,apac_sales.csv
+INV-1260,2026-01-08,2026-01,Australia,Executive Support,1,350.0,0.0,350.0,350.0,Refunded,apac_sales.csv
+INV-1261,2026-10-15,2026-10,India,BI Connector Pro,2,85.0,0.05,170.0,161.5,Paid,apac_sales.csv
+INV-1262,2026-09-20,2026-09,Australia,Cloud Analytics Seat,1,120.0,0.0,120.0,120.0,Paid,apac_sales.csv
+INV-1263,2026-10-25,2026-10,Singapore,Automation Pack,2,240.0,0.15,480.0,408.0,Paid,apac_sales.csv
+INV-1264,2026-03-14,2026-03,Australia,Cloud Analytics Seat,2,120.0,0.05,240.0,228.0,Cancelled,apac_sales.csv
+INV-1265,2026-11-21,2026-11,India,Automation Pack,1,240.0,0.05,240.0,228.0,Pending,apac_sales.csv
+INV-1266,2026-07-10,2026-07,India,BI Connector Pro,1,85.0,0.0,85.0,85.0,Paid,apac_sales.csv
+INV-1267,2026-08-02,2026-08,India,Automation Pack,1,240.0,0.15,240.0,204.0,Paid,apac_sales.csv
+INV-1269,2026-08-09,2026-08,India,Automation Pack,1,240.0,0.05,240.0,228.0,Paid,apac_sales.csv
+INV-1270,2026-10-23,2026-10,Australia,Cloud Analytics Seat,1,120.0,0.1,120.0,108.0,Paid,apac_sales.csv
+INV-1271,2026-04-04,2026-04,Australia,Automation Pack,2,240.0,0.15,480.0,408.0,Pending,apac_sales.csv
+INV-1274,2026-10-05,2026-10,Australia,Executive Support,3,350.0,0.0,1050.0,1050.0,Paid,apac_sales.csv
+INV-1277,2026-05-27,2026-05,India,BI Connector Pro,1,85.0,0.05,85.0,80.75,Cancelled,apac_sales.csv
+INV-1278,2026-09-13,2026-09,India,Automation Pack,1,240.0,0.05,240.0,228.0,Paid,apac_sales.csv
+INV-1279,2026-11-04,2026-11,India,BI Connector Pro,2,85.0,0.1,170.0,153.0,Paid,apac_sales.csv
+INV-1280,2026-07-08,2026-07,India,Automation Pack,5,240.0,0.05,1200.0,1140.0,Paid,apac_sales.csv
+INV-1281,2026-07-27,2026-07,Australia,BI Connector Pro,2,85.0,0.0,170.0,170.0,Paid,apac_sales.csv
+INV-1282,2026-03-23,2026-03,India,Automation Pack,1,240.0,0.05,240.0,228.0,Pending,apac_sales.csv
+INV-1283,2026-05-22,2026-05,India,Automation Pack,5,240.0,0.15,1200.0,1020.0,Paid,apac_sales.csv
+INV-1284,2026-08-08,2026-08,Australia,Automation Pack,5,240.0,0.1,1200.0,1080.0,Paid,apac_sales.csv
+INV-1286,2026-11-13,2026-11,India,Executive Support,1,350.0,0.0,350.0,350.0,Pending,apac_sales.csv
+INV-1287,2026-01-21,2026-01,Australia,BI Connector Pro,2,85.0,0.0,170.0,170.0,Cancelled,apac_sales.csv
+INV-1288,2026-05-22,2026-05,India,Executive Support,1,350.0,0.0,350.0,350.0,Paid,apac_sales.csv
+INV-1289,2026-02-19,2026-02,Singapore,Cloud Analytics Seat,2,120.0,0.15,240.0,204.0,Paid,apac_sales.csv
+INV-1290,2026-02-08,2026-02,India,Automation Pack,2,240.0,0.0,480.0,480.0,Paid,apac_sales.csv
+INV-1291,2026-11-10,2026-11,Australia,Executive Support,1,350.0,0.0,350.0,350.0,Refunded,apac_sales.csv
+INV-1292,2026-07-16,2026-07,India,Executive Support,1,350.0,0.15,350.0,297.5,Refunded,apac_sales.csv
+INV-1294,2026-05-11,2026-05,Australia,Automation Pack,2,240.0,0.15,480.0,408.0,Paid,apac_sales.csv
+INV-1295,2026-04-11,2026-04,India,Automation Pack,1,240.0,0.15,240.0,204.0,Paid,apac_sales.csv
+INV-1296,2026-05-17,2026-05,Singapore,Executive Support,3,350.0,0.1,1050.0,945.0,Refunded,apac_sales.csv
+INV-1297,2026-02-03,2026-02,India,Cloud Analytics Seat,1,120.0,0.1,120.0,108.0,Cancelled,apac_sales.csv
+INV-1298,2026-08-18,2026-08,Australia,Cloud Analytics Seat,3,120.0,0.1,360.0,324.0,Cancelled,apac_sales.csv
+INV-1300,2026-10-12,2026-10,Australia,Executive Support,1,350.0,0.1,350.0,315.0,Refunded,apac_sales.csv
+INV-1301,2026-06-08,2026-06,Singapore,Executive Support,3,350.0,0.1,1050.0,945.0,Cancelled,apac_sales.csv
+INV-1302,2026-01-12,2026-01,India,Executive Support,1,350.0,0.1,350.0,315.0,Paid,apac_sales.csv
+INV-1303,2026-05-03,2026-05,Singapore,Executive Support,3,350.0,0.0,1050.0,1050.0,Paid,apac_sales.csv
+INV-1304,2026-09-07,2026-09,India,BI Connector Pro,2,85.0,0.05,170.0,161.5,Paid,apac_sales.csv
+INV-1305,2026-01-18,2026-01,India,Automation Pack,1,240.0,0.15,240.0,204.0,Paid,apac_sales.csv
+INV-1307,2026-02-08,2026-02,India,Automation Pack,2,240.0,0.05,480.0,456.0,Refunded,apac_sales.csv
+INV-1308,2026-05-05,2026-05,Singapore,Automation Pack,1,240.0,0.05,240.0,228.0,Paid,apac_sales.csv
+INV-1309,2026-07-17,2026-07,Singapore,Automation Pack,1,240.0,0.0,240.0,240.0,Paid,apac_sales.csv
+INV-1310,2026-01-06,2026-01,Australia,Automation Pack,1,240.0,0.0,240.0,240.0,Paid,apac_sales.csv
+INV-1311,2026-02-23,2026-02,India,Cloud Analytics Seat,2,120.0,0.05,240.0,228.0,Paid,apac_sales.csv
+INV-1312,2026-11-23,2026-11,India,Executive Support,1,350.0,0.0,350.0,350.0,Refunded,apac_sales.csv
+INV-1313,2026-11-04,2026-11,Singapore,Cloud Analytics Seat,5,120.0,0.05,600.0,570.0,Cancelled,apac_sales.csv
+INV-1314,2026-07-07,2026-07,Singapore,Cloud Analytics Seat,1,120.0,0.05,120.0,114.0,Cancelled,apac_sales.csv
+INV-1315,2026-06-13,2026-06,Singapore,Automation Pack,2,240.0,0.0,480.0,480.0,Paid,apac_sales.csv
+INV-1316,2026-03-25,2026-03,Australia,BI Connector Pro,1,85.0,0.15,85.0,72.25,Pending,apac_sales.csv
+INV-1317,2026-07-17,2026-07,Singapore,Automation Pack,1,240.0,0.0,240.0,240.0,Pending,apac_sales.csv
+INV-1318,2026-01-11,2026-01,Australia,Automation Pack,1,240.0,0.0,240.0,240.0,Cancelled,apac_sales.csv
+INV-1319,2026-01-22,2026-01,India,Automation Pack,1,240.0,0.05,240.0,228.0,Refunded,apac_sales.csv
+INV-1320,2026-01-23,2026-01,India,BI Connector Pro,2,85.0,0.05,170.0,161.5,Pending,apac_sales.csv
+INV-1321,2026-09-12,2026-09,India,Automation Pack,5,240.0,0.15,1200.0,1020.0,Paid,apac_sales.csv
+INV-1322,2026-09-28,2026-09,India,Automation Pack,5,240.0,0.0,1200.0,1200.0,Paid,apac_sales.csv
+INV-1323,2026-04-26,2026-04,India,Automation Pack,3,240.0,0.1,720.0,648.0,Pending,apac_sales.csv
+INV-1324,2026-11-27,2026-11,Australia,Executive Support,1,350.0,0.1,350.0,315.0,Paid,apac_sales.csv
+INV-1327,2026-04-26,2026-04,India,Automation Pack,2,240.0,0.1,480.0,432.0,Refunded,apac_sales.csv
+INV-1328,2026-03-16,2026-03,India,Cloud Analytics Seat,5,120.0,0.0,600.0,600.0,Paid,apac_sales.csv
+INV-1329,2026-07-26,2026-07,Australia,Cloud Analytics Seat,1,120.0,0.0,120.0,120.0,Paid,apac_sales.csv
+INV-1330,2026-01-17,2026-01,India,Cloud Analytics Seat,1,120.0,0.05,120.0,114.0,Paid,apac_sales.csv
+INV-1331,2026-04-04,2026-04,Australia,Automation Pack,2,240.0,0.05,480.0,456.0,Pending,apac_sales.csv
+INV-1332,2026-04-12,2026-04,India,Cloud Analytics Seat,2,120.0,0.15,240.0,204.0,Pending,apac_sales.csv
+INV-1333,2026-07-26,2026-07,Australia,Executive Support,1,350.0,0.0,350.0,350.0,Paid,apac_sales.csv
+INV-1334,2026-07-16,2026-07,Australia,Executive Support,3,350.0,0.0,1050.0,1050.0,Pending,apac_sales.csv
+INV-1336,2026-03-02,2026-03,Singapore,Executive Support,5,350.0,0.0,1750.0,1750.0,Paid,apac_sales.csv
+INV-1337,2026-09-11,2026-09,India,BI Connector Pro,2,85.0,0.0,170.0,170.0,Pending,apac_sales.csv
+INV-1338,2026-04-12,2026-04,Australia,BI Connector Pro,2,85.0,0.0,170.0,170.0,Paid,apac_sales.csv
+INV-1339,2026-03-15,2026-03,India,BI Connector Pro,1,85.0,0.1,85.0,76.5,Paid,apac_sales.csv
+INV-1342,2026-02-27,2026-02,India,Executive Support,1,350.0,0.1,350.0,315.0,Paid,apac_sales.csv
+INV-1343,2026-04-25,2026-04,India,Executive Support,3,350.0,0.05,1050.0,997.5,Refunded,apac_sales.csv
+INV-1344,2026-02-11,2026-02,India,Cloud Analytics Seat,1,120.0,0.0,120.0,120.0,Paid,apac_sales.csv
+INV-1345,2026-03-17,2026-03,Singapore,Executive Support,2,350.0,0.0,700.0,700.0,Cancelled,apac_sales.csv
+INV-1346,2026-04-25,2026-04,India,Cloud Analytics Seat,1,120.0,0.0,120.0,120.0,Refunded,apac_sales.csv
+INV-1348,2026-05-03,2026-05,Singapore,Automation Pack,1,240.0,0.0,240.0,240.0,Paid,apac_sales.csv
+INV-1349,2026-10-24,2026-10,Singapore,BI Connector Pro,2,85.0,0.1,170.0,153.0,Paid,apac_sales.csv
+INV-1350,2026-05-23,2026-05,India,Automation Pack,5,240.0,0.1,1200.0,1080.0,Paid,apac_sales.csv
+INV-1351,2026-10-14,2026-10,India,Automation Pack,1,240.0,0.0,240.0,240.0,Pending,apac_sales.csv
+INV-1352,2026-01-08,2026-01,India,Automation Pack,2,240.0,0.15,480.0,408.0,Cancelled,apac_sales.csv
+INV-1353,2026-08-22,2026-08,Australia,BI Connector Pro,1,85.0,0.1,85.0,76.5,Refunded,apac_sales.csv
+INV-1354,2026-11-05,2026-11,Singapore,BI Connector Pro,1,85.0,0.05,85.0,80.75,Cancelled,apac_sales.csv
+INV-1356,2026-07-07,2026-07,Singapore,Executive Support,1,350.0,0.05,350.0,332.5,Refunded,apac_sales.csv
+INV-1357,2026-10-15,2026-10,India,Executive Support,3,350.0,0.1,1050.0,945.0,Pending,apac_sales.csv
+INV-1358,2026-06-16,2026-06,India,Automation Pack,1,240.0,0.1,240.0,216.0,Paid,apac_sales.csv
+INV-1359,2026-05-15,2026-05,Australia,Automation Pack,1,240.0,0.1,240.0,216.0,Refunded,apac_sales.csv
+INV-1360,2026-10-27,2026-10,Australia,BI Connector Pro,2,85.0,0.05,170.0,161.5,Paid,apac_sales.csv
+INV-1361,2026-09-05,2026-09,India,BI Connector Pro,2,85.0,0.05,170.0,161.5,Paid,apac_sales.csv
+INV-1362,2026-02-14,2026-02,Singapore,Executive Support,1,350.0,0.05,350.0,332.5,Refunded,apac_sales.csv
+INV-1122,2026-07-03,2026-07,UK,Automation Pack,1,240.0,0.1,240.0,216.0,Cancelled,europe_sales.csv
+INV-1123,2026-07-11,2026-07,UK,Cloud Analytics Seat,1,120.0,0.0,120.0,120.0,Paid,europe_sales.csv
+INV-1124,2026-08-02,2026-08,UK,Automation Pack,3,240.0,0.05,720.0,684.0,Paid,europe_sales.csv
+INV-1125,2026-03-22,2026-03,UK,Automation Pack,1,240.0,0.0,240.0,240.0,Paid,europe_sales.csv
+INV-1127,2026-05-05,2026-05,UK,Cloud Analytics Seat,2,120.0,0.1,240.0,216.0,Cancelled,europe_sales.csv
+INV-1128,2026-08-10,2026-08,Germany,BI Connector Pro,2,85.0,0.1,170.0,153.0,Cancelled,europe_sales.csv
+INV-1129,2026-02-12,2026-02,France,Automation Pack,5,240.0,0.05,1200.0,1140.0,Refunded,europe_sales.csv
+INV-1130,2026-10-13,2026-10,Germany,Automation Pack,1,240.0,0.0,240.0,240.0,Paid,europe_sales.csv
+INV-1131,2026-11-09,2026-11,UK,Automation Pack,1,240.0,0.15,240.0,204.0,Pending,europe_sales.csv
+INV-1132,2026-08-10,2026-08,UK,Executive Support,5,350.0,0.0,1750.0,1750.0,Cancelled,europe_sales.csv
+INV-1133,2026-02-13,2026-02,Germany,Cloud Analytics Seat,2,120.0,0.1,240.0,216.0,Cancelled,europe_sales.csv
+INV-1134,2026-03-13,2026-03,UK,Executive Support,1,350.0,0.1,350.0,315.0,Cancelled,europe_sales.csv
+INV-1136,2026-03-15,2026-03,France,Executive Support,2,350.0,0.1,700.0,630.0,Cancelled,europe_sales.csv
+INV-1137,2026-02-15,2026-02,UK,Cloud Analytics Seat,1,120.0,0.05,120.0,114.0,Cancelled,europe_sales.csv
+INV-1138,2026-01-09,2026-01,France,Automation Pack,3,240.0,0.1,720.0,648.0,Cancelled,europe_sales.csv
+INV-1139,2026-10-05,2026-10,UK,Cloud Analytics Seat,2,120.0,0.05,240.0,228.0,Pending,europe_sales.csv
+INV-1140,2026-09-16,2026-09,Germany,Automation Pack,1,240.0,0.15,240.0,204.0,Paid,europe_sales.csv
+INV-1141,2026-02-06,2026-02,France,Executive Support,2,350.0,0.05,700.0,665.0,Paid,europe_sales.csv
+INV-1142,2026-11-02,2026-11,France,Automation Pack,2,240.0,0.1,480.0,432.0,Paid,europe_sales.csv
+INV-1143,2026-07-24,2026-07,UK,BI Connector Pro,1,85.0,0.1,85.0,76.5,Paid,europe_sales.csv
+INV-1146,2026-10-27,2026-10,UK,BI Connector Pro,2,85.0,0.15,170.0,144.5,Paid,europe_sales.csv
+INV-1147,2026-04-25,2026-04,UK,Automation Pack,1,240.0,0.0,240.0,240.0,Cancelled,europe_sales.csv
+INV-1148,2026-04-12,2026-04,UK,BI Connector Pro,3,85.0,0.15,255.0,216.75,Paid,europe_sales.csv
+INV-1151,2026-09-19,2026-09,France,BI Connector Pro,1,85.0,0.15,85.0,72.25,Pending,europe_sales.csv
+INV-1153,2026-06-18,2026-06,France,BI Connector Pro,1,85.0,0.0,85.0,85.0,Paid,europe_sales.csv
+INV-1154,2026-03-07,2026-03,Germany,BI Connector Pro,5,85.0,0.05,425.0,403.75,Cancelled,europe_sales.csv
+INV-1155,2026-06-17,2026-06,UK,BI Connector Pro,1,85.0,0.0,85.0,85.0,Paid,europe_sales.csv
+INV-1156,2026-02-24,2026-02,Germany,Cloud Analytics Seat,2,120.0,0.0,240.0,240.0,Refunded,europe_sales.csv
+INV-1157,2026-08-04,2026-08,France,BI Connector Pro,1,85.0,0.15,85.0,72.25,Paid,europe_sales.csv
+INV-1158,2026-08-21,2026-08,Germany,Executive Support,1,350.0,0.0,350.0,350.0,Pending,europe_sales.csv
+INV-1159,2026-07-22,2026-07,UK,Automation Pack,1,240.0,0.05,240.0,228.0,Paid,europe_sales.csv
+INV-1160,2026-05-18,2026-05,UK,Cloud Analytics Seat,5,120.0,0.05,600.0,570.0,Refunded,europe_sales.csv
+INV-1161,2026-09-18,2026-09,UK,BI Connector Pro,3,85.0,0.15,255.0,216.75,Cancelled,europe_sales.csv
+INV-1162,2026-09-07,2026-09,Germany,BI Connector Pro,3,85.0,0.1,255.0,229.5,Refunded,europe_sales.csv
+INV-1163,2026-11-05,2026-11,France,Executive Support,1,350.0,0.0,350.0,350.0,Cancelled,europe_sales.csv
+INV-1164,2026-02-15,2026-02,UK,Executive Support,1,350.0,0.0,350.0,350.0,Cancelled,europe_sales.csv
+INV-1165,2026-01-13,2026-01,Germany,Executive Support,2,350.0,0.0,700.0,700.0,Paid,europe_sales.csv
+INV-1167,2026-09-10,2026-09,UK,BI Connector Pro,5,85.0,0.05,425.0,403.75,Paid,europe_sales.csv
+INV-1168,2026-03-11,2026-03,France,Cloud Analytics Seat,5,120.0,0.1,600.0,540.0,Paid,europe_sales.csv
+INV-1169,2026-08-17,2026-08,France,Cloud Analytics Seat,1,120.0,0.0,120.0,120.0,Pending,europe_sales.csv
+INV-1170,2026-07-19,2026-07,Germany,Executive Support,2,350.0,0.05,700.0,665.0,Pending,europe_sales.csv
+INV-1171,2026-08-07,2026-08,France,Executive Support,3,350.0,0.0,1050.0,1050.0,Paid,europe_sales.csv
+INV-1172,2026-05-11,2026-05,UK,Executive Support,2,350.0,0.0,700.0,700.0,Paid,europe_sales.csv
+INV-1174,2026-10-22,2026-10,UK,BI Connector Pro,5,85.0,0.0,425.0,425.0,Paid,europe_sales.csv
+INV-1175,2026-01-01,2026-01,UK,Executive Support,1,350.0,0.15,350.0,297.5,Paid,europe_sales.csv
+INV-1176,2026-01-17,2026-01,Germany,Automation Pack,2,240.0,0.0,480.0,480.0,Paid,europe_sales.csv
+INV-1177,2026-11-15,2026-11,France,Executive Support,3,350.0,0.05,1050.0,997.5,Refunded,europe_sales.csv
+INV-1178,2026-06-25,2026-06,Germany,Cloud Analytics Seat,5,120.0,0.0,600.0,600.0,Cancelled,europe_sales.csv
+INV-1179,2026-03-19,2026-03,UK,Automation Pack,1,240.0,0.15,240.0,204.0,Paid,europe_sales.csv
+INV-1180,2026-07-09,2026-07,France,BI Connector Pro,3,85.0,0.15,255.0,216.75,Cancelled,europe_sales.csv
+INV-1181,2026-11-12,2026-11,Germany,Cloud Analytics Seat,1,120.0,0.1,120.0,108.0,Paid,europe_sales.csv
+INV-1182,2026-09-23,2026-09,France,Executive Support,1,350.0,0.05,350.0,332.5,Pending,europe_sales.csv
+INV-1183,2026-11-21,2026-11,UK,Automation Pack,2,240.0,0.0,480.0,480.0,Pending,europe_sales.csv
+INV-1184,2026-06-01,2026-06,Germany,BI Connector Pro,1,85.0,0.15,85.0,72.25,Paid,europe_sales.csv
+INV-1186,2026-02-07,2026-02,UK,Executive Support,1,350.0,0.0,350.0,350.0,Paid,europe_sales.csv
+INV-1187,2026-06-04,2026-06,UK,Automation Pack,3,240.0,0.1,720.0,648.0,Paid,europe_sales.csv
+INV-1188,2026-03-22,2026-03,Germany,Automation Pack,2,240.0,0.15,480.0,408.0,Refunded,europe_sales.csv
+INV-1189,2026-07-15,2026-07,UK,BI Connector Pro,1,85.0,0.15,85.0,72.25,Refunded,europe_sales.csv
+INV-1190,2026-05-28,2026-05,Germany,Cloud Analytics Seat,1,120.0,0.0,120.0,120.0,Cancelled,europe_sales.csv
+INV-1191,2026-02-10,2026-02,Germany,Executive Support,3,350.0,0.15,1050.0,892.5,Pending,europe_sales.csv
+INV-1192,2026-02-17,2026-02,UK,Cloud Analytics Seat,1,120.0,0.0,120.0,120.0,Paid,europe_sales.csv
+INV-1193,2026-01-21,2026-01,France,Cloud Analytics Seat,3,120.0,0.1,360.0,324.0,Refunded,europe_sales.csv
+INV-1194,2026-08-20,2026-08,Germany,Cloud Analytics Seat,1,120.0,0.1,120.0,108.0,Cancelled,europe_sales.csv
+INV-1195,2026-07-21,2026-07,UK,Cloud Analytics Seat,1,120.0,0.05,120.0,114.0,Paid,europe_sales.csv
+INV-1196,2026-10-08,2026-10,UK,Cloud Analytics Seat,2,120.0,0.05,240.0,228.0,Paid,europe_sales.csv
+INV-1197,2026-09-13,2026-09,UK,Automation Pack,5,240.0,0.15,1200.0,1020.0,Paid,europe_sales.csv
+INV-1198,2026-09-05,2026-09,UK,BI Connector Pro,2,85.0,0.0,170.0,170.0,Paid,europe_sales.csv
+INV-1199,2026-08-12,2026-08,France,Automation Pack,1,240.0,0.1,240.0,216.0,Paid,europe_sales.csv
+INV-1200,2026-09-25,2026-09,UK,Executive Support,1,350.0,0.05,350.0,332.5,Pending,europe_sales.csv
+INV-1201,2026-01-15,2026-01,Germany,BI Connector Pro,2,85.0,0.1,170.0,153.0,Paid,europe_sales.csv
+INV-1204,2026-10-08,2026-10,France,BI Connector Pro,2,85.0,0.0,170.0,170.0,Paid,europe_sales.csv
+INV-1205,2026-03-13,2026-03,UK,Executive Support,1,350.0,0.0,350.0,350.0,Paid,europe_sales.csv
+INV-1206,2026-08-17,2026-08,UK,Automation Pack,1,240.0,0.1,240.0,216.0,Pending,europe_sales.csv
+INV-1207,2026-07-16,2026-07,UK,Cloud Analytics Seat,1,120.0,0.0,120.0,120.0,Paid,europe_sales.csv
+INV-1208,2026-07-05,2026-07,Germany,Executive Support,3,350.0,0.0,1050.0,1050.0,Paid,europe_sales.csv
+INV-1209,2026-11-25,2026-11,UK,BI Connector Pro,2,85.0,0.05,170.0,161.5,Paid,europe_sales.csv
+INV-1210,2026-04-22,2026-04,Germany,BI Connector Pro,5,85.0,0.1,425.0,382.5,Refunded,europe_sales.csv
+INV-1212,2026-04-17,2026-04,Germany,Automation Pack,3,240.0,0.0,720.0,720.0,Paid,europe_sales.csv
+INV-1213,2026-11-15,2026-11,UK,BI Connector Pro,2,85.0,0.0,170.0,170.0,Pending,europe_sales.csv
+INV-1214,2026-06-23,2026-06,Germany,BI Connector Pro,5,85.0,0.1,425.0,382.5,Paid,europe_sales.csv
+INV-1215,2026-08-03,2026-08,France,BI Connector Pro,3,85.0,0.0,255.0,255.0,Paid,europe_sales.csv
+INV-1216,2026-09-21,2026-09,Germany,Executive Support,3,350.0,0.15,1050.0,892.5,Paid,europe_sales.csv
+INV-1217,2026-09-16,2026-09,France,Executive Support,1,350.0,0.0,350.0,350.0,Pending,europe_sales.csv
+INV-1218,2026-04-21,2026-04,UK,Cloud Analytics Seat,1,120.0,0.1,120.0,108.0,Paid,europe_sales.csv
+INV-1219,2026-05-26,2026-05,France,BI Connector Pro,2,85.0,0.0,170.0,170.0,Refunded,europe_sales.csv
+INV-1220,2026-11-05,2026-11,UK,Executive Support,1,350.0,0.0,350.0,350.0,Refunded,europe_sales.csv
+INV-1222,2026-03-16,2026-03,UK,BI Connector Pro,1,85.0,0.0,85.0,85.0,Pending,europe_sales.csv
+INV-1223,2026-05-28,2026-05,UK,Automation Pack,2,240.0,0.15,480.0,408.0,Cancelled,europe_sales.csv
+INV-1224,2026-05-15,2026-05,UK,BI Connector Pro,2,85.0,0.05,170.0,161.5,Paid,europe_sales.csv
+INV-1226,2026-07-16,2026-07,France,Executive Support,1,350.0,0.0,350.0,350.0,Cancelled,europe_sales.csv
+INV-1227,2026-07-21,2026-07,UK,Automation Pack,1,240.0,0.1,240.0,216.0,Paid,europe_sales.csv
+INV-1228,2026-07-18,2026-07,France,Executive Support,3,350.0,0.15,1050.0,892.5,Paid,europe_sales.csv
+INV-1230,2026-08-13,2026-08,UK,Executive Support,5,350.0,0.0,1750.0,1750.0,Pending,europe_sales.csv
+INV-1232,2026-02-13,2026-02,UK,BI Connector Pro,5,85.0,0.05,425.0,403.75,Paid,europe_sales.csv
+INV-1233,2026-09-09,2026-09,Germany,Cloud Analytics Seat,2,120.0,0.05,240.0,228.0,Paid,europe_sales.csv
+INV-1234,2026-08-08,2026-08,France,BI Connector Pro,3,85.0,0.15,255.0,216.75,Pending,europe_sales.csv
+INV-1236,2026-09-16,2026-09,Germany,Executive Support,2,350.0,0.0,700.0,700.0,Cancelled,europe_sales.csv
+INV-1237,2026-11-04,2026-11,UK,Automation Pack,1,240.0,0.1,240.0,216.0,Paid,europe_sales.csv
+INV-1238,2026-05-24,2026-05,France,Automation Pack,5,240.0,0.15,1200.0,1020.0,Cancelled,europe_sales.csv
+INV-1239,2026-01-22,2026-01,UK,Executive Support,1,350.0,0.15,350.0,297.5,Refunded,europe_sales.csv
+INV-1241,2026-01-10,2026-01,UK,Executive Support,1,350.0,0.0,350.0,350.0,Paid,europe_sales.csv
+INV-1001,2026-05-11,2026-05,Canada,BI Connector Pro,5,85.0,0.0,425.0,425.0,Refunded,north_america_sales.csv
+INV-1002,2026-04-05,2026-04,USA,Automation Pack,1,240.0,0.1,240.0,216.0,Refunded,north_america_sales.csv
+INV-1003,2026-07-06,2026-07,USA,Cloud Analytics Seat,1,120.0,0.1,120.0,108.0,Paid,north_america_sales.csv
+INV-1004,2026-02-28,2026-02,Canada,Cloud Analytics Seat,1,120.0,0.1,120.0,108.0,Cancelled,north_america_sales.csv
+INV-1006,2026-09-04,2026-09,USA,Executive Support,3,350.0,0.1,1050.0,945.0,Refunded,north_america_sales.csv
+INV-1007,2026-03-25,2026-03,USA,Cloud Analytics Seat,1,120.0,0.0,120.0,120.0,Paid,north_america_sales.csv
+INV-1008,2026-09-19,2026-09,Canada,Cloud Analytics Seat,3,120.0,0.1,360.0,324.0,Paid,north_america_sales.csv
+INV-1009,2026-01-27,2026-01,USA,Executive Support,2,350.0,0.0,700.0,700.0,Paid,north_america_sales.csv
+INV-1010,2026-01-23,2026-01,Canada,Cloud Analytics Seat,3,120.0,0.0,360.0,360.0,Paid,north_america_sales.csv
+INV-1011,2026-03-08,2026-03,Canada,Cloud Analytics Seat,1,120.0,0.0,120.0,120.0,Paid,north_america_sales.csv
+INV-1012,2026-07-19,2026-07,Canada,Executive Support,2,350.0,0.0,700.0,700.0,Refunded,north_america_sales.csv
+INV-1013,2026-09-09,2026-09,Canada,BI Connector Pro,1,85.0,0.1,85.0,76.5,Paid,north_america_sales.csv
+INV-1014,2026-02-17,2026-02,USA,Executive Support,1,350.0,0.0,350.0,350.0,Pending,north_america_sales.csv
+INV-1015,2026-07-07,2026-07,Canada,Automation Pack,1,240.0,0.15,240.0,204.0,Paid,north_america_sales.csv
+INV-1017,2026-05-13,2026-05,USA,Cloud Analytics Seat,1,120.0,0.1,120.0,108.0,Paid,north_america_sales.csv
+INV-1018,2026-01-07,2026-01,USA,Cloud Analytics Seat,5,120.0,0.1,600.0,540.0,Paid,north_america_sales.csv
+INV-1019,2026-11-11,2026-11,Canada,Cloud Analytics Seat,5,120.0,0.15,600.0,510.0,Cancelled,north_america_sales.csv
+INV-1020,2026-01-15,2026-01,Canada,Executive Support,2,350.0,0.0,700.0,700.0,Pending,north_america_sales.csv
+INV-1021,2026-01-13,2026-01,USA,Automation Pack,5,240.0,0.1,1200.0,1080.0,Refunded,north_america_sales.csv
+INV-1022,2026-02-03,2026-02,Canada,Cloud Analytics Seat,1,120.0,0.05,120.0,114.0,Paid,north_america_sales.csv
+INV-1023,2026-04-16,2026-04,Canada,Executive Support,3,350.0,0.0,1050.0,1050.0,Cancelled,north_america_sales.csv
+INV-1024,2026-10-21,2026-10,USA,Automation Pack,1,240.0,0.15,240.0,204.0,Paid,north_america_sales.csv
+INV-1025,2026-04-09,2026-04,Canada,BI Connector Pro,1,85.0,0.05,85.0,80.75,Refunded,north_america_sales.csv
+INV-1026,2026-05-10,2026-05,Canada,Cloud Analytics Seat,2,120.0,0.1,240.0,216.0,Paid,north_america_sales.csv
+INV-1027,2026-10-14,2026-10,Canada,Executive Support,5,350.0,0.15,1750.0,1487.5,Paid,north_america_sales.csv
+INV-1028,2026-07-06,2026-07,Canada,Executive Support,2,350.0,0.15,700.0,595.0,Paid,north_america_sales.csv
+INV-1029,2026-08-17,2026-08,USA,Cloud Analytics Seat,1,120.0,0.05,120.0,114.0,Refunded,north_america_sales.csv
+INV-1030,2026-02-12,2026-02,Canada,Cloud Analytics Seat,2,120.0,0.0,240.0,240.0,Refunded,north_america_sales.csv
+INV-1031,2026-06-03,2026-06,USA,BI Connector Pro,1,85.0,0.15,85.0,72.25,Paid,north_america_sales.csv
+INV-1032,2026-07-08,2026-07,USA,Executive Support,1,350.0,0.0,350.0,350.0,Paid,north_america_sales.csv
+INV-1033,2026-06-16,2026-06,USA,Executive Support,2,350.0,0.15,700.0,595.0,Paid,north_america_sales.csv
+INV-1034,2026-01-22,2026-01,Canada,BI Connector Pro,5,85.0,0.05,425.0,403.75,Paid,north_america_sales.csv
+INV-1035,2026-09-03,2026-09,Canada,Automation Pack,2,240.0,0.1,480.0,432.0,Paid,north_america_sales.csv
+INV-1036,2026-08-24,2026-08,Canada,Executive Support,1,350.0,0.0,350.0,350.0,Paid,north_america_sales.csv
+INV-1038,2026-09-08,2026-09,USA,Executive Support,5,350.0,0.0,1750.0,1750.0,Paid,north_america_sales.csv
+INV-1039,2026-04-10,2026-04,Canada,Cloud Analytics Seat,2,120.0,0.1,240.0,216.0,Pending,north_america_sales.csv
+INV-1040,2026-07-05,2026-07,USA,Cloud Analytics Seat,1,120.0,0.05,120.0,114.0,Pending,north_america_sales.csv
+INV-1043,2026-09-09,2026-09,Canada,Automation Pack,1,240.0,0.05,240.0,228.0,Cancelled,north_america_sales.csv
+INV-1044,2026-11-01,2026-11,Canada,BI Connector Pro,3,85.0,0.0,255.0,255.0,Cancelled,north_america_sales.csv
+INV-1045,2026-11-13,2026-11,Canada,BI Connector Pro,1,85.0,0.05,85.0,80.75,Paid,north_america_sales.csv
+INV-1046,2026-10-15,2026-10,USA,Executive Support,1,350.0,0.15,350.0,297.5,Refunded,north_america_sales.csv
+INV-1047,2026-05-14,2026-05,Canada,Automation Pack,2,240.0,0.15,480.0,408.0,Paid,north_america_sales.csv
+INV-1048,2026-02-23,2026-02,Canada,Executive Support,1,350.0,0.1,350.0,315.0,Paid,north_america_sales.csv
+INV-1049,2026-04-13,2026-04,USA,Cloud Analytics Seat,2,120.0,0.05,240.0,228.0,Refunded,north_america_sales.csv
+INV-1051,2026-01-14,2026-01,Canada,Automation Pack,1,240.0,0.0,240.0,240.0,Paid,north_america_sales.csv
+INV-1052,2026-08-14,2026-08,USA,Automation Pack,5,240.0,0.0,1200.0,1200.0,Paid,north_america_sales.csv
+INV-1053,2026-09-20,2026-09,USA,Automation Pack,1,240.0,0.0,240.0,240.0,Paid,north_america_sales.csv
+INV-1054,2026-01-10,2026-01,USA,Automation Pack,1,240.0,0.05,240.0,228.0,Paid,north_america_sales.csv
+INV-1055,2026-11-01,2026-11,Canada,Cloud Analytics Seat,3,120.0,0.0,360.0,360.0,Cancelled,north_america_sales.csv
+INV-1056,2026-07-27,2026-07,Canada,BI Connector Pro,2,85.0,0.0,170.0,170.0,Paid,north_america_sales.csv
+INV-1057,2026-11-13,2026-11,USA,Cloud Analytics Seat,1,120.0,0.1,120.0,108.0,Pending,north_america_sales.csv
+INV-1058,2026-05-01,2026-05,Canada,Automation Pack,2,240.0,0.0,480.0,480.0,Refunded,north_america_sales.csv
+INV-1059,2026-07-22,2026-07,Canada,Executive Support,1,350.0,0.0,350.0,350.0,Paid,north_america_sales.csv
+INV-1060,2026-05-07,2026-05,USA,Automation Pack,1,240.0,0.1,240.0,216.0,Refunded,north_america_sales.csv
+INV-1061,2026-10-02,2026-10,Canada,BI Connector Pro,2,85.0,0.15,170.0,144.5,Refunded,north_america_sales.csv
+INV-1062,2026-09-19,2026-09,Canada,BI Connector Pro,3,85.0,0.1,255.0,229.5,Paid,north_america_sales.csv
+INV-1063,2026-07-04,2026-07,Canada,Cloud Analytics Seat,3,120.0,0.1,360.0,324.0,Pending,north_america_sales.csv
+INV-1064,2026-01-28,2026-01,Canada,Executive Support,2,350.0,0.15,700.0,595.0,Paid,north_america_sales.csv
+INV-1065,2026-05-01,2026-05,USA,BI Connector Pro,2,85.0,0.0,170.0,170.0,Cancelled,north_america_sales.csv
+INV-1066,2026-01-17,2026-01,Canada,BI Connector Pro,1,85.0,0.05,85.0,80.75,Paid,north_america_sales.csv
+INV-1068,2026-01-11,2026-01,Canada,Cloud Analytics Seat,2,120.0,0.1,240.0,216.0,Paid,north_america_sales.csv
+INV-1069,2026-09-14,2026-09,USA,Cloud Analytics Seat,3,120.0,0.1,360.0,324.0,Paid,north_america_sales.csv
+INV-1070,2026-09-22,2026-09,USA,BI Connector Pro,5,85.0,0.05,425.0,403.75,Refunded,north_america_sales.csv
+INV-1072,2026-11-02,2026-11,USA,Executive Support,3,350.0,0.05,1050.0,997.5,Paid,north_america_sales.csv
+INV-1073,2026-01-02,2026-01,USA,Cloud Analytics Seat,1,120.0,0.0,120.0,120.0,Paid,north_america_sales.csv
+INV-1074,2026-11-10,2026-11,Canada,Cloud Analytics Seat,1,120.0,0.0,120.0,120.0,Cancelled,north_america_sales.csv
+INV-1075,2026-03-22,2026-03,Canada,Executive Support,2,350.0,0.0,700.0,700.0,Paid,north_america_sales.csv
+INV-1076,2026-08-06,2026-08,USA,Automation Pack,1,240.0,0.15,240.0,204.0,Pending,north_america_sales.csv
+INV-1077,2026-09-17,2026-09,Canada,Executive Support,1,350.0,0.1,350.0,315.0,Refunded,north_america_sales.csv
+INV-1078,2026-04-09,2026-04,Canada,Executive Support,2,350.0,0.0,700.0,700.0,Paid,north_america_sales.csv
+INV-1080,2026-03-23,2026-03,USA,Automation Pack,1,240.0,0.0,240.0,240.0,Pending,north_america_sales.csv
+INV-1081,2026-10-12,2026-10,Canada,Executive Support,2,350.0,0.15,700.0,595.0,Paid,north_america_sales.csv
+INV-1082,2026-11-26,2026-11,Canada,Automation Pack,3,240.0,0.0,720.0,720.0,Paid,north_america_sales.csv
+INV-1083,2026-07-26,2026-07,USA,Executive Support,5,350.0,0.05,1750.0,1662.5,Pending,north_america_sales.csv
+INV-1084,2026-07-18,2026-07,Canada,Cloud Analytics Seat,1,120.0,0.05,120.0,114.0,Paid,north_america_sales.csv
+INV-1087,2026-06-04,2026-06,USA,Cloud Analytics Seat,1,120.0,0.0,120.0,120.0,Pending,north_america_sales.csv
+INV-1088,2026-09-10,2026-09,Canada,Executive Support,1,350.0,0.1,350.0,315.0,Paid,north_america_sales.csv
+INV-1089,2026-04-21,2026-04,Canada,BI Connector Pro,2,85.0,0.05,170.0,161.5,Pending,north_america_sales.csv
+INV-1090,2026-08-08,2026-08,Canada,BI Connector Pro,2,85.0,0.0,170.0,170.0,Refunded,north_america_sales.csv
+INV-1092,2026-03-03,2026-03,Canada,Cloud Analytics Seat,2,120.0,0.0,240.0,240.0,Paid,north_america_sales.csv
+INV-1093,2026-10-01,2026-10,Canada,Cloud Analytics Seat,1,120.0,0.1,120.0,108.0,Cancelled,north_america_sales.csv
+INV-1094,2026-10-06,2026-10,Canada,Cloud Analytics Seat,1,120.0,0.1,120.0,108.0,Refunded,north_america_sales.csv
+INV-1095,2026-06-21,2026-06,USA,Executive Support,1,350.0,0.0,350.0,350.0,Paid,north_america_sales.csv
+INV-1096,2026-01-09,2026-01,USA,Executive Support,5,350.0,0.0,1750.0,1750.0,Paid,north_america_sales.csv
+INV-1097,2026-01-22,2026-01,USA,Executive Support,5,350.0,0.0,1750.0,1750.0,Paid,north_america_sales.csv
+INV-1098,2026-11-02,2026-11,Canada,Executive Support,1,350.0,0.1,350.0,315.0,Paid,north_america_sales.csv
+INV-1099,2026-08-15,2026-08,USA,Cloud Analytics Seat,1,120.0,0.05,120.0,114.0,Cancelled,north_america_sales.csv
+INV-1100,2026-02-17,2026-02,Canada,Cloud Analytics Seat,1,120.0,0.0,120.0,120.0,Paid,north_america_sales.csv
+INV-1101,2026-05-09,2026-05,USA,Cloud Analytics Seat,5,120.0,0.15,600.0,510.0,Paid,north_america_sales.csv
+INV-1102,2026-02-05,2026-02,Canada,Executive Support,3,350.0,0.05,1050.0,997.5,Paid,north_america_sales.csv
+INV-1103,2026-08-14,2026-08,USA,Executive Support,3,350.0,0.05,1050.0,997.5,Pending,north_america_sales.csv
+INV-1104,2026-02-19,2026-02,Canada,Automation Pack,1,240.0,0.05,240.0,228.0,Refunded,north_america_sales.csv
+INV-1105,2026-05-25,2026-05,Canada,BI Connector Pro,5,85.0,0.1,425.0,382.5,Pending,north_america_sales.csv
+INV-1106,2026-07-12,2026-07,USA,Executive Support,2,350.0,0.15,700.0,595.0,Refunded,north_america_sales.csv
+INV-1107,2026-07-26,2026-07,USA,Automation Pack,3,240.0,0.05,720.0,684.0,Paid,north_america_sales.csv
+INV-1108,2026-05-12,2026-05,USA,Cloud Analytics Seat,2,120.0,0.05,240.0,228.0,Paid,north_america_sales.csv
+INV-1109,2026-06-09,2026-06,Canada,Cloud Analytics Seat,1,120.0,0.0,120.0,120.0,Cancelled,north_america_sales.csv
+INV-1110,2026-06-24,2026-06,Canada,Cloud Analytics Seat,3,120.0,0.0,360.0,360.0,Refunded,north_america_sales.csv
+INV-1111,2026-06-09,2026-06,USA,Cloud Analytics Seat,2,120.0,0.0,240.0,240.0,Refunded,north_america_sales.csv
+INV-1112,2026-03-22,2026-03,Canada,Cloud Analytics Seat,2,120.0,0.15,240.0,204.0,Pending,north_america_sales.csv
+INV-1113,2026-09-27,2026-09,USA,Automation Pack,2,240.0,0.0,480.0,480.0,Paid,north_america_sales.csv
+INV-1114,2026-05-09,2026-05,Canada,Executive Support,1,350.0,0.0,350.0,350.0,Paid,north_america_sales.csv
+INV-1115,2026-02-11,2026-02,USA,Automation Pack,2,240.0,0.0,480.0,480.0,Paid,north_america_sales.csv
+INV-1116,2026-10-14,2026-10,Canada,Cloud Analytics Seat,1,120.0,0.15,120.0,102.0,Pending,north_america_sales.csv
+INV-1117,2026-01-05,2026-01,USA,Executive Support,1,350.0,0.1,350.0,315.0,Pending,north_america_sales.csv
+INV-1118,2026-10-13,2026-10,Canada,Cloud Analytics Seat,5,120.0,0.1,600.0,540.0,Paid,north_america_sales.csv
+INV-1119,2026-07-22,2026-07,USA,Cloud Analytics Seat,2,120.0,0.05,240.0,228.0,Pending,north_america_sales.csv
+INV-1120,2026-10-05,2026-10,Canada,Cloud Analytics Seat,1,120.0,0.05,120.0,114.0,Cancelled,north_america_sales.csv

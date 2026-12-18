@@ -1,0 +1,43 @@
+// Project 2: E-Commerce BI - Copy-Paste DAX Measures & Date Table
+
+dim_date =
+ADDCOLUMNS(
+    CALENDAR(DATE(2025, 1, 1), DATE(2026, 12, 31)),
+    "YearMonth", FORMAT([Date], "YYYY-MM"),
+    "Month Name", FORMAT([Date], "MMM YYYY"),
+    "Quarter", "Q" & FORMAT([Date], "Q")
+)
+
+Delivered Revenue =
+CALCULATE(
+    SUM(fact_orders[net_revenue_usd]),
+    fact_orders[order_status] = "Delivered"
+)
+
+Contribution Margin =
+CALCULATE(
+    SUM(fact_orders[contribution_margin_usd]),
+    fact_orders[order_status] = "Delivered"
+)
+
+Contribution Margin % =
+DIVIDE([Contribution Margin], [Delivered Revenue], 0)
+
+Total Ad Spend = SUM(fact_marketing_spend[ad_spend_usd])
+
+Blended ROAS =
+DIVIDE([Delivered Revenue], [Total Ad Spend], 0)
+
+Customers Acquired = DISTINCTCOUNT(dim_customers[customer_id])
+
+CAC USD =
+DIVIDE([Total Ad Spend], [Customers Acquired], 0)
+
+Repeat Customer % =
+VAR CustWithRepeat =
+    FILTER(
+        VALUES(fact_orders[customer_id]),
+        CALCULATE(COUNTROWS(fact_orders), fact_orders[order_status] = "Delivered") >= 2
+    )
+RETURN
+DIVIDE(COUNTROWS(CustWithRepeat), [Customers Acquired], 0)

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Invoice Template - Kaveri Analytics Studio</title>
+  <style>
+    body { font-family: Arial, sans-serif; color: #1e293b; max-width: 800px; margin: 40px auto; padding: 24px; border: 1px solid #e2e8f0; }
+    .header { display: flex; justify-content: space-between; border-bottom: 2px solid #1e40af; padding-bottom: 16px; margin-bottom: 24px; }
+    h1 { color: #1e40af; margin: 0; font-size: 24px; }
+    .meta { text-align: right; font-size: 14px; line-height: 1.5; }
+    .grid { display: flex; justify-content: space-between; margin-bottom: 24px; font-size: 14px; line-height: 1.6; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
+    th { background: #1e40af; color: #fff; text-align: left; padding: 10px; font-size: 13px; }
+    td { border-bottom: 1px solid #e2e8f0; padding: 10px; font-size: 14px; }
+    .right { text-align: right; }
+    .total-box { width: 300px; margin-left: auto; font-size: 14px; }
+    .total-row { display: flex; justify-content: space-between; padding: 6px 0; }
+    .grand { font-weight: bold; font-size: 17px; border-top: 2px solid #1e40af; padding-top: 8px; color: #1e40af; }
+    .notes { margin-top: 32px; padding: 14px; background: #f8fafc; border-left: 4px solid #1e40af; font-size: 13px; line-height: 1.6; }
+    @media print { body { border: none; margin: 0; } }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1>INVOICE</h1>
+      <div><strong>Sathishkumar S</strong> — Kaveri Analytics Studio</div>
+      <div>Power BI • Python • SQL • Excel Automation</div>
+      <div>Chennai, Tamil Nadu, India</div>
+    </div>
+    <div class="meta">
+      <div><strong>Invoice #:</strong> INV-2026-001</div>
+      <div><strong>Issue Date:</strong> YYYY-MM-DD</div>
+      <div><strong>Due Date:</strong> YYYY-MM-DD</div>
+      <div><strong>Currency:</strong> INR / USD</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div>
+      <strong>Billed To:</strong><br />
+      [Client Name]<br />
+      [Client Company]<br />
+      [Client Email / Address]
+    </div>
+    <div>
+      <strong>Project Reference:</strong><br />
+      [e.g., Growth Power BI Sales Dashboard]<br />
+      <strong>Milestone:</strong> [50% Advance / 50% Final]
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Description</th>
+        <th class="right">Qty</th>
+        <th class="right">Rate</th>
+        <th class="right">Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Power BI Interactive Dashboard (Star Schema, DAX &amp; 3 Pages)</td>
+        <td class="right">1</td>
+        <td class="right">₹12,000 / $180</td>
+        <td class="right">₹12,000 / $180</td>
+      </tr>
+      <tr>
+        <td>Less: 50% Advance Received (if Final Invoice)</td>
+        <td class="right">-</td>
+        <td class="right">-</td>
+        <td class="right">(₹0 / $0)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="total-box">
+    <div class="total-row"><span>Subtotal:</span><span>₹12,000 / $180</span></div>
+    <div class="total-row"><span>Tax / GST (0% if below threshold):</span><span>₹0 / $0</span></div>
+    <div class="total-row grand"><span>Balance Due:</span><span>₹12,000 / $180</span></div>
+  </div>
+
+  <div class="notes">
+    <strong>Payment Instructions:</strong><br />
+    • <strong>India (INR):</strong> UPI ID: <code>[your-upi-id@bank]</code> | Bank NEFT/IMPS: [Account Name, Account No, IFSC]<br />
+    • <strong>International (USD/GBP/EUR):</strong> Wise / Payoneer / Upwork Contract Milestone<br />
+    <em>Note: Open this HTML file in Chrome/Edge and press Ctrl+P → "Save as PDF" for a clean PDF invoice at ₹0 cost.</em>
+  </div>
+</body>
+</html>

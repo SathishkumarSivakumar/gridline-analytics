@@ -1,0 +1,11 @@
+account_id,company_name,industry,plan_tier,status,paid_months,lifetime_paid_usd
+ACC-0007,Healthcare Corp 007,Healthcare,Scale,Active,22,8778.0
+ACC-0096,Manufacturing Corp 096,Manufacturing,Scale,Active,21,8379.0
+ACC-0184,Manufacturing Corp 184,Manufacturing,Scale,Active,21,8379.0
+ACC-0068,Healthcare Corp 068,Healthcare,Scale,Active,20,7980.0
+ACC-0027,Retail Corp 027,Retail,Scale,Active,19,7581.0
+ACC-0130,Logistics Corp 130,Logistics,Scale,Active,19,7581.0
+ACC-0162,Manufacturing Corp 162,Manufacturing,Scale,Active,19,7581.0
+ACC-0190,Retail Corp 190,Retail,Scale,Active,19,7581.0
+ACC-0106,Retail Corp 106,Retail,Scale,Active,16,6384.0
+ACC-0023,Logistics Corp 023,Logistics,Scale,Active,15,5985.0

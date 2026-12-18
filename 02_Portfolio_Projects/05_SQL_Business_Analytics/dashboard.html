@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project 5: SQL Business Analytics &amp; SaaS Revenue Dashboard</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #0f172a; }
+    .topbar { background: #0f172a; color: #fff; padding: 18px 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .topbar h1 { margin: 0; font-size: 1.25rem; }
+    .topbar p { margin: 4px 0 0; color: #cbd5e1; font-size: 0.88rem; }
+    .topbar a { color: #5eead4; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .badge { background: rgba(255,255,255,0.12); padding: 2px 10px; border-radius: 999px; font-size: 0.75rem; }
+    .container { max-width: 1120px; margin: 24px auto; padding: 0 20px 40px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 22px; }
+    .kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; }
+    .kpi-title { font-size: 0.78rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 1.5rem; font-weight: 700; color: #1e40af; margin: 6px 0 2px; }
+    .kpi-sub { font-size: 0.8rem; color: #475569; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; margin-bottom: 22px; }
+    .panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px; margin-bottom: 18px; }
+    .panel h2 { margin: 0 0 14px; font-size: 1.02rem; color: #0f172a; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px; }
+    .bar-row { margin-bottom: 11px; }
+    .bar-label { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 4px; }
+    .bar-val { font-weight: 600; }
+    .bar-val small { font-weight: 400; color: #64748b; }
+    .bar-track { height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+    .trend-svg { width: 100%; height: auto; display: block; }
+    .filter-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 12px; flex-wrap: wrap; }
+    input[type="search"] { padding: 7px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.88rem; min-width: 240px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th { background: #f1f5f9; text-align: left; padding: 9px 10px; border-bottom: 2px solid #cbd5e1; }
+    td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; }
+    tr:hover td { background: #f8fafc; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div>
+      <h1>Project 5: SQL Business Analytics &amp; SaaS Revenue Dashboard</h1>
+      <p>Interactive web preview generated from verified SQLite business_analytics.db (15 SQL queries)</p>
+      <div class="badges"><span class="badge">15 SQL Queries</span> <span class="badge">CTEs &amp; Window Functions</span> <span class="badge">Churn Watchlist</span></div>
+    </div>
+    <div>
+      <a href="../../index.html">← Back to Portfolio</a> &nbsp;|&nbsp; <a href="./README.md">README &amp; DAX</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="kpis"><div class="kpi"><div class="kpi-title">Active MRR</div><div class="kpi-val">$25,390.00</div><div class="kpi-sub">ARR: $304,680</div></div>
+<div class="kpi"><div class="kpi-title">Active Accounts</div><div class="kpi-val">160</div><div class="kpi-sub">40 churned of 200</div></div>
+<div class="kpi"><div class="kpi-title">Invoice Leakage</div><div class="kpi-val">$31,257.00</div><div class="kpi-sub">Failed &amp; Pending invoices</div></div>
+<div class="kpi"><div class="kpi-title">Watchlist Accounts</div><div class="kpi-val">20+</div><div class="kpi-sub">Growth/Scale at risk</div></div></div>
+    
+    <div class="panel"><h2>Monthly Collected SaaS Revenue</h2><svg viewBox="0 0 760 220" class="trend-svg"><line x1="52" y1="20" x2="52" y2="186" stroke="#cbd5e1"/><line x1="52" y1="186" x2="740" y2="186" stroke="#cbd5e1"/><text x="46" y="28" text-anchor="end" font-size="10" fill="#64748b">$26,779</text><text x="46" y="186" text-anchor="end" font-size="10" fill="#64748b">$0</text><polygon points="52.0,186.0 52.0,174.3 83.3,166.0 114.5,153.1 145.8,146.9 177.1,130.6 208.4,132.5 239.6,125.4 270.9,119.6 302.2,111.3 333.5,99.9 364.7,96.2 396.0,75.5 427.3,74.0 458.5,82.6 489.8,51.8 521.1,57.7 552.4,48.1 583.6,45.3 614.9,42.6 646.2,26.5 677.5,31.1 708.7,20.0 740.0,40.0 740.0,186.0" fill="#1e40af" fill-opacity="0.12"/><polyline points="52.0,174.3 83.3,166.0 114.5,153.1 145.8,146.9 177.1,130.6 208.4,132.5 239.6,125.4 270.9,119.6 302.2,111.3 333.5,99.9 364.7,96.2 396.0,75.5 427.3,74.0 458.5,82.6 489.8,51.8 521.1,57.7 552.4,48.1 583.6,45.3 614.9,42.6 646.2,26.5 677.5,31.1 708.7,20.0 740.0,40.0" fill="none" stroke="#1e40af" stroke-width="2.5"/><circle cx="52.0" cy="174.3" r="3.5" fill="#1e40af"><title>2025-01: $1,891.00</title></circle><circle cx="83.3" cy="166.0" r="3.5" fill="#1e40af"><title>2025-02: $3,229.00</title></circle><circle cx="114.5" cy="153.1" r="3.5" fill="#1e40af"><title>2025-03: $5,314.00</title></circle><circle cx="145.8" cy="146.9" r="3.5" fill="#1e40af"><title>2025-04: $6,307.00</title></circle><circle cx="177.1" cy="130.6" r="3.5" fill="#1e40af"><title>2025-05: $8,938.00</title></circle><circle cx="208.4" cy="132.5" r="3.5" fill="#1e40af"><title>2025-06: $8,638.00</title></circle><circle cx="239.6" cy="125.4" r="3.5" fill="#1e40af"><title>2025-07: $9,773.00</title></circle><circle cx="270.9" cy="119.6" r="3.5" fill="#1e40af"><title>2025-08: $10,716.00</title></circle><circle cx="302.2" cy="111.3" r="3.5" fill="#1e40af"><title>2025-09: $12,057.00</title></circle><circle cx="333.5" cy="99.9" r="3.5" fill="#1e40af"><title>2025-10: $13,894.00</title></circle><circle cx="364.7" cy="96.2" r="3.5" fill="#1e40af"><title>2025-11: $14,493.00</title></circle><circle cx="396.0" cy="75.5" r="3.5" fill="#1e40af"><title>2025-12: $17,825.00</title></circle><circle cx="427.3" cy="74.0" r="3.5" fill="#1e40af"><title>2026-01: $18,071.00</title></circle><circle cx="458.5" cy="82.6" r="3.5" fill="#1e40af"><title>2026-02: $16,679.00</title></circle><circle cx="489.8" cy="51.8" r="3.5" fill="#1e40af"><title>2026-03: $21,655.00</title></circle><circle cx="521.1" cy="57.7" r="3.5" fill="#1e40af"><title>2026-04: $20,704.00</title></circle><circle cx="552.4" cy="48.1" r="3.5" fill="#1e40af"><title>2026-05: $22,250.00</title></circle><circle cx="583.6" cy="45.3" r="3.5" fill="#1e40af"><title>2026-06: $22,698.00</title></circle><circle cx="614.9" cy="42.6" r="3.5" fill="#1e40af"><title>2026-07: $23,136.00</title></circle><circle cx="646.2" cy="26.5" r="3.5" fill="#1e40af"><title>2026-08: $25,737.00</title></circle><circle cx="677.5" cy="31.1" r="3.5" fill="#1e40af"><title>2026-09: $24,984.00</title></circle><circle cx="708.7" cy="20.0" r="3.5" fill="#1e40af"><title>2026-10: $26,779.00</title></circle><circle cx="740.0" cy="40.0" r="3.5" fill="#1e40af"><title>2026-11: $23,548.00</title></circle><text x="52.0" y="210" text-anchor="middle" font-size="10" fill="#64748b">2025-01</text><text x="114.5" y="210" text-anchor="middle" font-size="10" fill="#64748b">2025-03</text><text x="177.1" y="210" text-anchor="middle" font-size="10" fill="#64748b">2025-05</text><text x="239.6" y="210" text-anchor="middle" font-size="10" fill="#64748b">2025-07</text><text x="302.2" y="210" text-anchor="middle" font-size="10" fill="#64748b">2025-09</text><text x="364.7" y="210" text-anchor="middle" font-size="10" fill="#64748b">2025-11</text><text x="427.3" y="210" text-anchor="middle" font-size="10" fill="#64748b">2026-01</text><text x="489.8" y="210" text-anchor="middle" font-size="10" fill="#64748b">2026-03</text><text x="552.4" y="210" text-anchor="middle" font-size="10" fill="#64748b">2026-05</text><text x="614.9" y="210" text-anchor="middle" font-size="10" fill="#64748b">2026-07</text><text x="677.5" y="210" text-anchor="middle" font-size="10" fill="#64748b">2026-09</text><text x="740.0" y="210" text-anchor="middle" font-size="10" fill="#64748b">2026-11</text></svg></div>
+    <div class="grid-2">
+      <div class="panel"><h2>Active MRR by Plan Tier</h2><div class="bar-row">  <div class="bar-label"><span>Scale</span><span class="bar-val">$13,965 <small>(7.9% churn)</small></span></div>  <div class="bar-track"><div class="bar-fill" style="width:100.0%;background:#1e40af;"></div></div></div>
+<div class="bar-row">  <div class="bar-label"><span>Growth</span><span class="bar-val">$7,897 <small>(14.5% churn)</small></span></div>  <div class="bar-track"><div class="bar-fill" style="width:56.5%;background:#1e40af;"></div></div></div>
+<div class="bar-row">  <div class="bar-label"><span>Starter</span><span class="bar-val">$3,528 <small>(28.0% churn)</small></span></div>  <div class="bar-track"><div class="bar-fill" style="width:25.3%;background:#1e40af;"></div></div></div></div>
+      <div class="panel"><h2>Paid Revenue by Country</h2><div class="bar-row">  <div class="bar-label"><span>USA</span><span class="bar-val">$113,003 <small>(66 accounts)</small></span></div>  <div class="bar-track"><div class="bar-fill" style="width:100.0%;background:#0d9488;"></div></div></div>
+<div class="bar-row">  <div class="bar-label"><span>UK</span><span class="bar-val">$110,721 <small>(55 accounts)</small></span></div>  <div class="bar-track"><div class="bar-fill" style="width:98.0%;background:#0d9488;"></div></div></div>
+<div class="bar-row">  <div class="bar-label"><span>UAE</span><span class="bar-val">$48,002 <small>(29 accounts)</small></span></div>  <div class="bar-track"><div class="bar-fill" style="width:42.5%;background:#0d9488;"></div></div></div>
+<div class="bar-row">  <div class="bar-label"><span>India</span><span class="bar-val">$37,659 <small>(22 accounts)</small></span></div>  <div class="bar-track"><div class="bar-fill" style="width:33.3%;background:#0d9488;"></div></div></div>
+<div class="bar-row">  <div class="bar-label"><span>Singapore</span><span class="bar-val">$29,099 <small>(10 accounts)</small></span></div>  <div class="bar-track"><div class="bar-fill" style="width:25.8%;background:#0d9488;"></div></div></div>
+<div class="bar-row">  <div class="bar-label"><span>Germany</span><span class="bar-val">$20,832 <small>(18 accounts)</small></span></div>  <div class="bar-track"><div class="bar-fill" style="width:18.4%;background:#0d9488;"></div></div></div></div>
+    </div>
+    <div class="panel">
+      <div class="filter-bar">
+        <h2 style="margin:0;border:0;padding:0;">Detailed Breakdown Table</h2>
+        <input type="search" id="tblSearch" placeholder="Filter table rows..." oninput="filterRows()" />
+      </div>
+      <div style="overflow-x:auto;">
+        <table id="dataTbl">
+          <thead><tr><th>Account ID</th><th>Company</th><th>Plan Tier</th><th>MRR ($)</th><th>Avg CSAT</th><th>Failed Invoices</th></tr></thead>
+          <tbody><tr><td>ACC-0007</td><td>Healthcare Corp 007</td><td>Scale</td><td>399.0</td><td>3.0</td><td>1</td></tr>
+<tr><td>ACC-0024</td><td>SaaS Corp 024</td><td>Scale</td><td>399.0</td><td>3.75</td><td>4</td></tr>
+<tr><td>ACC-0037</td><td>Logistics Corp 037</td><td>Scale</td><td>399.0</td><td>3.0</td><td>6</td></tr>
+<tr><td>ACC-0068</td><td>Healthcare Corp 068</td><td>Scale</td><td>399.0</td><td>5.0</td><td>1</td></tr>
+<tr><td>ACC-0073</td><td>Retail Corp 073</td><td>Scale</td><td>399.0</td><td>5.0</td><td>1</td></tr>
+<tr><td>ACC-0079</td><td>Manufacturing Corp 079</td><td>Scale</td><td>399.0</td><td>2.5</td><td>0</td></tr>
+<tr><td>ACC-0083</td><td>Logistics Corp 083</td><td>Scale</td><td>399.0</td><td>3.0</td><td>3</td></tr>
+<tr><td>ACC-0096</td><td>Manufacturing Corp 096</td><td>Scale</td><td>399.0</td><td>5.0</td><td>1</td></tr>
+<tr><td>ACC-0106</td><td>Retail Corp 106</td><td>Scale</td><td>399.0</td><td>5.0</td><td>1</td></tr>
+<tr><td>ACC-0119</td><td>Retail Corp 119</td><td>Scale</td><td>399.0</td><td>3.5</td><td>14</td></tr>
+<tr><td>ACC-0126</td><td>Logistics Corp 126</td><td>Scale</td><td>399.0</td><td>3.25</td><td>0</td></tr>
+<tr><td>ACC-0136</td><td>Healthcare Corp 136</td><td>Scale</td><td>399.0</td><td>4.5</td><td>6</td></tr>
+<tr><td>ACC-0151</td><td>SaaS Corp 151</td><td>Scale</td><td>399.0</td><td>4.0</td><td>2</td></tr>
+<tr><td>ACC-0162</td><td>Manufacturing Corp 162</td><td>Scale</td><td>399.0</td><td>5.0</td><td>3</td></tr>
+<tr><td>ACC-0190</td><td>Retail Corp 190</td><td>Scale</td><td>399.0</td><td>4.0</td><td>2</td></tr>
+<tr><td>ACC-0195</td><td>E-Commerce Corp 195</td><td>Scale</td><td>399.0</td><td>3.0</td><td>0</td></tr>
+<tr><td>ACC-0001</td><td>E-Commerce Corp 001</td><td>Growth</td><td>149.0</td><td>4.0</td><td>6</td></tr>
+<tr><td>ACC-0006</td><td>Healthcare Corp 006</td><td>Growth</td><td>149.0</td><td>5.0</td><td>1</td></tr>
+<tr><td>ACC-0012</td><td>Manufacturing Corp 012</td><td>Growth</td><td>149.0</td><td>3.67</td><td>9</td></tr>
+<tr><td>ACC-0017</td><td>SaaS Corp 017</td><td>Growth</td><td>149.0</td><td>2.0</td><td>1</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function filterRows() {
+      const q = document.getElementById('tblSearch').value.toLowerCase();
+      const rows = document.querySelectorAll('#dataTbl tbody tr');
+      rows.forEach(r => {
+        r.style.display = r.innerText.toLowerCase().includes(q) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>

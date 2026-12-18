@@ -1,0 +1,9 @@
+product_id,product_name,category,unit_price_usd,cogs_usd
+SKU-101,HydraGlow Vitamin C Serum,Skincare,38.0,9.5
+SKU-102,Barrier Repair Moisturizer,Skincare,44.0,11.2
+SKU-103,Mineral SPF 50 Drops,Skincare,32.0,8.4
+SKU-201,Silk Sleep Eye Mask,Wellness,28.0,6.8
+SKU-202,Aromatherapy Diffuser Mini,Wellness,56.0,19.0
+SKU-301,Matcha Ceremonial Tin 50g,Nutrition,34.0,11.5
+SKU-302,Electrolyte Hydration Pack,Nutrition,29.0,8.2
+SKU-401,Complete Morning Glow Kit,Bundles,98.0,26.5

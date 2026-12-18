@@ -1,0 +1,251 @@
+customer_id,customer_name,segment,preferred_channel,signup_date
+CU0001,Customer 0001,Corporate,In-Store,2024-10-08
+CU0002,Customer 0002,Consumer,In-Store,2024-04-14
+CU0003,Customer 0003,Corporate,Loyalty App,2024-03-30
+CU0004,Customer 0004,Consumer,In-Store,2024-04-05
+CU0005,Customer 0005,Consumer,Omnichannel,2024-01-28
+CU0006,Customer 0006,Consumer,Omnichannel,2025-07-12
+CU0007,Customer 0007,Consumer,In-Store,2024-10-11
+CU0008,Customer 0008,Corporate,In-Store,2024-06-12
+CU0009,Customer 0009,Corporate,In-Store,2024-06-08
+CU0010,Customer 0010,Consumer,Omnichannel,2024-04-14
+CU0011,Customer 0011,Consumer,In-Store,2024-12-18
+CU0012,Customer 0012,Corporate,Loyalty App,2025-04-15
+CU0013,Customer 0013,Consumer,Loyalty App,2025-01-22
+CU0014,Customer 0014,Consumer,In-Store,2025-10-05
+CU0015,Customer 0015,Corporate,Loyalty App,2025-08-14
+CU0016,Customer 0016,Consumer,In-Store,2025-11-08
+CU0017,Customer 0017,Consumer,In-Store,2024-03-22
+CU0018,Customer 0018,Small Business,Loyalty App,2025-01-24
+CU0019,Customer 0019,Consumer,Omnichannel,2025-01-08
+CU0020,Customer 0020,Consumer,In-Store,2024-09-30
+CU0021,Customer 0021,Corporate,Omnichannel,2024-03-14
+CU0022,Customer 0022,Corporate,In-Store,2024-09-07
+CU0023,Customer 0023,Consumer,In-Store,2025-10-17
+CU0024,Customer 0024,Corporate,In-Store,2024-11-28
+CU0025,Customer 0025,Small Business,Omnichannel,2024-08-22
+CU0026,Customer 0026,Small Business,Loyalty App,2025-02-14
+CU0027,Customer 0027,Consumer,In-Store,2025-08-03
+CU0028,Customer 0028,Small Business,In-Store,2025-11-02
+CU0029,Customer 0029,Consumer,Loyalty App,2025-10-20
+CU0030,Customer 0030,Consumer,In-Store,2024-09-09
+CU0031,Customer 0031,Corporate,Omnichannel,2025-08-21
+CU0032,Customer 0032,Consumer,Omnichannel,2025-01-05
+CU0033,Customer 0033,Consumer,Loyalty App,2025-06-05
+CU0034,Customer 0034,Consumer,Omnichannel,2024-04-22
+CU0035,Customer 0035,Consumer,In-Store,2025-03-08
+CU0036,Customer 0036,Consumer,In-Store,2025-09-02
+CU0037,Customer 0037,Small Business,Omnichannel,2025-07-20
+CU0038,Customer 0038,Small Business,In-Store,2024-04-27
+CU0039,Customer 0039,Corporate,Omnichannel,2024-09-30
+CU0040,Customer 0040,Corporate,In-Store,2024-10-27
+CU0041,Customer 0041,Consumer,In-Store,2024-09-26
+CU0042,Customer 0042,Small Business,Omnichannel,2025-06-03
+CU0043,Customer 0043,Small Business,Loyalty App,2024-11-01
+CU0044,Customer 0044,Small Business,Omnichannel,2024-07-22
+CU0045,Customer 0045,Consumer,Omnichannel,2025-07-06
+CU0046,Customer 0046,Small Business,Loyalty App,2024-01-01
+CU0047,Customer 0047,Consumer,In-Store,2024-04-24
+CU0048,Customer 0048,Small Business,Loyalty App,2024-11-10
+CU0049,Customer 0049,Consumer,In-Store,2025-08-03
+CU0050,Customer 0050,Small Business,In-Store,2025-05-12
+CU0051,Customer 0051,Corporate,Loyalty App,2025-06-29
+CU0052,Customer 0052,Corporate,In-Store,2025-05-01
+CU0053,Customer 0053,Small Business,In-Store,2025-06-24
+CU0054,Customer 0054,Small Business,In-Store,2024-08-04
+CU0055,Customer 0055,Small Business,Omnichannel,2024-07-24
+CU0056,Customer 0056,Corporate,In-Store,2025-10-27
+CU0057,Customer 0057,Consumer,Loyalty App,2025-04-07
+CU0058,Customer 0058,Consumer,In-Store,2024-12-12
+CU0059,Customer 0059,Consumer,Omnichannel,2025-08-25
+CU0060,Customer 0060,Consumer,In-Store,2025-10-08
+CU0061,Customer 0061,Consumer,In-Store,2024-02-02
+CU0062,Customer 0062,Small Business,In-Store,2024-08-31
+CU0063,Customer 0063,Consumer,In-Store,2025-07-06
+CU0064,Customer 0064,Consumer,Loyalty App,2025-08-07
+CU0065,Customer 0065,Consumer,In-Store,2025-04-29
+CU0066,Customer 0066,Corporate,In-Store,2024-04-09
+CU0067,Customer 0067,Corporate,In-Store,2025-02-24
+CU0068,Customer 0068,Consumer,Omnichannel,2025-10-31
+CU0069,Customer 0069,Small Business,In-Store,2025-02-16
+CU0070,Customer 0070,Corporate,Loyalty App,2024-04-21
+CU0071,Customer 0071,Consumer,In-Store,2025-04-04
+CU0072,Customer 0072,Consumer,In-Store,2025-04-18
+CU0073,Customer 0073,Consumer,Loyalty App,2025-03-29
+CU0074,Customer 0074,Corporate,Loyalty App,2024-04-10
+CU0075,Customer 0075,Consumer,Loyalty App,2024-01-16
+CU0076,Customer 0076,Small Business,Loyalty App,2024-08-30
+CU0077,Customer 0077,Consumer,In-Store,2024-08-06
+CU0078,Customer 0078,Small Business,Loyalty App,2024-06-17
+CU0079,Customer 0079,Consumer,Loyalty App,2024-09-28
+CU0080,Customer 0080,Small Business,Omnichannel,2024-10-19
+CU0081,Customer 0081,Consumer,Loyalty App,2025-07-23
+CU0082,Customer 0082,Corporate,In-Store,2024-07-13
+CU0083,Customer 0083,Consumer,Loyalty App,2025-08-16
+CU0084,Customer 0084,Corporate,In-Store,2024-11-17
+CU0085,Customer 0085,Consumer,Omnichannel,2025-05-29
+CU0086,Customer 0086,Small Business,Omnichannel,2024-02-28
+CU0087,Customer 0087,Small Business,In-Store,2024-07-09
+CU0088,Customer 0088,Consumer,In-Store,2024-08-28
+CU0089,Customer 0089,Consumer,Loyalty App,2025-08-06
+CU0090,Customer 0090,Consumer,Omnichannel,2025-09-26
+CU0091,Customer 0091,Consumer,Omnichannel,2025-08-01
+CU0092,Customer 0092,Consumer,Loyalty App,2024-07-28
+CU0093,Customer 0093,Corporate,In-Store,2024-09-28
+CU0094,Customer 0094,Consumer,Omnichannel,2024-11-03
+CU0095,Customer 0095,Consumer,Loyalty App,2024-03-15
+CU0096,Customer 0096,Consumer,Omnichannel,2025-07-30
+CU0097,Customer 0097,Small Business,In-Store,2024-08-06
+CU0098,Customer 0098,Consumer,In-Store,2024-12-23
+CU0099,Customer 0099,Small Business,Loyalty App,2025-01-13
+CU0100,Customer 0100,Consumer,In-Store,2025-07-10
+CU0101,Customer 0101,Corporate,Omnichannel,2025-10-31
+CU0102,Customer 0102,Consumer,Omnichannel,2025-07-21
+CU0103,Customer 0103,Consumer,Omnichannel,2024-05-17
+CU0104,Customer 0104,Consumer,Loyalty App,2025-07-20
+CU0105,Customer 0105,Consumer,In-Store,2024-08-03
+CU0106,Customer 0106,Corporate,In-Store,2025-10-11
+CU0107,Customer 0107,Small Business,Omnichannel,2024-09-14
+CU0108,Customer 0108,Small Business,Loyalty App,2024-04-04
+CU0109,Customer 0109,Corporate,Loyalty App,2024-02-15
+CU0110,Customer 0110,Consumer,Omnichannel,2025-10-14
+CU0111,Customer 0111,Small Business,In-Store,2025-03-28
+CU0112,Customer 0112,Consumer,In-Store,2024-01-10
+CU0113,Customer 0113,Consumer,Loyalty App,2024-06-01
+CU0114,Customer 0114,Consumer,Loyalty App,2025-08-19
+CU0115,Customer 0115,Consumer,In-Store,2024-02-12
+CU0116,Customer 0116,Consumer,Loyalty App,2024-02-10
+CU0117,Customer 0117,Small Business,In-Store,2024-09-12
+CU0118,Customer 0118,Corporate,In-Store,2025-07-27
+CU0119,Customer 0119,Small Business,In-Store,2025-09-27
+CU0120,Customer 0120,Corporate,Loyalty App,2024-08-30
+CU0121,Customer 0121,Small Business,Loyalty App,2024-06-30
+CU0122,Customer 0122,Small Business,In-Store,2024-12-06
+CU0123,Customer 0123,Corporate,In-Store,2024-09-11
+CU0124,Customer 0124,Consumer,Omnichannel,2024-04-20
+CU0125,Customer 0125,Consumer,In-Store,2025-04-26
+CU0126,Customer 0126,Consumer,Loyalty App,2025-04-16
+CU0127,Customer 0127,Consumer,Loyalty App,2024-08-21
+CU0128,Customer 0128,Consumer,Omnichannel,2025-02-12
+CU0129,Customer 0129,Consumer,Loyalty App,2024-10-12
+CU0130,Customer 0130,Consumer,Omnichannel,2025-07-03
+CU0131,Customer 0131,Consumer,In-Store,2024-09-24
+CU0132,Customer 0132,Consumer,Loyalty App,2024-09-28
+CU0133,Customer 0133,Consumer,Omnichannel,2024-12-19
+CU0134,Customer 0134,Corporate,In-Store,2025-09-12
+CU0135,Customer 0135,Small Business,In-Store,2025-08-13
+CU0136,Customer 0136,Consumer,In-Store,2025-03-22
+CU0137,Customer 0137,Consumer,Loyalty App,2025-07-05
+CU0138,Customer 0138,Corporate,Loyalty App,2024-07-20
+CU0139,Customer 0139,Consumer,In-Store,2025-11-11
+CU0140,Customer 0140,Small Business,Omnichannel,2025-11-10
+CU0141,Customer 0141,Small Business,Omnichannel,2024-11-03
+CU0142,Customer 0142,Consumer,Omnichannel,2024-11-30
+CU0143,Customer 0143,Consumer,In-Store,2024-05-10
+CU0144,Customer 0144,Consumer,Omnichannel,2025-01-23
+CU0145,Customer 0145,Corporate,Loyalty App,2025-09-22
+CU0146,Customer 0146,Consumer,In-Store,2024-01-01
+CU0147,Customer 0147,Consumer,In-Store,2025-08-16
+CU0148,Customer 0148,Corporate,In-Store,2025-03-28
+CU0149,Customer 0149,Consumer,In-Store,2025-04-29
+CU0150,Customer 0150,Corporate,Loyalty App,2024-06-22
+CU0151,Customer 0151,Corporate,In-Store,2025-11-10
+CU0152,Customer 0152,Corporate,In-Store,2024-08-28
+CU0153,Customer 0153,Corporate,In-Store,2024-07-22
+CU0154,Customer 0154,Consumer,In-Store,2025-05-01
+CU0155,Customer 0155,Corporate,Omnichannel,2025-04-11
+CU0156,Customer 0156,Consumer,Omnichannel,2024-07-18
+CU0157,Customer 0157,Corporate,In-Store,2025-02-13
+CU0158,Customer 0158,Consumer,Omnichannel,2024-01-06
+CU0159,Customer 0159,Small Business,Loyalty App,2024-04-19
+CU0160,Customer 0160,Corporate,In-Store,2025-06-14
+CU0161,Customer 0161,Consumer,Omnichannel,2024-05-04
+CU0162,Customer 0162,Consumer,Loyalty App,2025-06-27
+CU0163,Customer 0163,Small Business,Omnichannel,2025-03-29
+CU0164,Customer 0164,Corporate,Omnichannel,2025-05-31
+CU0165,Customer 0165,Consumer,Loyalty App,2025-04-01
+CU0166,Customer 0166,Small Business,Omnichannel,2025-05-01
+CU0167,Customer 0167,Consumer,Omnichannel,2025-10-14
+CU0168,Customer 0168,Consumer,Omnichannel,2025-05-11
+CU0169,Customer 0169,Corporate,In-Store,2024-03-20
+CU0170,Customer 0170,Corporate,In-Store,2024-12-09
+CU0171,Customer 0171,Consumer,Omnichannel,2024-05-21
+CU0172,Customer 0172,Consumer,In-Store,2024-06-05
+CU0173,Customer 0173,Corporate,In-Store,2025-02-21
+CU0174,Customer 0174,Consumer,In-Store,2024-03-04
+CU0175,Customer 0175,Consumer,In-Store,2025-08-21
+CU0176,Customer 0176,Small Business,In-Store,2025-08-12
+CU0177,Customer 0177,Consumer,In-Store,2024-12-26
+CU0178,Customer 0178,Consumer,In-Store,2025-03-05
+CU0179,Customer 0179,Consumer,Omnichannel,2025-09-09
+CU0180,Customer 0180,Small Business,In-Store,2024-10-06
+CU0181,Customer 0181,Consumer,In-Store,2024-12-10
+CU0182,Customer 0182,Corporate,Omnichannel,2024-06-18
+CU0183,Customer 0183,Small Business,Loyalty App,2025-09-29
+CU0184,Customer 0184,Consumer,Loyalty App,2025-08-29
+CU0185,Customer 0185,Consumer,In-Store,2025-10-20
+CU0186,Customer 0186,Consumer,Loyalty App,2024-07-05
+CU0187,Customer 0187,Consumer,In-Store,2024-08-04
+CU0188,Customer 0188,Consumer,In-Store,2025-01-23
+CU0189,Customer 0189,Consumer,Loyalty App,2025-03-07
+CU0190,Customer 0190,Consumer,In-Store,2024-01-20
+CU0191,Customer 0191,Corporate,In-Store,2024-12-24
+CU0192,Customer 0192,Consumer,In-Store,2025-10-29
+CU0193,Customer 0193,Consumer,In-Store,2024-09-10
+CU0194,Customer 0194,Consumer,In-Store,2024-06-05
+CU0195,Customer 0195,Consumer,In-Store,2024-04-27
+CU0196,Customer 0196,Consumer,In-Store,2024-09-19
+CU0197,Customer 0197,Corporate,In-Store,2025-09-13
+CU0198,Customer 0198,Small Business,Omnichannel,2024-06-16
+CU0199,Customer 0199,Small Business,In-Store,2024-01-27
+CU0200,Customer 0200,Small Business,Omnichannel,2025-01-19
+CU0201,Customer 0201,Consumer,Omnichannel,2024-03-18
+CU0202,Customer 0202,Consumer,Loyalty App,2024-09-05
+CU0203,Customer 0203,Consumer,Omnichannel,2025-09-06
+CU0204,Customer 0204,Corporate,Omnichannel,2025-08-02
+CU0205,Customer 0205,Corporate,In-Store,2025-03-14
+CU0206,Customer 0206,Corporate,In-Store,2025-10-25
+CU0207,Customer 0207,Consumer,Loyalty App,2025-05-16
+CU0208,Customer 0208,Consumer,Loyalty App,2025-10-12
+CU0209,Customer 0209,Small Business,In-Store,2024-06-05
+CU0210,Customer 0210,Consumer,Omnichannel,2025-10-28
+CU0211,Customer 0211,Consumer,Loyalty App,2025-07-05
+CU0212,Customer 0212,Corporate,In-Store,2025-08-29
+CU0213,Customer 0213,Consumer,Loyalty App,2024-03-29
+CU0214,Customer 0214,Consumer,In-Store,2025-04-20
+CU0215,Customer 0215,Consumer,Omnichannel,2024-12-10
+CU0216,Customer 0216,Consumer,Loyalty App,2024-07-05
+CU0217,Customer 0217,Consumer,In-Store,2024-09-21
+CU0218,Customer 0218,Consumer,Loyalty App,2024-10-09
+CU0219,Customer 0219,Consumer,Omnichannel,2024-07-14
+CU0220,Customer 0220,Consumer,Omnichannel,2025-05-15
+CU0221,Customer 0221,Consumer,In-Store,2025-05-02
+CU0222,Customer 0222,Corporate,In-Store,2024-01-18
+CU0223,Customer 0223,Consumer,In-Store,2024-09-06
+CU0224,Customer 0224,Consumer,Omnichannel,2025-04-29
+CU0225,Customer 0225,Consumer,In-Store,2025-07-17
+CU0226,Customer 0226,Consumer,Omnichannel,2024-10-04
+CU0227,Customer 0227,Consumer,In-Store,2024-07-16
+CU0228,Customer 0228,Consumer,Omnichannel,2024-07-08
+CU0229,Customer 0229,Consumer,Omnichannel,2024-10-10
+CU0230,Customer 0230,Corporate,Loyalty App,2025-06-21
+CU0231,Customer 0231,Consumer,Loyalty App,2024-07-17
+CU0232,Customer 0232,Consumer,In-Store,2024-11-05
+CU0233,Customer 0233,Consumer,Omnichannel,2024-10-07
+CU0234,Customer 0234,Consumer,In-Store,2024-10-26
+CU0235,Customer 0235,Corporate,In-Store,2025-05-17
+CU0236,Customer 0236,Consumer,In-Store,2024-10-18
+CU0237,Customer 0237,Consumer,In-Store,2024-07-07
+CU0238,Customer 0238,Small Business,In-Store,2025-05-04
+CU0239,Customer 0239,Consumer,In-Store,2025-05-18
+CU0240,Customer 0240,Consumer,Omnichannel,2024-02-24
+CU0241,Customer 0241,Consumer,Loyalty App,2024-11-07
+CU0242,Customer 0242,Consumer,In-Store,2025-07-25
+CU0243,Customer 0243,Corporate,Omnichannel,2025-09-25
+CU0244,Customer 0244,Consumer,Omnichannel,2025-04-06
+CU0245,Customer 0245,Small Business,In-Store,2025-08-25
+CU0246,Customer 0246,Small Business,In-Store,2025-09-27
+CU0247,Customer 0247,Consumer,Loyalty App,2024-04-11
+CU0248,Customer 0248,Small Business,In-Store,2024-08-04
+CU0249,Customer 0249,Consumer,In-Store,2024-09-02
+CU0250,Customer 0250,Consumer,In-Store,2024-01-03

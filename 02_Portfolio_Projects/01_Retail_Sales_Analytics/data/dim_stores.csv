@@ -1,0 +1,9 @@
+store_id,store_name,country,region,store_format
+ST01,London Flagship,UK,Europe,Flagship
+ST02,Manchester Retail Park,UK,Europe,Standard
+ST03,New York Midtown,USA,North America,Flagship
+ST04,Austin Outlet,USA,North America,Outlet
+ST05,Dubai Mall Kiosk,UAE,MENA,Express
+ST06,Chennai Express Hub,India,APAC,Standard
+ST07,Bengaluru High Street,India,APAC,Flagship
+ST08,Singapore Marina,Singapore,APAC,Express

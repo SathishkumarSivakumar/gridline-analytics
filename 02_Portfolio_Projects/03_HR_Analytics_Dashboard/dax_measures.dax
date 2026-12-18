@@ -1,0 +1,36 @@
+// Project 3: HR Analytics - Copy-Paste DAX Measures
+
+// Calculated Column on hr_employees:
+Overtime Band =
+SWITCH(
+    TRUE(),
+    hr_employees[avg_overtime_hrs_month] = 0, "0 hrs (None)",
+    hr_employees[avg_overtime_hrs_month] <= 12, "1-12 hrs (Moderate)",
+    "20+ hrs (Burnout Risk)"
+)
+
+// Measures:
+Total Employees Tracked = COUNTROWS(hr_employees)
+
+Active Headcount =
+CALCULATE(COUNTROWS(hr_employees), hr_employees[attrition_flag] = 0)
+
+Leavers =
+CALCULATE(COUNTROWS(hr_employees), hr_employees[attrition_flag] = 1)
+
+Attrition Rate % =
+DIVIDE([Leavers], [Total Employees Tracked], 0)
+
+Avg Annual Salary = AVERAGE(hr_employees[annual_salary_usd])
+
+Avg Engagement Score = AVERAGE(hr_performance_surveys[engagement_score])
+
+Avg Tenure Years = AVERAGE(hr_employees[tenure_years])
+
+High Risk Active Staff =
+CALCULATE(
+    COUNTROWS(hr_employees),
+    hr_employees[attrition_flag] = 0,
+    hr_employees[avg_overtime_hrs_month] >= 20,
+    RELATED(hr_performance_surveys[engagement_score]) <= 2
+)

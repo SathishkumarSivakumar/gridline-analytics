@@ -1,0 +1,13 @@
+product_id,product_name,category,sub_category,unit_price_usd,unit_cost_usd
+PR001,Wireless Noise-Canceling Headphones,Electronics,Audio,149.0,72.0
+PR002,USB-C Multiport Dock,Electronics,Accessories,59.0,21.0
+PR003,Ergonomic Laptop Stand,Office,Workspace,45.0,15.0
+PR004,Mechanical Keyboard TKL,Electronics,Peripherals,119.0,52.0
+PR005,Smart Fitness Band,Wearables,Health,89.0,36.0
+PR006,Insulated Steel Bottle 1L,Lifestyle,Travel,29.0,9.0
+PR007,Leather Commuter Backpack,Lifestyle,Bags,135.0,54.0
+PR008,4K Webcam Pro,Electronics,Peripherals,129.0,58.0
+PR009,Desk LED Light Bar,Office,Lighting,54.0,19.0
+PR010,Portable SSD 1TB,Electronics,Storage,109.0,61.0
+PR011,Bamboo Desk Organizer,Office,Workspace,34.0,11.0
+PR012,Fast GaN Charger 65W,Electronics,Accessories,49.0,17.0

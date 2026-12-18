@@ -1,0 +1,136 @@
+Order ID,Order Date,Country,Product,Qty,Unit Price,Discount,Status
+INV-1001,2026-05-11, canada,  BI Connector Pro ,5,$85.00,,Refunded
+INV-1002,04-05-2026,USA ,  Automation Pack ,1,USD 240.00,10%,Refunded
+INV-1003,06/07/2026,USA,  Cloud Analytics Seat ,1,120.00,10%,paid 
+INV-1004,2026-02-28,Canada,  Cloud Analytics Seat ,1,120.00,10%,cancelled
+INV-1005,02-04-2026,Canada,  Cloud Analytics Seat ,,120.00,0.05,Pending
+INV-1006,04/09/2026,USA ,  Executive Support ,3,350.00,10%,Refunded
+INV-1007,25/03/2026,USA ,  Cloud Analytics Seat ,1,120.00,,Paid
+INV-1008,09-19-2026,Canada,  Cloud Analytics Seat ,3,120.00,10%,PAID
+INV-1009,27/01/2026,USA,  Executive Support ,2,$350.00,,paid 
+INV-1010,2026-01-23, canada,  Cloud Analytics Seat ,3,120.00,,Paid
+INV-1011,08/03/2026, canada,  Cloud Analytics Seat ,1,$120.00,0%,paid 
+INV-1012,07-19-2026,Canada,  Executive Support ,2,350.00,,Refunded
+INV-1013,09/09/2026,Canada,  BI Connector Pro ,1,USD 85.00,10%,Paid
+INV-1014,2026-02-17,USA ,  Executive Support ,1,350.00,,Pending
+INV-1015,07-07-2026,Canada,  Automation Pack ,1,USD 240.00,15%,PAID
+INV-1016,25/04/2026,USA,  Executive Support ,-1,350.00,,Refunded
+INV-1017,05-13-2026,USA,  Cloud Analytics Seat ,1,$120.00,10%,PAID
+INV-1018,01-07-2026,USA ,  Cloud Analytics Seat ,5,USD 120.00,10%,PAID
+INV-1019,2026-11-11,Canada,  Cloud Analytics Seat ,5,120.00,15%,cancelled
+INV-1020,01-15-2026, canada,  Executive Support ,2,350.00,0%,Pending
+INV-1020,01-15-2026, canada,  Executive Support ,2,350.00,0%,Pending
+INV-1021,2026-01-13,USA ,  Automation Pack ,5,240.00,10%,Refunded
+INV-1022,2026-02-03,Canada,  Cloud Analytics Seat ,1,120.00,0.05,PAID
+INV-1023,04-16-2026,Canada,  Executive Support ,3,350.00,,cancelled
+INV-1024,10-21-2026,USA,  Automation Pack ,1,USD 240.00,15%,PAID
+INV-1025,09/04/2026, canada,  BI Connector Pro ,1,$85.00,0.05,Refunded
+INV-1026,10/05/2026, canada,  Cloud Analytics Seat ,2,120.00,10%,Paid
+INV-1027,14/10/2026,Canada,  Executive Support ,5,350.00,15%,PAID
+INV-1028,06/07/2026,Canada,  Executive Support ,2,$350.00,15%,PAID
+INV-1029,17/08/2026,USA ,  Cloud Analytics Seat ,1,120.00,0.05,Refunded
+INV-1030,12/02/2026, canada,  Cloud Analytics Seat ,2,USD 120.00,,Refunded
+INV-1031,06-03-2026,USA,  BI Connector Pro ,1,USD 85.00,15%,Paid
+INV-1032,2026-07-08,USA ,  Executive Support ,1,350.00,0%,Paid
+INV-1032,2026-07-08,USA ,  Executive Support ,1,350.00,0%,Paid
+INV-1033,16/06/2026,USA,  Executive Support ,2,350.00,15%,paid 
+INV-1034,01-22-2026, canada,  BI Connector Pro ,5,85.00,0.05,Paid
+INV-1035,09-03-2026, canada,  Automation Pack ,2,240.00,10%,Paid
+INV-1036,24/08/2026,Canada,  Executive Support ,1,$350.00,,paid 
+INV-1037,09-11-2026,USA,  Automation Pack ,,240.00,0%,Paid
+INV-1037,09-11-2026,USA,  Automation Pack ,,240.00,0%,Paid
+INV-1038,09-08-2026,USA ,  Executive Support ,5,350.00,,paid 
+INV-1039,10/04/2026, canada,  Cloud Analytics Seat ,2,120.00,10%,Pending
+INV-1040,2026-07-05,USA ,  Cloud Analytics Seat ,1,$120.00,0.05,Pending
+INV-1041,2026-08-17,USA,  Executive Support ,,USD 350.00,,Paid
+INV-1042,2026-06-15,USA ,  BI Connector Pro ,,85.00,0%,cancelled
+INV-1043,2026-09-09, canada,  Automation Pack ,1,$240.00,0.05,cancelled
+INV-1044,11-01-2026,Canada,  BI Connector Pro ,3,85.00,0%,cancelled
+INV-1045,2026-11-13,Canada,  BI Connector Pro ,1,USD 85.00,0.05,PAID
+INV-1046,2026-10-15,USA,  Executive Support ,1,USD 350.00,15%,Refunded
+INV-1046,2026-10-15,USA,  Executive Support ,1,USD 350.00,15%,Refunded
+INV-1047,2026-05-14,Canada,  Automation Pack ,2,$240.00,15%,paid 
+INV-1048,23/02/2026, canada,  Executive Support ,1,350.00,10%,paid 
+INV-1048,23/02/2026, canada,  Executive Support ,1,350.00,10%,paid 
+INV-1049,13/04/2026,USA ,  Cloud Analytics Seat ,2,120.00,0.05,Refunded
+INV-1050,10-17-2026, canada,  BI Connector Pro ,-1,USD 85.00,0%,Refunded
+INV-1050,10-17-2026, canada,  BI Connector Pro ,-1,USD 85.00,0%,Refunded
+INV-1051,14/01/2026,Canada,  Automation Pack ,1,240.00,,Paid
+INV-1052,14/08/2026,USA,  Automation Pack ,5,USD 240.00,0%,paid 
+INV-1053,2026-09-20,USA,  Automation Pack ,1,USD 240.00,,PAID
+INV-1053,2026-09-20,USA,  Automation Pack ,1,USD 240.00,,PAID
+INV-1054,10/01/2026,USA,  Automation Pack ,1,240.00,0.05,Paid
+INV-1055,01/11/2026,Canada,  Cloud Analytics Seat ,3,120.00,0%,cancelled
+INV-1056,27/07/2026, canada,  BI Connector Pro ,2,$85.00,,Paid
+INV-1057,13/11/2026,USA,  Cloud Analytics Seat ,1,$120.00,10%,Pending
+INV-1058,2026-05-01,Canada,  Automation Pack ,2,240.00,,Refunded
+INV-1059,07-22-2026,Canada,  Executive Support ,1,350.00,0%,Paid
+INV-1060,07/05/2026,USA,  Automation Pack ,1,USD 240.00,10%,Refunded
+INV-1061,2026-10-02,Canada,  BI Connector Pro ,2,USD 85.00,15%,Refunded
+INV-1062,09-19-2026,Canada,  BI Connector Pro ,3,85.00,10%,paid 
+INV-1063,07-04-2026, canada,  Cloud Analytics Seat ,3,$120.00,10%,Pending
+INV-1063,07-04-2026, canada,  Cloud Analytics Seat ,3,$120.00,10%,Pending
+INV-1064,01-28-2026,Canada,  Executive Support ,2,USD 350.00,15%,PAID
+INV-1065,2026-05-01,USA ,  BI Connector Pro ,2,85.00,0%,cancelled
+INV-1066,01-17-2026, canada,  BI Connector Pro ,1,85.00,0.05,PAID
+INV-1067,11/08/2026,USA ,  Executive Support ,-1,USD 350.00,0%,PAID
+INV-1068,11/01/2026,Canada,  Cloud Analytics Seat ,2,$120.00,10%,PAID
+INV-1069,14/09/2026,USA ,  Cloud Analytics Seat ,3,$120.00,10%,paid 
+INV-1070,2026-09-22,USA ,  BI Connector Pro ,5,$85.00,0.05,Refunded
+INV-1071,02/07/2026,USA,  Automation Pack ,-1,$240.00,15%,Refunded
+INV-1072,11-02-2026,USA,  Executive Support ,3,350.00,0.05,PAID
+INV-1073,01-02-2026,USA ,  Cloud Analytics Seat ,1,USD 120.00,,paid 
+INV-1074,11-10-2026, canada,  Cloud Analytics Seat ,1,120.00,,cancelled
+INV-1075,2026-03-22,Canada,  Executive Support ,2,350.00,,Paid
+INV-1076,06/08/2026,USA,  Automation Pack ,1,240.00,15%,Pending
+INV-1077,09-17-2026, canada,  Executive Support ,1,350.00,10%,Refunded
+INV-1078,09/04/2026, canada,  Executive Support ,2,350.00,0%,Paid
+INV-1079,17/05/2026, canada,  BI Connector Pro ,,85.00,0%,Pending
+INV-1080,2026-03-23,USA ,  Automation Pack ,1,240.00,,Pending
+INV-1081,10-12-2026, canada,  Executive Support ,2,USD 350.00,15%,PAID
+INV-1081,10-12-2026, canada,  Executive Support ,2,USD 350.00,15%,PAID
+INV-1082,11-26-2026,Canada,  Automation Pack ,3,USD 240.00,,Paid
+INV-1082,11-26-2026,Canada,  Automation Pack ,3,USD 240.00,,Paid
+INV-1083,2026-07-26,USA ,  Executive Support ,5,USD 350.00,0.05,Pending
+INV-1084,2026-07-18,Canada,  Cloud Analytics Seat ,1,120.00,0.05,Paid
+INV-1085,27/06/2026, canada,  Automation Pack ,,USD 240.00,15%,cancelled
+INV-1086,09/02/2026,USA ,  Automation Pack ,-1,$240.00,15%,cancelled
+INV-1087,2026-06-04,USA ,  Cloud Analytics Seat ,1,$120.00,,Pending
+INV-1088,10/09/2026,Canada,  Executive Support ,1,350.00,10%,PAID
+INV-1089,2026-04-21, canada,  BI Connector Pro ,2,$85.00,0.05,Pending
+INV-1090,08-08-2026,Canada,  BI Connector Pro ,2,85.00,0%,Refunded
+INV-1091,10-01-2026,USA,  Cloud Analytics Seat ,,$120.00,,paid 
+INV-1092,03-03-2026, canada,  Cloud Analytics Seat ,2,120.00,,PAID
+INV-1093,2026-10-01, canada,  Cloud Analytics Seat ,1,120.00,10%,cancelled
+INV-1094,2026-10-06, canada,  Cloud Analytics Seat ,1,120.00,10%,Refunded
+INV-1095,06-21-2026,USA ,  Executive Support ,1,USD 350.00,0%,PAID
+INV-1096,2026-01-09,USA,  Executive Support ,5,$350.00,,Paid
+INV-1097,01-22-2026,USA ,  Executive Support ,5,USD 350.00,0%,paid 
+INV-1098,2026-11-02, canada,  Executive Support ,1,$350.00,10%,PAID
+INV-1099,08-15-2026,USA ,  Cloud Analytics Seat ,1,120.00,0.05,cancelled
+INV-1100,02-17-2026, canada,  Cloud Analytics Seat ,1,$120.00,0%,paid 
+INV-1101,09/05/2026,USA,  Cloud Analytics Seat ,5,120.00,15%,Paid
+INV-1101,09/05/2026,USA,  Cloud Analytics Seat ,5,120.00,15%,Paid
+INV-1102,2026-02-05, canada,  Executive Support ,3,350.00,0.05,PAID
+INV-1103,14/08/2026,USA,  Executive Support ,3,$350.00,0.05,Pending
+INV-1104,2026-02-19,Canada,  Automation Pack ,1,USD 240.00,0.05,Refunded
+INV-1105,25/05/2026,Canada,  BI Connector Pro ,5,85.00,10%,Pending
+INV-1106,07-12-2026,USA ,  Executive Support ,2,$350.00,15%,Refunded
+INV-1107,2026-07-26,USA ,  Automation Pack ,3,$240.00,0.05,PAID
+INV-1108,2026-05-12,USA ,  Cloud Analytics Seat ,2,$120.00,0.05,paid 
+INV-1108,2026-05-12,USA ,  Cloud Analytics Seat ,2,$120.00,0.05,paid 
+INV-1109,2026-06-09,Canada,  Cloud Analytics Seat ,1,120.00,,cancelled
+INV-1110,06-24-2026,Canada,  Cloud Analytics Seat ,3,120.00,0%,Refunded
+INV-1111,06-09-2026,USA,  Cloud Analytics Seat ,2,USD 120.00,0%,Refunded
+INV-1112,22/03/2026,Canada,  Cloud Analytics Seat ,2,120.00,15%,Pending
+INV-1113,09-27-2026,USA ,  Automation Pack ,2,240.00,0%,paid 
+INV-1114,2026-05-09, canada,  Executive Support ,1,USD 350.00,,paid 
+INV-1115,11/02/2026,USA,  Automation Pack ,2,240.00,,PAID
+INV-1116,2026-10-14, canada,  Cloud Analytics Seat ,1,120.00,15%,Pending
+INV-1117,2026-01-05,USA,  Executive Support ,1,USD 350.00,10%,Pending
+INV-1117,2026-01-05,USA,  Executive Support ,1,USD 350.00,10%,Pending
+INV-1118,13/10/2026, canada,  Cloud Analytics Seat ,5,120.00,10%,Paid
+INV-1119,07-22-2026,USA,  Cloud Analytics Seat ,2,120.00,0.05,Pending
+INV-1120,10-05-2026, canada,  Cloud Analytics Seat ,1,120.00,0.05,cancelled
+INV-1120,10-05-2026, canada,  Cloud Analytics Seat ,1,120.00,0.05,cancelled
+INV-1121,2026-99-99,USA ,Automation Pack,2,$240.00,0%,Paid

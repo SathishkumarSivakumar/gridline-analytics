@@ -1,0 +1,131 @@
+Order ID,Order Date,Country,Product,Qty,Unit Price,Discount,Status
+INV-1122,07-03-2026,UK,  Automation Pack ,1,$240.00,10%,cancelled
+INV-1123,2026-07-11,UK,  Cloud Analytics Seat ,1,$120.00,,PAID
+INV-1124,08-02-2026,uk ,  Automation Pack ,3,240.00,0.05,PAID
+INV-1125,22/03/2026,uk ,  Automation Pack ,1,240.00,0%,paid 
+INV-1126,04-02-2026,uk ,  Executive Support ,,350.00,0%,PAID
+INV-1127,05-05-2026,uk ,  Cloud Analytics Seat ,2,USD 120.00,10%,cancelled
+INV-1128,10/08/2026,Germany,  BI Connector Pro ,2,85.00,10%,cancelled
+INV-1129,2026-02-12, France,  Automation Pack ,5,240.00,0.05,Refunded
+INV-1130,2026-10-13,Germany,  Automation Pack ,1,240.00,0%,PAID
+INV-1131,2026-11-09,UK,  Automation Pack ,1,$240.00,15%,Pending
+INV-1132,08-10-2026,UK,  Executive Support ,5,350.00,,cancelled
+INV-1133,02-13-2026,Germany,  Cloud Analytics Seat ,2,120.00,10%,cancelled
+INV-1133,02-13-2026,Germany,  Cloud Analytics Seat ,2,120.00,10%,cancelled
+INV-1134,03-13-2026,uk ,  Executive Support ,1,$350.00,10%,cancelled
+INV-1135,2026-11-21,uk ,  Automation Pack ,-1,240.00,15%,Refunded
+INV-1136,15/03/2026, France,  Executive Support ,2,USD 350.00,10%,cancelled
+INV-1137,15/02/2026,uk ,  Cloud Analytics Seat ,1,120.00,0.05,cancelled
+INV-1138,09/01/2026, France,  Automation Pack ,3,USD 240.00,10%,cancelled
+INV-1139,10-05-2026,UK,  Cloud Analytics Seat ,2,120.00,0.05,Pending
+INV-1140,2026-09-16,Germany,  Automation Pack ,1,$240.00,15%,paid 
+INV-1141,02-06-2026, France,  Executive Support ,2,USD 350.00,0.05,paid 
+INV-1142,11-02-2026, France,  Automation Pack ,2,240.00,10%,paid 
+INV-1143,2026-07-24,UK,  BI Connector Pro ,1,85.00,10%,PAID
+INV-1144,2026-06-08, France,  Executive Support ,-1,$350.00,0.05,cancelled
+INV-1145,01-22-2026,Germany,  BI Connector Pro ,,$85.00,10%,Refunded
+INV-1146,10-27-2026,uk ,  BI Connector Pro ,2,$85.00,15%,PAID
+INV-1147,25/04/2026,UK,  Automation Pack ,1,240.00,,cancelled
+INV-1148,2026-04-12,uk ,  BI Connector Pro ,3,85.00,15%,PAID
+INV-1149,24/08/2026,uk ,  Executive Support ,,350.00,0.05,PAID
+INV-1150,01-03-2026,uk ,  BI Connector Pro ,,$85.00,0.05,cancelled
+INV-1151,09-19-2026, France,  BI Connector Pro ,1,85.00,15%,Pending
+INV-1152,2026-05-05,uk ,  Cloud Analytics Seat ,-1,120.00,,PAID
+INV-1153,06-18-2026, France,  BI Connector Pro ,1,85.00,,paid 
+INV-1154,07/03/2026,Germany,  BI Connector Pro ,5,85.00,0.05,cancelled
+INV-1155,17/06/2026,UK,  BI Connector Pro ,1,85.00,,Paid
+INV-1156,2026-02-24,Germany,  Cloud Analytics Seat ,2,$120.00,,Refunded
+INV-1157,2026-08-04, France,  BI Connector Pro ,1,85.00,15%,Paid
+INV-1157,2026-08-04, France,  BI Connector Pro ,1,85.00,15%,Paid
+INV-1158,21/08/2026,Germany,  Executive Support ,1,350.00,,Pending
+INV-1159,07-22-2026,uk ,  Automation Pack ,1,240.00,0.05,PAID
+INV-1160,2026-05-18,UK,  Cloud Analytics Seat ,5,120.00,0.05,Refunded
+INV-1160,2026-05-18,UK,  Cloud Analytics Seat ,5,120.00,0.05,Refunded
+INV-1161,18/09/2026,uk ,  BI Connector Pro ,3,USD 85.00,15%,cancelled
+INV-1162,09-07-2026,Germany,  BI Connector Pro ,3,$85.00,10%,Refunded
+INV-1163,11-05-2026, France,  Executive Support ,1,$350.00,0%,cancelled
+INV-1164,02-15-2026,UK,  Executive Support ,1,350.00,0%,cancelled
+INV-1165,13/01/2026,Germany,  Executive Support ,2,350.00,,PAID
+INV-1166,06-14-2026,Germany,  BI Connector Pro ,,$85.00,,Paid
+INV-1167,10/09/2026,uk ,  BI Connector Pro ,5,USD 85.00,0.05,Paid
+INV-1168,03-11-2026, France,  Cloud Analytics Seat ,5,120.00,10%,PAID
+INV-1169,2026-08-17, France,  Cloud Analytics Seat ,1,$120.00,,Pending
+INV-1170,19/07/2026,Germany,  Executive Support ,2,350.00,0.05,Pending
+INV-1171,2026-08-07, France,  Executive Support ,3,350.00,0%,paid 
+INV-1172,2026-05-11,uk ,  Executive Support ,2,350.00,,PAID
+INV-1172,2026-05-11,uk ,  Executive Support ,2,350.00,,PAID
+INV-1173,15/01/2026,uk ,  BI Connector Pro ,,USD 85.00,0%,PAID
+INV-1174,22/10/2026,UK,  BI Connector Pro ,5,USD 85.00,0%,paid 
+INV-1175,01-01-2026,UK,  Executive Support ,1,$350.00,15%,paid 
+INV-1176,17/01/2026,Germany,  Automation Pack ,2,240.00,,Paid
+INV-1177,15/11/2026, France,  Executive Support ,3,$350.00,0.05,Refunded
+INV-1178,25/06/2026,Germany,  Cloud Analytics Seat ,5,120.00,,cancelled
+INV-1179,03-19-2026,uk ,  Automation Pack ,1,USD 240.00,15%,Paid
+INV-1180,07-09-2026, France,  BI Connector Pro ,3,USD 85.00,15%,cancelled
+INV-1181,12/11/2026,Germany,  Cloud Analytics Seat ,1,USD 120.00,10%,Paid
+INV-1182,2026-09-23, France,  Executive Support ,1,350.00,0.05,Pending
+INV-1182,2026-09-23, France,  Executive Support ,1,350.00,0.05,Pending
+INV-1183,2026-11-21,UK,  Automation Pack ,2,USD 240.00,0%,Pending
+INV-1184,06-01-2026,Germany,  BI Connector Pro ,1,USD 85.00,15%,paid 
+INV-1185,07-18-2026,Germany,  Automation Pack ,,240.00,0%,Pending
+INV-1186,02-07-2026,uk ,  Executive Support ,1,$350.00,0%,paid 
+INV-1187,2026-06-04,UK,  Automation Pack ,3,240.00,10%,Paid
+INV-1188,22/03/2026,Germany,  Automation Pack ,2,240.00,15%,Refunded
+INV-1189,2026-07-15,UK,  BI Connector Pro ,1,$85.00,15%,Refunded
+INV-1190,28/05/2026,Germany,  Cloud Analytics Seat ,1,$120.00,0%,cancelled
+INV-1191,02-10-2026,Germany,  Executive Support ,3,350.00,15%,Pending
+INV-1192,17/02/2026,UK,  Cloud Analytics Seat ,1,120.00,,Paid
+INV-1193,21/01/2026, France,  Cloud Analytics Seat ,3,120.00,10%,Refunded
+INV-1194,08-20-2026,Germany,  Cloud Analytics Seat ,1,120.00,10%,cancelled
+INV-1195,2026-07-21,UK,  Cloud Analytics Seat ,1,$120.00,0.05,Paid
+INV-1196,10-08-2026,uk ,  Cloud Analytics Seat ,2,120.00,0.05,paid 
+INV-1197,13/09/2026,UK,  Automation Pack ,5,240.00,15%,Paid
+INV-1198,2026-09-05,UK,  BI Connector Pro ,2,$85.00,,paid 
+INV-1199,08-12-2026, France,  Automation Pack ,1,240.00,10%,Paid
+INV-1200,2026-09-25,UK,  Executive Support ,1,$350.00,0.05,Pending
+INV-1201,2026-01-15,Germany,  BI Connector Pro ,2,$85.00,10%,PAID
+INV-1202,01-19-2026,uk ,  Executive Support ,,USD 350.00,0%,cancelled
+INV-1203,03-08-2026,uk ,  Executive Support ,-1,350.00,,Paid
+INV-1204,10-08-2026, France,  BI Connector Pro ,2,USD 85.00,,paid 
+INV-1205,03-13-2026,UK,  Executive Support ,1,350.00,,PAID
+INV-1206,17/08/2026,uk ,  Automation Pack ,1,$240.00,10%,Pending
+INV-1207,07-16-2026,UK,  Cloud Analytics Seat ,1,USD 120.00,,paid 
+INV-1207,07-16-2026,UK,  Cloud Analytics Seat ,1,USD 120.00,,paid 
+INV-1208,05/07/2026,Germany,  Executive Support ,3,350.00,,PAID
+INV-1209,11-25-2026,uk ,  BI Connector Pro ,2,$85.00,0.05,Paid
+INV-1210,04-22-2026,Germany,  BI Connector Pro ,5,$85.00,10%,Refunded
+INV-1211,2026-10-07,Germany,  BI Connector Pro ,,$85.00,10%,paid 
+INV-1212,04-17-2026,Germany,  Automation Pack ,3,240.00,,paid 
+INV-1213,15/11/2026,UK,  BI Connector Pro ,2,USD 85.00,0%,Pending
+INV-1214,2026-06-23,Germany,  BI Connector Pro ,5,85.00,10%,Paid
+INV-1215,08-03-2026, France,  BI Connector Pro ,3,USD 85.00,0%,paid 
+INV-1216,09-21-2026,Germany,  Executive Support ,3,350.00,15%,paid 
+INV-1217,2026-09-16, France,  Executive Support ,1,$350.00,,Pending
+INV-1218,2026-04-21,UK,  Cloud Analytics Seat ,1,120.00,10%,Paid
+INV-1219,26/05/2026, France,  BI Connector Pro ,2,$85.00,0%,Refunded
+INV-1220,05/11/2026,UK,  Executive Support ,1,350.00,0%,Refunded
+INV-1221,2026-08-03, France,  BI Connector Pro ,-1,USD 85.00,0.05,cancelled
+INV-1222,16/03/2026,uk ,  BI Connector Pro ,1,$85.00,,Pending
+INV-1223,28/05/2026,UK,  Automation Pack ,2,240.00,15%,cancelled
+INV-1224,05-15-2026,uk ,  BI Connector Pro ,2,85.00,0.05,PAID
+INV-1225,2026-05-01,UK,  Automation Pack ,-1,240.00,10%,cancelled
+INV-1226,2026-07-16, France,  Executive Support ,1,350.00,0%,cancelled
+INV-1227,07-21-2026,UK,  Automation Pack ,1,$240.00,10%,paid 
+INV-1228,07-18-2026, France,  Executive Support ,3,$350.00,15%,PAID
+INV-1229,25/05/2026,UK,  Executive Support ,-1,$350.00,,Pending
+INV-1230,13/08/2026,uk ,  Executive Support ,5,350.00,,Pending
+INV-1231,08-12-2026,Germany,  Cloud Analytics Seat ,-1,120.00,10%,paid 
+INV-1231,08-12-2026,Germany,  Cloud Analytics Seat ,-1,120.00,10%,paid 
+INV-1232,13/02/2026,uk ,  BI Connector Pro ,5,85.00,0.05,Paid
+INV-1233,09/09/2026,Germany,  Cloud Analytics Seat ,2,USD 120.00,0.05,PAID
+INV-1234,2026-08-08, France,  BI Connector Pro ,3,USD 85.00,15%,Pending
+INV-1234,2026-08-08, France,  BI Connector Pro ,3,USD 85.00,15%,Pending
+INV-1235,16/05/2026,Germany,  Automation Pack ,-1,240.00,0%,paid 
+INV-1236,2026-09-16,Germany,  Executive Support ,2,$350.00,,cancelled
+INV-1236,2026-09-16,Germany,  Executive Support ,2,$350.00,,cancelled
+INV-1237,2026-11-04,UK,  Automation Pack ,1,240.00,10%,PAID
+INV-1238,24/05/2026, France,  Automation Pack ,5,$240.00,15%,cancelled
+INV-1239,2026-01-22,uk ,  Executive Support ,1,350.00,15%,Refunded
+INV-1240,23/03/2026, France,  Automation Pack ,-1,240.00,0%,cancelled
+INV-1241,01-10-2026,uk ,  Executive Support ,1,$350.00,0%,PAID
+INV-1242,2026-99-99,UK,Automation Pack,2,$240.00,0%,Paid
