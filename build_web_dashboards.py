@@ -1,9 +1,10 @@
 """
-Generates self-contained interactive HTML dashboards (dashboard.html) for
-Projects 1, 2, 3, and 5 directly from the verified SQLite databases.
-Zero external CDN dependencies (pure HTML/CSS/SVG + vanilla JS) so they work offline
-and on GitHub Pages with 100% real data from the project databases.
+Generates interactive, editorial-grade HTML dashboards (dashboard.html) for ALL 5
+portfolio projects directly from the verified SQLite databases and Project 4 CSVs.
+Includes live client-side slicers (filter by Region / Channel / Department / Tier / Exception),
+dynamic KPI recalculation, SVG charts, and sortable breakdown tables.
 """
+import csv
 import json
 import os
 import sqlite3
@@ -13,72 +14,84 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 PROJ_ROOT = os.path.join(ROOT, "02_Portfolio_Projects")
 
 
-def svg_bar_chart(items, value_fmt=lambda v: f"${v:,.0f}", bar_color="#1e40af"):
-    """items: list of (label, value, sublabel)"""
-    if not items:
-        return "<p>No data</p>"
-    max_val = max(v for _, v, _ in items) or 1
-    rows_html = []
-    for label, val, sub in items:
-        pct = max(2, round(val / max_val * 100, 1))
-        rows_html.append(
-            f'<div class="bar-row">'
-            f'  <div class="bar-label"><span>{escape(str(label))}</span><span class="bar-val">{escape(value_fmt(val))} <small>{escape(str(sub))}</small></span></div>'
-            f'  <div class="bar-track"><div class="bar-fill" style="width:{pct}%;background:{bar_color};"></div></div>'
-            f'</div>'
-        )
-    return "\n".join(rows_html)
+COMMON_CSS = """
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif; background: #fafaf9; color: #09090b; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  .num { font-variant-numeric: tabular-nums; }
+  .topbar { background: #ffffff; border-bottom: 1px solid #e4e4e7; padding: 16px 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; position: sticky; top: 0; z-index: 30; }
+  .topbar h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.015em; }
+  .topbar p { margin: 2px 0 0; color: #52525b; font-size: 0.85rem; }
+  .nav-actions { display: flex; gap: 14px; align-items: center; font-size: 0.86rem; font-weight: 600; }
+  .nav-actions a { text-decoration: none; color: #115e59; }
+  .nav-actions a:hover { text-decoration: underline; }
+  .container { max-width: 1140px; margin: 24px auto; padding: 0 24px 48px; }
+  .slicer-bar { background: #ffffff; border: 1px solid #e4e4e7; border-radius: 8px; padding: 12px 16px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .slicer-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .slicer-group label { font-size: 0.8rem; font-weight: 600; color: #52525b; text-transform: uppercase; letter-spacing: 0.05em; }
+  select, input[type="search"] { padding: 7px 11px; border: 1px solid #d4d4d8; border-radius: 6px; font-size: 0.86rem; background: #fafaf9; color: #09090b; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 18px; }
+  .kpi { background: #ffffff; border: 1px solid #e4e4e7; border-radius: 8px; padding: 16px 18px; }
+  .kpi-title { font-size: 0.74rem; color: #71717a; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+  .kpi-val { font-size: 1.55rem; font-weight: 700; color: #09090b; margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
+  .kpi-sub { font-size: 0.8rem; color: #52525b; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 18px; margin-bottom: 18px; }
+  .panel { background: #ffffff; border: 1px solid #e4e4e7; border-radius: 8px; padding: 20px; margin-bottom: 18px; }
+  .panel h2 { margin: 0 0 14px; font-size: 0.96rem; font-weight: 600; color: #09090b; border-bottom: 1px solid #f4f4f5; padding-bottom: 8px; }
+  .bar-row { margin-bottom: 11px; }
+  .bar-label { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 4px; gap: 8px; }
+  .bar-val { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar-val small { font-weight: 400; color: #71717a; }
+  .bar-track { height: 8px; background: #f4f4f5; border-radius: 4px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; transition: width 0.25s ease; }
+  .trend-svg { width: 100%; height: auto; display: block; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+  th { background: #f4f4f5; text-align: left; padding: 9px 10px; border-bottom: 1px solid #d4d4d8; font-weight: 600; cursor: pointer; user-select: none; }
+  th:hover { background: #e4e4e7; }
+  td { padding: 8px 10px; border-bottom: 1px solid #f4f4f5; }
+  tr:hover td { background: #fafaf9; }
+  .note-strip { font-size: 0.82rem; color: #52525b; background: #f4f4f5; border-left: 3px solid #0f766e; padding: 10px 14px; border-radius: 4px; margin-bottom: 18px; }
+"""
 
 
-def svg_trend_chart(points, color="#0d9488", val_prefix="$"):
-    """points: list of (label, value)"""
+def svg_trend_chart(points, color="#0f766e", val_prefix="$"):
     if not points:
         return ""
-    w, h = 760, 220
-    pad_l, pad_r, pad_t, pad_b = 52, 20, 20, 34
+    w, h = 760, 200
+    pad_l, pad_r, pad_t, pad_b = 54, 18, 18, 30
     plot_w = w - pad_l - pad_r
     plot_h = h - pad_t - pad_b
-    vals = [v for _, v in points]
-    max_v = max(vals) or 1
-    min_v = 0
+    max_v = max(v for _, v in points) or 1
     coords = []
     for i, (lbl, v) in enumerate(points):
         x = pad_l + (i / max(1, len(points) - 1)) * plot_w
-        y = pad_t + plot_h - ((v - min_v) / (max_v - min_v)) * plot_h
+        y = pad_t + plot_h - (v / max_v) * plot_h
         coords.append((x, y, lbl, v))
     poly = " ".join(f"{x:.1f},{y:.1f}" for x, y, _, _ in coords)
     area = f"{pad_l:.1f},{pad_t + plot_h:.1f} " + poly + f" {coords[-1][0]:.1f},{pad_t + plot_h:.1f}"
-
-    circles = []
-    x_labels = []
+    circles = [
+        f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.2" fill="{color}"><title>{escape(lbl)}: {val_prefix}{v:,.2f}</title></circle>'
+        for x, y, lbl, v in coords
+    ]
     step = max(1, len(coords) // 8)
-    for i, (x, y, lbl, v) in enumerate(coords):
-        circles.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.5" fill="{color}"><title>{escape(lbl)}: {val_prefix}{v:,.2f}</title></circle>')
-        if i % step == 0 or i == len(coords) - 1:
-            x_labels.append(f'<text x="{x:.1f}" y="{h - 10}" text-anchor="middle" font-size="10" fill="#64748b">{escape(lbl)}</text>')
-
+    x_labels = [
+        f'<text x="{x:.1f}" y="{h - 8}" text-anchor="middle" font-size="10" fill="#71717a">{escape(lbl)}</text>'
+        for i, (x, _, lbl, _) in enumerate(coords) if i % step == 0 or i == len(coords) - 1
+    ]
     return (
         f'<svg viewBox="0 0 {w} {h}" class="trend-svg">'
-        f'<line x1="{pad_l}" y1="{pad_t}" x2="{pad_l}" y2="{pad_t+plot_h}" stroke="#cbd5e1"/>'
-        f'<line x1="{pad_l}" y1="{pad_t+plot_h}" x2="{w-pad_r}" y2="{pad_t+plot_h}" stroke="#cbd5e1"/>'
-        f'<text x="{pad_l-6}" y="{pad_t+8}" text-anchor="end" font-size="10" fill="#64748b">{val_prefix}{max_v:,.0f}</text>'
-        f'<text x="{pad_l-6}" y="{pad_t+plot_h}" text-anchor="end" font-size="10" fill="#64748b">{val_prefix}0</text>'
-        f'<polygon points="{area}" fill="{color}" fill-opacity="0.12"/>'
-        f'<polyline points="{poly}" fill="none" stroke="{color}" stroke-width="2.5"/>'
+        f'<line x1="{pad_l}" y1="{pad_t}" x2="{pad_l}" y2="{pad_t+plot_h}" stroke="#e4e4e7"/>'
+        f'<line x1="{pad_l}" y1="{pad_t+plot_h}" x2="{w-pad_r}" y2="{pad_t+plot_h}" stroke="#e4e4e7"/>'
+        f'<text x="{pad_l-6}" y="{pad_t+8}" text-anchor="end" font-size="10" fill="#71717a">{val_prefix}{max_v:,.0f}</text>'
+        f'<text x="{pad_l-6}" y="{pad_t+plot_h}" text-anchor="end" font-size="10" fill="#71717a">{val_prefix}0</text>'
+        f'<polygon points="{area}" fill="{color}" fill-opacity="0.10"/>'
+        f'<polyline points="{poly}" fill="none" stroke="{color}" stroke-width="2.2"/>'
         + "".join(circles) + "".join(x_labels) + "</svg>"
     )
 
 
-def wrap_page(title, subtitle, badges, kpis, sections_html, table_headers, table_rows, back_href="../../index.html"):
-    kpi_html = "\n".join(
-        f'<div class="kpi"><div class="kpi-title">{escape(k)}</div><div class="kpi-val">{escape(v)}</div><div class="kpi-sub">{escape(s)}</div></div>'
-        for k, v, s in kpis
-    )
-    badge_html = " ".join(f'<span class="badge">{escape(b)}</span>' for b in badges)
-    th = "".join(f"<th>{escape(h)}</th>" for h in table_headers)
-    trs = "\n".join(
-        "<tr>" + "".join(f"<td>{escape(str(c))}</td>" for c in row) + "</tr>"
-        for row in table_rows
+def interactive_dashboard_shell(title, subtitle, filter_label, filter_options, note_text, body_html, data_json, js_render_fn):
+    opts_html = '<option value="ALL">All</option>' + "".join(
+        f'<option value="{escape(o)}">{escape(o)}</option>' for o in filter_options
     )
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -86,76 +99,78 @@ def wrap_page(title, subtitle, badges, kpis, sections_html, table_headers, table
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{escape(title)}</title>
-  <style>
-    * {{ box-sizing: border-box; }}
-    body {{ margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #0f172a; }}
-    .topbar {{ background: #0f172a; color: #fff; padding: 18px 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }}
-    .topbar h1 {{ margin: 0; font-size: 1.25rem; }}
-    .topbar p {{ margin: 4px 0 0; color: #cbd5e1; font-size: 0.88rem; }}
-    .topbar a {{ color: #5eead4; text-decoration: none; font-weight: 600; font-size: 0.9rem; }}
-    .badges {{ display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }}
-    .badge {{ background: rgba(255,255,255,0.12); padding: 2px 10px; border-radius: 999px; font-size: 0.75rem; }}
-    .container {{ max-width: 1120px; margin: 24px auto; padding: 0 20px 40px; }}
-    .kpis {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 22px; }}
-    .kpi {{ background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; }}
-    .kpi-title {{ font-size: 0.78rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.04em; }}
-    .kpi-val {{ font-size: 1.5rem; font-weight: 700; color: #1e40af; margin: 6px 0 2px; }}
-    .kpi-sub {{ font-size: 0.8rem; color: #475569; }}
-    .grid-2 {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; margin-bottom: 22px; }}
-    .panel {{ background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px; margin-bottom: 18px; }}
-    .panel h2 {{ margin: 0 0 14px; font-size: 1.02rem; color: #0f172a; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px; }}
-    .bar-row {{ margin-bottom: 11px; }}
-    .bar-label {{ display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 4px; }}
-    .bar-val {{ font-weight: 600; }}
-    .bar-val small {{ font-weight: 400; color: #64748b; }}
-    .bar-track {{ height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }}
-    .bar-fill {{ height: 100%; border-radius: 999px; }}
-    .trend-svg {{ width: 100%; height: auto; display: block; }}
-    .filter-bar {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 12px; flex-wrap: wrap; }}
-    input[type="search"] {{ padding: 7px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.88rem; min-width: 240px; }}
-    table {{ width: 100%; border-collapse: collapse; font-size: 0.86rem; }}
-    th {{ background: #f1f5f9; text-align: left; padding: 9px 10px; border-bottom: 2px solid #cbd5e1; }}
-    td {{ padding: 8px 10px; border-bottom: 1px solid #e2e8f0; }}
-    tr:hover td {{ background: #f8fafc; }}
-  </style>
+  <style>{COMMON_CSS}</style>
 </head>
 <body>
-  <div class="topbar">
+  <header class="topbar">
     <div>
       <h1>{escape(title)}</h1>
       <p>{escape(subtitle)}</p>
-      <div class="badges">{badge_html}</div>
     </div>
-    <div>
-      <a href="{escape(back_href)}">← Back to Portfolio</a> &nbsp;|&nbsp; <a href="./README.md">README &amp; DAX</a>
+    <div class="nav-actions">
+      <a href="../../index.html">&larr; Portfolio Home</a>
+      <a href="./README.md">Documentation &amp; Methodology</a>
     </div>
-  </div>
+  </header>
 
-  <div class="container">
-    <div class="kpis">{kpi_html}</div>
-    {sections_html}
-    <div class="panel">
-      <div class="filter-bar">
-        <h2 style="margin:0;border:0;padding:0;">Detailed Breakdown Table</h2>
-        <input type="search" id="tblSearch" placeholder="Filter table rows..." oninput="filterRows()" />
+  <main class="container">
+    <div class="note-strip">{escape(note_text)}</div>
+
+    <div class="slicer-bar">
+      <div class="slicer-group">
+        <label for="dimFilter">{escape(filter_label)}</label>
+        <select id="dimFilter" onchange="renderAll()">{opts_html}</select>
       </div>
+      <div class="slicer-group">
+        <label for="tblSearch">Search</label>
+        <input type="search" id="tblSearch" placeholder="Filter table..." oninput="renderTableOnly()" />
+      </div>
+    </div>
+
+    <div class="kpis" id="kpiStrip"></div>
+    {body_html}
+    <div class="panel">
+      <h2>Detailed Breakdown (Click any column header to sort)</h2>
       <div style="overflow-x:auto;">
         <table id="dataTbl">
-          <thead><tr>{th}</tr></thead>
-          <tbody>{trs}</tbody>
+          <thead id="tblHead"></thead>
+          <tbody id="tblBody"></tbody>
         </table>
       </div>
     </div>
-  </div>
+  </main>
 
   <script>
-    function filterRows() {{
-      const q = document.getElementById('tblSearch').value.toLowerCase();
-      const rows = document.querySelectorAll('#dataTbl tbody tr');
-      rows.forEach(r => {{
-        r.style.display = r.innerText.toLowerCase().includes(q) ? '' : 'none';
-      }});
+    const DATA = {data_json};
+    let sortCol = -1;
+    let sortAsc = true;
+
+    function esc(s) {{
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
     }}
+
+    function drawBars(elId, items, fmtFn, color) {{
+      const el = document.getElementById(elId);
+      if (!items.length) {{ el.innerHTML = '<p style="color:#71717a;font-size:0.86rem;">No rows in selection.</p>'; return; }}
+      const mx = Math.max(...items.map(x => x.val)) || 1;
+      el.innerHTML = items.map(it => {{
+        const pct = Math.max(2, (it.val / mx) * 100).toFixed(1);
+        return `<div class="bar-row">
+          <div class="bar-label"><span>${{esc(it.label)}}</span><span class="bar-val">${{esc(fmtFn(it.val))}} <small>${{esc(it.sub || '')}}</small></span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${{pct}}%;background:${{color}};"></div></div>
+        </div>`;
+      }}).join('');
+    }}
+
+    function sortBy(idx) {{
+      if (sortCol === idx) sortAsc = !sortAsc;
+      else {{ sortCol = idx; sortAsc = false; }}
+      renderTableOnly();
+    }}
+
+    {js_render_fn}
+
+    renderAll();
   </script>
 </body>
 </html>"""
@@ -164,260 +179,416 @@ def wrap_page(title, subtitle, badges, kpis, sections_html, table_headers, table
 def build_p1():
     pdir = os.path.join(PROJ_ROOT, "01_Retail_Sales_Analytics")
     conn = sqlite3.connect(os.path.join(pdir, "data", "retail_sales.db"))
-    orders, units, gross, net, prof, margin, aov = conn.execute("""
-        SELECT COUNT(DISTINCT order_id), SUM(quantity), ROUND(SUM(gross_sales_usd),2),
-               ROUND(SUM(net_sales_usd),2), ROUND(SUM(profit_usd),2),
-               ROUND(SUM(profit_usd)*100.0/SUM(net_sales_usd),2),
-               ROUND(SUM(net_sales_usd)/COUNT(DISTINCT order_id),2)
-        FROM fact_sales WHERE is_returned=0
-    """).fetchone()
-    ret_rate = conn.execute("SELECT ROUND(SUM(is_returned)*100.0/COUNT(*),2) FROM fact_sales").fetchone()[0]
-
-    stores = conn.execute("""
-        SELECT s.store_name, ROUND(SUM(f.net_sales_usd),2) AS sales,
-               ROUND(SUM(f.profit_usd)*100.0/SUM(f.net_sales_usd),1) AS m
-        FROM fact_sales f JOIN dim_stores s ON f.store_id=s.store_id
-        WHERE f.is_returned=0 GROUP BY s.store_name ORDER BY sales DESC
+    rows = conn.execute("""
+        SELECT s.region, s.country, s.store_name, s.store_format, p.category, p.product_name,
+               COUNT(f.order_id) AS orders, SUM(f.quantity) AS units,
+               ROUND(SUM(f.net_sales_usd),2) AS net_sales, ROUND(SUM(f.profit_usd),2) AS profit
+        FROM fact_sales f
+        JOIN dim_stores s ON f.store_id = s.store_id
+        JOIN dim_products p ON f.product_id = p.product_id
+        WHERE f.is_returned = 0
+        GROUP BY s.region, s.country, s.store_name, s.store_format, p.category, p.product_name
     """).fetchall()
-
-    prods = conn.execute("""
-        SELECT p.product_name, ROUND(SUM(f.profit_usd),2) AS prof,
-               ROUND(SUM(f.profit_usd)*100.0/SUM(f.net_sales_usd),1) AS m
-        FROM fact_sales f JOIN dim_products p ON f.product_id=p.product_id
-        WHERE f.is_returned=0 GROUP BY p.product_name ORDER BY prof DESC LIMIT 8
-    """).fetchall()
-
     monthly = conn.execute("""
         SELECT SUBSTR(order_date,1,7) ym, ROUND(SUM(net_sales_usd),2)
         FROM fact_sales WHERE is_returned=0 GROUP BY ym ORDER BY ym
     """).fetchall()
-
-    tbl = conn.execute("""
-        SELECT s.region, s.country, s.store_name, s.store_format, COUNT(f.order_id),
-               ROUND(SUM(f.net_sales_usd),2), ROUND(SUM(f.profit_usd),2),
-               ROUND(SUM(f.profit_usd)*100.0/SUM(f.net_sales_usd),2)
-        FROM fact_sales f JOIN dim_stores s ON f.store_id=s.store_id
-        WHERE f.is_returned=0 GROUP BY s.region, s.country, s.store_name, s.store_format ORDER BY 6 DESC
-    """).fetchall()
+    regions = sorted({r[0] for r in rows})
     conn.close()
 
-    kpis = [
-        ("Net Sales (Completed)", f"${net:,.2f}", f"Gross: ${gross:,.0f}"),
-        ("Total Profit", f"${prof:,.2f}", f"Margin: {margin}%"),
-        ("Completed Orders", f"{orders:,}", f"{units:,} units sold"),
-        ("Avg Order Value", f"${aov:,.2f}", "Per completed order"),
-        ("Return Rate", f"{ret_rate}%", "Across 3,000 total orders"),
-    ]
-    sec = f"""
-    <div class="panel"><h2>Monthly Net Sales Trend (Jan 2025 – Nov 2026)</h2>{svg_trend_chart(monthly, "#1e40af")}</div>
+    payload = json.dumps([
+        {"region": r[0], "country": r[1], "store": r[2], "format": r[3], "category": r[4],
+         "product": r[5], "orders": r[6], "units": r[7], "sales": r[8], "profit": r[9]}
+        for r in rows
+    ])
+    body = f"""
+    <div class="panel"><h2>Overall Monthly Net Sales Trend (2025–2026)</h2>{svg_trend_chart(monthly, "#0f766e")}</div>
     <div class="grid-2">
-      <div class="panel"><h2>Net Sales by Store Location</h2>{svg_bar_chart([(r[0], r[1], f"({r[2]}% margin)") for r in stores], bar_color="#1e40af")}</div>
-      <div class="panel"><h2>Top 8 Products by Total Profit</h2>{svg_bar_chart([(r[0], r[1], f"({r[2]}% margin)") for r in prods], bar_color="#059669")}</div>
+      <div class="panel"><h2>Net Sales by Store</h2><div id="chartStores"></div></div>
+      <div class="panel"><h2>Top Products by Profit</h2><div id="chartProds"></div></div>
     </div>"""
-    html = wrap_page(
-        "Project 1: Retail Sales Analytics Dashboard",
-        "Interactive web preview generated from verified SQLite retail_sales.db (3,000 synthetic orders)",
-        ["Power BI Star Schema", "DAX Measures", "SQLite Verified"],
-        kpis, sec,
-        ["Region", "Country", "Store", "Format", "Orders", "Net Sales ($)", "Profit ($)", "Margin %"],
-        tbl
+
+    js = """
+    let currentRows = [];
+    function renderAll() {
+      const reg = document.getElementById('dimFilter').value;
+      const sub = reg === 'ALL' ? DATA : DATA.filter(d => d.region === reg);
+      const sales = sub.reduce((a,b) => a + b.sales, 0);
+      const prof = sub.reduce((a,b) => a + b.profit, 0);
+      const ords = sub.reduce((a,b) => a + b.orders, 0);
+      const units = sub.reduce((a,b) => a + b.units, 0);
+      const margin = sales ? (prof / sales * 100).toFixed(2) : '0.00';
+      const aov = ords ? (sales / ords).toFixed(2) : '0.00';
+
+      document.getElementById('kpiStrip').innerHTML = [
+        ['Net Sales (Completed)', '$' + sales.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}), reg === 'ALL' ? 'All 4 regions' : reg],
+        ['Total Profit', '$' + prof.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}), margin + '% profit margin'],
+        ['Completed Orders', ords.toLocaleString(), units.toLocaleString() + ' units sold'],
+        ['Average Order Value', '$' + aov, 'Per completed order']
+      ].map(([t,v,s]) => `<div class="kpi"><div class="kpi-title">${t}</div><div class="kpi-val">${v}</div><div class="kpi-sub">${s}</div></div>`).join('');
+
+      const byStore = {};
+      sub.forEach(d => {
+        if (!byStore[d.store]) byStore[d.store] = {s:0, p:0};
+        byStore[d.store].s += d.sales; byStore[d.store].p += d.profit;
+      });
+      drawBars('chartStores', Object.entries(byStore).map(([k,v]) => ({
+        label: k, val: v.s, sub: `(${(v.p/v.s*100).toFixed(1)}% margin)`
+      })).sort((a,b) => b.val - a.val), v => '$' + v.toLocaleString(undefined,{maximumFractionDigits:0}), '#18181b');
+
+      const byProd = {};
+      sub.forEach(d => {
+        if (!byProd[d.product]) byProd[d.product] = {s:0, p:0};
+        byProd[d.product].s += d.sales; byProd[d.product].p += d.profit;
+      });
+      drawBars('chartProds', Object.entries(byProd).map(([k,v]) => ({
+        label: k, val: v.p, sub: `(${(v.p/v.s*100).toFixed(1)}% margin)`
+      })).sort((a,b) => b.val - a.val).slice(0,8), v => '$' + v.toLocaleString(undefined,{maximumFractionDigits:0}), '#0f766e');
+
+      // Store summary table rows
+      const tblMap = {};
+      sub.forEach(d => {
+        const key = d.region + '|' + d.country + '|' + d.store + '|' + d.category;
+        if (!tblMap[key]) tblMap[key] = [d.region, d.country, d.store, d.category, 0, 0, 0];
+        tblMap[key][4] += d.orders; tblMap[key][5] += d.sales; tblMap[key][6] += d.profit;
+      });
+      currentRows = Object.values(tblMap).map(r => [r[0], r[1], r[2], r[3], r[4], Number(r[5].toFixed(2)), Number(r[6].toFixed(2)), Number((r[6]/r[5]*100).toFixed(2))]);
+      renderTableOnly();
+    }
+
+    function renderTableOnly() {
+      const headers = ['Region','Country','Store','Category','Orders','Net Sales ($)','Profit ($)','Margin %'];
+      document.getElementById('tblHead').innerHTML = '<tr>' + headers.map((h,i) => `<th onclick="sortBy(${i})">${h}</th>`).join('') + '</tr>';
+      const q = document.getElementById('tblSearch').value.toLowerCase();
+      let rows = currentRows.filter(r => r.join(' ').toLowerCase().includes(q));
+      if (sortCol >= 0) {
+        rows = [...rows].sort((a,b) => typeof a[sortCol]==='number' ? (sortAsc ? a[sortCol]-b[sortCol] : b[sortCol]-a[sortCol]) : (sortAsc ? String(a[sortCol]).localeCompare(b[sortCol]) : String(b[sortCol]).localeCompare(a[sortCol])));
+      }
+      document.getElementById('tblBody').innerHTML = rows.map(r => '<tr>' + r.map((c,i) => `<td>${i===5||i===6 ? '$'+c.toLocaleString(undefined,{minimumFractionDigits:2}) : i===7 ? c+'%' : esc(c)}</td>`).join('') + '</tr>').join('');
+    }"""
+    html = interactive_dashboard_shell(
+        "Retail Sales & Margin Analytics",
+        "Project 01 · Interactive Star-Schema View (Synthetic Dataset)",
+        "Region", regions,
+        "Filter by Region above or click any column header to sort. All metrics exclude returned orders (is_returned = 0).",
+        body, payload, js
     )
-    out = os.path.join(pdir, "dashboard.html")
-    with open(out, "w", encoding="utf-8") as f:
+    with open(os.path.join(pdir, "dashboard.html"), "w", encoding="utf-8") as f:
         f.write(html)
-    print("Wrote", out)
 
 
 def build_p2():
     pdir = os.path.join(PROJ_ROOT, "02_Ecommerce_BI_Dashboard")
     conn = sqlite3.connect(os.path.join(pdir, "data", "ecommerce_bi.db"))
-    deliv, net, cm, aov = conn.execute("""
-        SELECT COUNT(*), ROUND(SUM(net_revenue_usd),2), ROUND(SUM(contribution_margin_usd),2), ROUND(AVG(net_revenue_usd),2)
-        FROM fact_orders WHERE order_status='Delivered'
-    """).fetchone()
-    ad_spend = conn.execute("SELECT ROUND(SUM(ad_spend_usd),2) FROM fact_marketing_spend").fetchone()[0]
-    roas = round(net / ad_spend, 2) if ad_spend else 0
-
-    ch_rows = conn.execute("""
-        WITH co AS (
-            SELECT c.acquisition_channel ch, COUNT(DISTINCT c.customer_id) custs, ROUND(SUM(o.net_revenue_usd),2) rev
-            FROM dim_customers c LEFT JOIN fact_orders o ON c.customer_id=o.customer_id AND o.order_status='Delivered'
-            GROUP BY ch
-        ), cs AS (
-            SELECT acquisition_channel ch, ROUND(SUM(ad_spend_usd),2) sp FROM fact_marketing_spend GROUP BY ch
-        )
-        SELECT co.ch, ROUND(co.rev/cs.sp,2) roas, ROUND(cs.sp/co.custs,2) cac, co.rev, cs.sp, co.custs
-        FROM co JOIN cs ON co.ch=cs.ch ORDER BY roas DESC
+    rows = conn.execute("""
+        SELECT c.acquisition_channel, c.country, p.category,
+               COUNT(o.order_id) AS orders,
+               ROUND(SUM(o.net_revenue_usd),2) AS revenue,
+               ROUND(SUM(o.contribution_margin_usd),2) AS cm
+        FROM fact_orders o
+        JOIN dim_customers c ON o.customer_id = c.customer_id
+        JOIN dim_products p ON o.product_id = p.product_id
+        WHERE o.order_status = 'Delivered'
+        GROUP BY c.acquisition_channel, c.country, p.category
     """).fetchall()
-
-    rfm = conn.execute("""
-        WITH rfm AS (
-            SELECT customer_id, CAST(julianday('2026-12-01')-julianday(MAX(order_date)) AS INT) rec,
-                   COUNT(order_id) freq, ROUND(SUM(net_revenue_usd),2) mon
-            FROM fact_orders WHERE order_status='Delivered' GROUP BY customer_id
-        )
-        SELECT CASE
-            WHEN freq >= 5 AND rec <= 90 THEN 'Champions'
-            WHEN freq >= 3 AND rec <= 150 THEN 'Loyal Customers'
-            WHEN rec <= 60 THEN 'Recent Buyers'
-            WHEN rec > 240 THEN 'At Risk / Dormant'
-            ELSE 'Potential Loyalists' END seg,
-            COUNT(*) cnt, ROUND(SUM(mon),2) rev
-        FROM rfm GROUP BY seg ORDER BY rev DESC
-    """).fetchall()
-
-    monthly = conn.execute("""
-        SELECT SUBSTR(order_date,1,7) ym, ROUND(SUM(net_revenue_usd),2)
-        FROM fact_orders WHERE order_status='Delivered' GROUP BY ym ORDER BY ym
-    """).fetchall()
+    spend = dict(conn.execute("SELECT acquisition_channel, ROUND(SUM(ad_spend_usd),2) FROM fact_marketing_spend GROUP BY acquisition_channel").fetchall())
+    monthly = conn.execute("SELECT SUBSTR(order_date,1,7) ym, ROUND(SUM(net_revenue_usd),2) FROM fact_orders WHERE order_status='Delivered' GROUP BY ym ORDER BY ym").fetchall()
+    channels = sorted({r[0] for r in rows})
     conn.close()
 
-    kpis = [
-        ("Delivered Revenue", f"${net:,.2f}", f"{deliv:,} delivered orders"),
-        ("Contribution Margin", f"${cm:,.2f}", f"{round(cm/net*100,1)}% of delivered rev"),
-        ("Total Ad Spend", f"${ad_spend:,.2f}", f"Blended ROAS: {roas}x"),
-        ("Avg Order Value", f"${aov:,.2f}", "Delivered orders"),
-    ]
-    sec = f"""
-    <div class="panel"><h2>Monthly Delivered Revenue Trend</h2>{svg_trend_chart(monthly, "#0d9488")}</div>
+    payload = json.dumps({
+        "rows": [{"channel": r[0], "country": r[1], "category": r[2], "orders": r[3], "rev": r[4], "cm": r[5]} for r in rows],
+        "spend": spend
+    })
+    body = f"""
+    <div class="panel"><h2>Monthly Delivered Revenue Trend</h2>{svg_trend_chart(monthly, "#0f766e")}</div>
     <div class="grid-2">
-      <div class="panel"><h2>Channel ROAS (Revenue / Spend)</h2>{svg_bar_chart([(r[0], r[1], f"(CAC ${r[2]:,.0f})") for r in ch_rows], lambda v: f"{v:.2f}x", "#0d9488")}</div>
-      <div class="panel"><h2>RFM Segment Revenue</h2>{svg_bar_chart([(r[0], r[2], f"({r[1]} buyers)") for r in rfm], bar_color="#d97706")}</div>
+      <div class="panel"><h2>Revenue by Country</h2><div id="chartCountry"></div></div>
+      <div class="panel"><h2>Contribution Margin by Category</h2><div id="chartCat"></div></div>
     </div>"""
-    html = wrap_page(
-        "Project 2: E-Commerce BI & Unit Economics Dashboard",
-        "Interactive web preview generated from verified SQLite ecommerce_bi.db (2,800 orders, 600 customers)",
-        ["Unit Economics", "ROAS & CAC", "RFM Segmentation"],
-        kpis, sec,
-        ["Acquisition Channel", "ROAS", "CAC ($)", "Delivered Revenue ($)", "Ad Spend ($)", "Customers Acquired"],
-        ch_rows
+    js = """
+    let currentRows = [];
+    function renderAll() {
+      const ch = document.getElementById('dimFilter').value;
+      const sub = ch === 'ALL' ? DATA.rows : DATA.rows.filter(d => d.channel === ch);
+      const rev = sub.reduce((a,b) => a + b.rev, 0);
+      const cm = sub.reduce((a,b) => a + b.cm, 0);
+      const ords = sub.reduce((a,b) => a + b.orders, 0);
+      const adSpend = ch === 'ALL' ? Object.values(DATA.spend).reduce((a,b)=>a+b,0) : (DATA.spend[ch] || 0);
+      const roas = adSpend ? (rev / adSpend).toFixed(2) : '0.00';
+
+      document.getElementById('kpiStrip').innerHTML = [
+        ['Delivered Revenue', '$' + rev.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}), ords.toLocaleString() + ' delivered orders'],
+        ['Contribution Margin', '$' + cm.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}), (rev ? (cm/rev*100).toFixed(1) : '0') + '% of revenue'],
+        ['Ad Spend', '$' + adSpend.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}), ch === 'ALL' ? 'All 5 channels' : ch],
+        ['Channel ROAS', roas + 'x', 'Delivered rev / ad spend']
+      ].map(([t,v,s]) => `<div class="kpi"><div class="kpi-title">${t}</div><div class="kpi-val">${v}</div><div class="kpi-sub">${s}</div></div>`).join('');
+
+      const byCtry = {};
+      sub.forEach(d => { byCtry[d.country] = (byCtry[d.country]||0) + d.rev; });
+      drawBars('chartCountry', Object.entries(byCtry).map(([k,v]) => ({label:k, val:v})).sort((a,b)=>b.val-a.val), v => '$'+v.toLocaleString(undefined,{maximumFractionDigits:0}), '#18181b');
+
+      const byCat = {};
+      sub.forEach(d => { byCat[d.category] = (byCat[d.category]||0) + d.cm; });
+      drawBars('chartCat', Object.entries(byCat).map(([k,v]) => ({label:k, val:v})).sort((a,b)=>b.val-a.val), v => '$'+v.toLocaleString(undefined,{maximumFractionDigits:0}), '#0f766e');
+
+      currentRows = sub.map(d => [d.channel, d.country, d.category, d.orders, d.rev, d.cm, Number((d.cm/d.rev*100).toFixed(1))]);
+      renderTableOnly();
+    }
+    function renderTableOnly() {
+      const headers = ['Channel','Country','Category','Delivered Orders','Net Revenue ($)','Contribution Margin ($)','Margin %'];
+      document.getElementById('tblHead').innerHTML = '<tr>' + headers.map((h,i) => `<th onclick="sortBy(${i})">${h}</th>`).join('') + '</tr>';
+      const q = document.getElementById('tblSearch').value.toLowerCase();
+      let rows = currentRows.filter(r => r.join(' ').toLowerCase().includes(q));
+      if (sortCol >= 0) {
+        rows = [...rows].sort((a,b) => typeof a[sortCol]==='number' ? (sortAsc ? a[sortCol]-b[sortCol] : b[sortCol]-a[sortCol]) : (sortAsc ? String(a[sortCol]).localeCompare(b[sortCol]) : String(b[sortCol]).localeCompare(a[sortCol])));
+      }
+      document.getElementById('tblBody').innerHTML = rows.map(r => '<tr>' + r.map((c,i) => `<td>${i===4||i===5 ? '$'+c.toLocaleString(undefined,{minimumFractionDigits:2}) : i===6 ? c+'%' : esc(c)}</td>`).join('') + '</tr>').join('');
+    }"""
+    html = interactive_dashboard_shell(
+        "E-Commerce Unit Economics & ROAS",
+        "Project 02 · Orders, COGS, Shipping & Ad Spend Attribution (Synthetic Dataset)",
+        "Acquisition Channel", channels,
+        "Slice by Acquisition Channel to compare ad spend against actual delivered contribution margin.",
+        body, payload, js
     )
-    out = os.path.join(pdir, "dashboard.html")
-    with open(out, "w", encoding="utf-8") as f:
+    with open(os.path.join(pdir, "dashboard.html"), "w", encoding="utf-8") as f:
         f.write(html)
-    print("Wrote", out)
 
 
 def build_p3():
     pdir = os.path.join(PROJ_ROOT, "03_HR_Analytics_Dashboard")
     conn = sqlite3.connect(os.path.join(pdir, "data", "hr_analytics.db"))
-    tot, act, leav, attr, sal, ten = conn.execute("""
-        SELECT COUNT(*), SUM(CASE WHEN attrition_flag=0 THEN 1 ELSE 0 END), SUM(attrition_flag),
-               ROUND(SUM(attrition_flag)*100.0/COUNT(*),2), ROUND(AVG(annual_salary_usd),0), ROUND(AVG(tenure_years),2)
-        FROM hr_employees
-    """).fetchone()
-    depts = conn.execute("""
-        SELECT e.department, COUNT(*), SUM(e.attrition_flag),
-               ROUND(SUM(e.attrition_flag)*100.0/COUNT(*),2) rate,
-               ROUND(AVG(e.annual_salary_usd),0), ROUND(AVG(p.engagement_score),2)
-        FROM hr_employees e JOIN hr_performance_surveys p ON e.employee_id=p.employee_id
-        GROUP BY e.department ORDER BY rate DESC
+    rows = conn.execute("""
+        SELECT e.department, e.location, e.job_role, e.attrition_flag, e.annual_salary_usd,
+               e.tenure_years, e.avg_overtime_hrs_month, p.engagement_score, e.attrition_reason
+        FROM hr_employees e JOIN hr_performance_surveys p ON e.employee_id = p.employee_id
     """).fetchall()
-    ot = conn.execute("""
-        SELECT CASE WHEN avg_overtime_hrs_month=0 THEN '0 hrs (None)'
-                    WHEN avg_overtime_hrs_month<=12 THEN '1-12 hrs (Moderate)'
-                    ELSE '20+ hrs (Burnout Risk)' END band,
-               ROUND(SUM(attrition_flag)*100.0/COUNT(*),2) rate, COUNT(*) cnt
-        FROM hr_employees GROUP BY band ORDER BY rate DESC
-    """).fetchall()
-    reasons = conn.execute("""
-        SELECT attrition_reason, COUNT(*), ROUND(COUNT(*)*100.0/SUM(COUNT(*)) OVER(),1)
-        FROM hr_employees WHERE attrition_flag=1 GROUP BY attrition_reason ORDER BY 2 DESC
-    """).fetchall()
+    depts = sorted({r[0] for r in rows})
     conn.close()
 
-    kpis = [
-        ("Active Headcount", f"{act:,}", f"Out of {tot:,} tracked"),
-        ("Attrition Rate", f"{attr}%", f"{leav} leavers total"),
-        ("Avg Annual Salary", f"${sal:,.0f}", "Across all departments"),
-        ("Avg Tenure", f"{ten} yrs", "Workforce average"),
-    ]
-    sec = f"""
+    payload = json.dumps([
+        {"dept": r[0], "loc": r[1], "role": r[2], "left": r[3], "sal": r[4], "ten": r[5], "ot": r[6], "eng": r[7], "reason": r[8]}
+        for r in rows
+    ])
+    body = """
     <div class="grid-2">
-      <div class="panel"><h2>Attrition Rate % by Department</h2>{svg_bar_chart([(r[0], r[3], f"({r[2]}/{r[1]} left)") for r in depts], lambda v: f"{v:.1f}%", "#dc2626")}</div>
-      <div class="panel"><h2>Overtime Burnout vs. Attrition Rate %</h2>{svg_bar_chart([(r[0], r[1], f"({r[2]} staff)") for r in ot], lambda v: f"{v:.1f}%", "#0ea5e9")}</div>
-    </div>
-    <div class="panel"><h2>Top Exit Reasons (Leavers)</h2>{svg_bar_chart([(r[0], r[1], f"({r[2]}%)") for r in reasons], lambda v: f"{int(v)} exits", "#475569")}</div>"""
-    html = wrap_page(
-        "Project 3: People & HR Attrition Dashboard",
-        "Interactive web preview generated from verified SQLite hr_analytics.db (500 synthetic employees)",
-        ["People Analytics", "Burnout Risk", "SQLite Verified"],
-        kpis, sec,
-        ["Department", "Headcount", "Leavers", "Attrition %", "Avg Salary ($)", "Avg Engagement (1-5)"],
-        depts
+      <div class="panel"><h2>Attrition Rate % by Overtime Band</h2><div id="chartOT"></div></div>
+      <div class="panel"><h2>Attrition Rate % by Location</h2><div id="chartLoc"></div></div>
+    </div>"""
+    js = """
+    let currentRows = [];
+    function renderAll() {
+      const dept = document.getElementById('dimFilter').value;
+      const sub = dept === 'ALL' ? DATA : DATA.filter(d => d.dept === dept);
+      const tot = sub.length;
+      const leavers = sub.filter(d => d.left === 1).length;
+      const active = tot - leavers;
+      const attr = tot ? (leavers / tot * 100).toFixed(1) : '0.0';
+      const avgSal = tot ? Math.round(sub.reduce((a,b)=>a+b.sal,0) / tot) : 0;
+      const avgEng = tot ? (sub.reduce((a,b)=>a+b.eng,0) / tot).toFixed(2) : '0.00';
+
+      document.getElementById('kpiStrip').innerHTML = [
+        ['Active Headcount', active.toLocaleString(), 'Out of ' + tot + ' tracked'],
+        ['Attrition Rate', attr + '%', leavers + ' leavers'],
+        ['Average Salary', '$' + avgSal.toLocaleString(), 'Annualized USD'],
+        ['Avg Engagement', avgEng + ' / 5', 'Employee survey score']
+      ].map(([t,v,s]) => `<div class="kpi"><div class="kpi-title">${t}</div><div class="kpi-val">${v}</div><div class="kpi-sub">${s}</div></div>`).join('');
+
+      const bands = {'0 hrs (None)': [0,0], '1-12 hrs (Moderate)': [0,0], '20+ hrs (High Burnout)': [0,0]};
+      sub.forEach(d => {
+        const b = d.ot === 0 ? '0 hrs (None)' : d.ot <= 12 ? '1-12 hrs (Moderate)' : '20+ hrs (High Burnout)';
+        bands[b][0] += 1; bands[b][1] += d.left;
+      });
+      drawBars('chartOT', Object.entries(bands).map(([k,[t,l]]) => ({
+        label: k, val: t ? Number((l/t*100).toFixed(1)) : 0, sub: `(${l}/${t} left)`
+      })).sort((a,b)=>b.val-a.val), v => v.toFixed(1)+'%', '#b91c1c');
+
+      const byLoc = {};
+      sub.forEach(d => { if(!byLoc[d.loc]) byLoc[d.loc]=[0,0]; byLoc[d.loc][0]+=1; byLoc[d.loc][1]+=d.left; });
+      drawBars('chartLoc', Object.entries(byLoc).map(([k,[t,l]]) => ({
+        label: k, val: t ? Number((l/t*100).toFixed(1)) : 0, sub: `(${l}/${t} left)`
+      })).sort((a,b)=>b.val-a.val), v => v.toFixed(1)+'%', '#0f766e');
+
+      const roleMap = {};
+      sub.forEach(d => {
+        const k = d.dept + '|' + d.role;
+        if (!roleMap[k]) roleMap[k] = [d.dept, d.role, 0, 0, 0, 0];
+        roleMap[k][2]+=1; roleMap[k][3]+=d.left; roleMap[k][4]+=d.sal; roleMap[k][5]+=d.eng;
+      });
+      currentRows = Object.values(roleMap).map(r => [r[0], r[1], r[2], r[3], Number((r[3]/r[2]*100).toFixed(1)), Math.round(r[4]/r[2]), Number((r[5]/r[2]).toFixed(2))]);
+      renderTableOnly();
+    }
+    function renderTableOnly() {
+      const headers = ['Department','Job Role','Staff','Leavers','Attrition %','Avg Salary ($)','Avg Engagement'];
+      document.getElementById('tblHead').innerHTML = '<tr>' + headers.map((h,i) => `<th onclick="sortBy(${i})">${h}</th>`).join('') + '</tr>';
+      const q = document.getElementById('tblSearch').value.toLowerCase();
+      let rows = currentRows.filter(r => r.join(' ').toLowerCase().includes(q));
+      if (sortCol >= 0) {
+        rows = [...rows].sort((a,b) => typeof a[sortCol]==='number' ? (sortAsc ? a[sortCol]-b[sortCol] : b[sortCol]-a[sortCol]) : (sortAsc ? String(a[sortCol]).localeCompare(b[sortCol]) : String(b[sortCol]).localeCompare(a[sortCol])));
+      }
+      document.getElementById('tblBody').innerHTML = rows.map(r => '<tr>' + r.map((c,i) => `<td>${i===4 ? c+'%' : i===5 ? '$'+c.toLocaleString() : esc(c)}</td>`).join('') + '</tr>').join('');
+    }"""
+    html = interactive_dashboard_shell(
+        "Workforce & Attrition Analytics",
+        "Project 03 · People Ops, Engagement & Overtime Risk (Synthetic Dataset)",
+        "Department", depts,
+        "Filter by Department to inspect whether high overtime (20+ hrs/mo) correlates with elevated exits.",
+        body, payload, js
     )
-    out = os.path.join(pdir, "dashboard.html")
-    with open(out, "w", encoding="utf-8") as f:
+    with open(os.path.join(pdir, "dashboard.html"), "w", encoding="utf-8") as f:
         f.write(html)
-    print("Wrote", out)
+
+
+def build_p4():
+    pdir = os.path.join(PROJ_ROOT, "04_Python_Excel_Automation")
+    clean_path = os.path.join(pdir, "output", "clean_orders.csv")
+    exc_path = os.path.join(pdir, "output", "exceptions_log.csv")
+    with open(clean_path, "r", encoding="utf-8") as f:
+        clean_rows = list(csv.DictReader(f))
+    with open(exc_path, "r", encoding="utf-8") as f:
+        exc_rows = list(csv.DictReader(f))
+
+    reasons = sorted({r["exception_reason"] for r in exc_rows})
+    payload = json.dumps({
+        "clean_count": len(clean_rows),
+        "paid_orders": sum(1 for r in clean_rows if r["status"] == "Paid"),
+        "paid_rev": round(sum(float(r["net_amount"]) for r in clean_rows if r["status"] == "Paid"), 2),
+        "clean_sample": [[r["order_id"], r["order_date"], r["country"], r["product"], int(r["quantity"]), float(r["net_amount"]), r["status"]] for r in clean_rows[:40]],
+        "exceptions": [[r["order_id"], r["raw_date"], r["country"], r["raw_qty"], r["raw_price"], r["source_file"], r["exception_reason"]] for r in exc_rows]
+    })
+    body = """
+    <div class="grid-2">
+      <div class="panel"><h2>Exceptions Caught by Validation Rule</h2><div id="chartExc"></div></div>
+      <div class="panel"><h2>Sample Clean Standardized Output (First 12 Rows)</h2>
+        <div style="overflow-x:auto;"><table><thead><tr><th>Order ID</th><th>ISO Date</th><th>Country</th><th>Qty</th><th>Net ($)</th><th>Status</th></tr></thead>
+        <tbody id="cleanSampleBody"></tbody></table></div>
+      </div>
+    </div>"""
+    js = """
+    let currentRows = [];
+    function renderAll() {
+      const reason = document.getElementById('dimFilter').value;
+      const excAll = DATA.exceptions;
+      const excSub = reason === 'ALL' ? excAll : excAll.filter(r => r[6] === reason);
+      const rawTotal = DATA.clean_count + excAll.length;
+
+      document.getElementById('kpiStrip').innerHTML = [
+        ['Raw Rows Ingested', rawTotal.toLocaleString(), '3 regional CSV files'],
+        ['Clean Standardized Rows', DATA.clean_count.toLocaleString(), 'ISO dates & numeric prices'],
+        ['Exceptions Isolated', excAll.length.toLocaleString(), 'Logged instead of silent drop'],
+        ['Paid Net Revenue', '$' + DATA.paid_rev.toLocaleString(undefined,{minimumFractionDigits:2}), DATA.paid_orders + ' paid orders']
+      ].map(([t,v,s]) => `<div class="kpi"><div class="kpi-title">${t}</div><div class="kpi-val">${v}</div><div class="kpi-sub">${s}</div></div>`).join('');
+
+      const byR = {};
+      excAll.forEach(r => { byR[r[6]] = (byR[r[6]]||0) + 1; });
+      drawBars('chartExc', Object.entries(byR).map(([k,v]) => ({label:k, val:v})).sort((a,b)=>b.val-a.val), v => v + ' rows', '#b45309');
+
+      document.getElementById('cleanSampleBody').innerHTML = DATA.clean_sample.slice(0,10).map(r =>
+        `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${r[4]}</td><td>$${r[5].toFixed(2)}</td><td>${esc(r[6])}</td></tr>`
+      ).join('');
+
+      currentRows = excSub;
+      renderTableOnly();
+    }
+    function renderTableOnly() {
+      const headers = ['Order ID','Raw Date','Country','Raw Qty','Raw Price','Source File','Exception Reason'];
+      document.getElementById('tblHead').innerHTML = '<tr>' + headers.map((h,i) => `<th onclick="sortBy(${i})">${h}</th>`).join('') + '</tr>';
+      const q = document.getElementById('tblSearch').value.toLowerCase();
+      let rows = currentRows.filter(r => r.join(' ').toLowerCase().includes(q));
+      if (sortCol >= 0) {
+        rows = [...rows].sort((a,b) => sortAsc ? String(a[sortCol]).localeCompare(b[sortCol]) : String(b[sortCol]).localeCompare(a[sortCol]));
+      }
+      document.getElementById('tblBody').innerHTML = rows.map(r => '<tr>' + r.map(c => `<td>${esc(c)}</td>`).join('') + '</tr>').join('');
+    }"""
+    html = interactive_dashboard_shell(
+        "Python & Excel Automation Inspector",
+        "Project 04 · Automated Data Cleaning, Hygiene Audit & Excel Workbook Generator",
+        "Exception Reason", reasons,
+        "Inspect how the Python pipeline isolates duplicate IDs, bad dates, and invalid quantities into Exceptions_Log while preserving clean output.",
+        body, payload, js
+    )
+    with open(os.path.join(pdir, "dashboard.html"), "w", encoding="utf-8") as f:
+        f.write(html)
 
 
 def build_p5():
     pdir = os.path.join(PROJ_ROOT, "05_SQL_Business_Analytics")
     conn = sqlite3.connect(os.path.join(pdir, "data", "business_analytics.db"))
-    tot, act, churned, mrr, arr = conn.execute("""
-        SELECT COUNT(*), SUM(CASE WHEN status='Active' THEN 1 ELSE 0 END),
-               SUM(CASE WHEN status='Churned' THEN 1 ELSE 0 END),
-               ROUND(SUM(CASE WHEN status='Active' THEN mrr_usd ELSE 0 END),2),
-               ROUND(SUM(CASE WHEN status='Active' THEN mrr_usd ELSE 0 END)*12,2)
-        FROM subscriptions
-    """).fetchone()
+    subs = conn.execute("""
+        SELECT a.account_id, a.company_name, a.industry, a.country, s.plan_tier, s.mrr_usd, s.status,
+               ROUND(COALESCE((SELECT AVG(t.csat_score) FROM support_tickets t WHERE t.account_id=a.account_id), 5.0), 2) AS avg_csat,
+               (SELECT COUNT(*) FROM invoices i WHERE i.account_id=a.account_id AND i.payment_status='Failed') AS failed_cnt
+        FROM accounts a JOIN subscriptions s ON a.account_id = s.account_id
+    """).fetchall()
     leak = conn.execute("SELECT ROUND(SUM(amount_usd),2) FROM invoices WHERE payment_status IN ('Failed','Pending')").fetchone()[0]
-    tiers = conn.execute("""
-        SELECT plan_tier, ROUND(SUM(CASE WHEN status='Active' THEN mrr_usd ELSE 0 END),2) amrr,
-               ROUND(SUM(CASE WHEN status='Churned' THEN 1 ELSE 0 END)*100.0/COUNT(*),1) ch
-        FROM subscriptions GROUP BY plan_tier ORDER BY amrr DESC
-    """).fetchall()
-    countries = conn.execute("""
-        SELECT a.country, ROUND(SUM(i.amount_usd),2) rev, COUNT(DISTINCT a.account_id) accs
-        FROM accounts a JOIN invoices i ON a.account_id=i.account_id WHERE i.payment_status='Paid'
-        GROUP BY a.country ORDER BY rev DESC
-    """).fetchall()
-    monthly = conn.execute("""
-        SELECT SUBSTR(invoice_date,1,7) ym, ROUND(SUM(amount_usd),2)
-        FROM invoices WHERE payment_status='Paid' GROUP BY ym ORDER BY ym
-    """).fetchall()
-    watchlist = conn.execute("""
-        SELECT a.account_id, a.company_name, s.plan_tier, s.mrr_usd,
-               ROUND(COALESCE(AVG(t.csat_score),5.0),2) avg_csat,
-               SUM(CASE WHEN i.payment_status='Failed' THEN 1 ELSE 0 END) failed_inv
-        FROM accounts a JOIN subscriptions s ON a.account_id=s.account_id
-        LEFT JOIN support_tickets t ON a.account_id=t.account_id
-        LEFT JOIN invoices i ON a.account_id=i.account_id
-        WHERE s.status='Active' AND s.plan_tier IN ('Growth','Scale')
-        GROUP BY a.account_id, a.company_name, s.plan_tier, s.mrr_usd
-        HAVING avg_csat < 3.5 OR failed_inv > 0 ORDER BY s.mrr_usd DESC LIMIT 20
-    """).fetchall()
+    monthly = conn.execute("SELECT SUBSTR(invoice_date,1,7) ym, ROUND(SUM(amount_usd),2) FROM invoices WHERE payment_status='Paid' GROUP BY ym ORDER BY ym").fetchall()
+    tiers = sorted({r[4] for r in subs})
     conn.close()
 
-    kpis = [
-        ("Active MRR", f"${mrr:,.2f}", f"ARR: ${arr:,.0f}"),
-        ("Active Accounts", f"{act}", f"{churned} churned of {tot}"),
-        ("Invoice Leakage", f"${leak:,.2f}", "Failed & Pending invoices"),
-        ("Watchlist Accounts", f"{len(watchlist)}+", "Growth/Scale at risk"),
-    ]
-    sec = f"""
-    <div class="panel"><h2>Monthly Collected SaaS Revenue</h2>{svg_trend_chart(monthly, "#1e40af")}</div>
+    payload = json.dumps({
+        "subs": [{"id": r[0], "co": r[1], "ind": r[2], "ctry": r[3], "tier": r[4], "mrr": r[5], "status": r[6], "csat": r[7], "failed": r[8]} for r in subs],
+        "leak": leak
+    })
+    body = f"""
+    <div class="panel"><h2>Monthly Collected SaaS Revenue</h2>{svg_trend_chart(monthly, "#0f766e")}</div>
     <div class="grid-2">
-      <div class="panel"><h2>Active MRR by Plan Tier</h2>{svg_bar_chart([(r[0], r[1], f"({r[2]}% churn)") for r in tiers], bar_color="#1e40af")}</div>
-      <div class="panel"><h2>Paid Revenue by Country</h2>{svg_bar_chart([(r[0], r[1], f"({r[2]} accounts)") for r in countries], bar_color="#0d9488")}</div>
+      <div class="panel"><h2>Active MRR by Country</h2><div id="chartCtry"></div></div>
+      <div class="panel"><h2>Active MRR by Industry</h2><div id="chartInd"></div></div>
     </div>"""
-    html = wrap_page(
-        "Project 5: SQL Business Analytics & SaaS Revenue Dashboard",
-        "Interactive web preview generated from verified SQLite business_analytics.db (15 SQL queries)",
-        ["15 SQL Queries", "CTEs & Window Functions", "Churn Watchlist"],
-        kpis, sec,
-        ["Account ID", "Company", "Plan Tier", "MRR ($)", "Avg CSAT", "Failed Invoices"],
-        watchlist
+    js = """
+    let currentRows = [];
+    function renderAll() {
+      const tier = document.getElementById('dimFilter').value;
+      const sub = tier === 'ALL' ? DATA.subs : DATA.subs.filter(d => d.tier === tier);
+      const act = sub.filter(d => d.status === 'Active');
+      const mrr = act.reduce((a,b) => a + b.mrr, 0);
+      const churnPct = sub.length ? ((sub.length - act.length) / sub.length * 100).toFixed(1) : '0.0';
+      const watch = act.filter(d => d.csat < 3.5 || d.failed > 0);
+
+      document.getElementById('kpiStrip').innerHTML = [
+        ['Active MRR', '$' + mrr.toLocaleString(undefined,{minimumFractionDigits:2}), 'ARR: $' + (mrr*12).toLocaleString()],
+        ['Active Accounts', act.length.toLocaleString(), churnPct + '% logo churn'],
+        ['Total Uncollected Leakage', '$' + DATA.leak.toLocaleString(undefined,{minimumFractionDigits:2}), 'Failed & pending invoices'],
+        ['At-Risk Active Accounts', watch.length.toLocaleString(), 'Low CSAT (<3.5) or failed invoice']
+      ].map(([t,v,s]) => `<div class="kpi"><div class="kpi-title">${t}</div><div class="kpi-val">${v}</div><div class="kpi-sub">${s}</div></div>`).join('');
+
+      const byC = {};
+      act.forEach(d => { byC[d.ctry] = (byC[d.ctry]||0) + d.mrr; });
+      drawBars('chartCtry', Object.entries(byC).map(([k,v]) => ({label:k, val:v})).sort((a,b)=>b.val-a.val), v => '$'+v.toLocaleString(), '#18181b');
+
+      const byI = {};
+      act.forEach(d => { byI[d.ind] = (byI[d.ind]||0) + d.mrr; });
+      drawBars('chartInd', Object.entries(byI).map(([k,v]) => ({label:k, val:v})).sort((a,b)=>b.val-a.val), v => '$'+v.toLocaleString(), '#0f766e');
+
+      currentRows = sub.map(d => [d.id, d.co, d.ind, d.ctry, d.tier, d.mrr, d.status, d.csat, d.failed]);
+      renderTableOnly();
+    }
+    function renderTableOnly() {
+      const headers = ['Account','Company','Industry','Country','Plan','MRR ($)','Status','Avg CSAT','Failed Inv'];
+      document.getElementById('tblHead').innerHTML = '<tr>' + headers.map((h,i) => `<th onclick="sortBy(${i})">${h}</th>`).join('') + '</tr>';
+      const q = document.getElementById('tblSearch').value.toLowerCase();
+      let rows = currentRows.filter(r => r.join(' ').toLowerCase().includes(q));
+      if (sortCol >= 0) {
+        rows = [...rows].sort((a,b) => typeof a[sortCol]==='number' ? (sortAsc ? a[sortCol]-b[sortCol] : b[sortCol]-a[sortCol]) : (sortAsc ? String(a[sortCol]).localeCompare(b[sortCol]) : String(b[sortCol]).localeCompare(a[sortCol])));
+      }
+      document.getElementById('tblBody').innerHTML = rows.slice(0,80).map(r => '<tr>' + r.map((c,i) => `<td>${i===5 ? '$'+c.toLocaleString() : esc(c)}</td>`).join('') + '</tr>').join('');
+    }"""
+    html = interactive_dashboard_shell(
+        "SaaS SQL Revenue & Churn Watchlist",
+        "Project 05 · 15 Analytical SQL Queries & Account Health (Synthetic Dataset)",
+        "Plan Tier", tiers,
+        "Filter by Plan Tier (Starter / Growth / Scale) to inspect churn differences and failed-invoice risk.",
+        body, payload, js
     )
-    out = os.path.join(pdir, "dashboard.html")
-    with open(out, "w", encoding="utf-8") as f:
+    with open(os.path.join(pdir, "dashboard.html"), "w", encoding="utf-8") as f:
         f.write(html)
-    print("Wrote", out)
 
 
 if __name__ == "__main__":
     build_p1()
     build_p2()
     build_p3()
+    build_p4()
     build_p5()
+    print("Built all 5 interactive dashboards successfully.")

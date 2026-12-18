@@ -3,113 +3,382 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sathishkumar S | Power BI, Python &amp; SQL Automation Portfolio</title>
+  <title>Sathishkumar S — Kaveri Analytics Studio | Power BI, Python &amp; SQL</title>
   <style>
-    :root { --navy: #0f172a; --blue: #1e40af; --teal: #0d9488; --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0; --muted: #475569; }
+    :root {
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --surface-alt: #f4f4f5;
+      --ink: #09090b;
+      --muted: #52525b;
+      --subtle: #71717a;
+      --border: #e4e4e7;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --navy: #18181b;
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--navy); line-height: 1.6; }
-    header { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; padding: 56px 20px; text-align: center; }
-    header h1 { margin: 0 0 10px; font-size: 2.1rem; }
-    header p { max-width: 720px; margin: 0 auto 22px; color: #cbd5e1; font-size: 1.05rem; }
-    .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px; }
-    .badge { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25); padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; }
-    .cta { display: inline-block; background: var(--teal); color: #fff; text-decoration: none; padding: 11px 22px; border-radius: 8px; font-weight: 600; }
-    main { max-width: 1040px; margin: 36px auto; padding: 0 20px; }
-    h2 { font-size: 1.5rem; margin: 36px 0 16px; border-bottom: 2px solid var(--border); padding-bottom: 8px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
-    .card h3 { margin-top: 0; color: var(--blue); font-size: 1.15rem; }
-    .tag { display: inline-block; font-size: 0.78rem; background: #eff6ff; color: var(--blue); padding: 3px 8px; border-radius: 6px; margin-right: 6px; margin-bottom: 6px; font-weight: 600; }
-    .metric { background: #f1f5f9; padding: 10px 12px; border-radius: 6px; font-size: 0.9rem; margin: 12px 0; }
-    .muted { color: var(--muted); font-size: 0.92rem; }
-    footer { text-align: center; padding: 36px 20px; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 48px; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    .num { font-variant-numeric: tabular-nums; }
+    a { color: inherit; }
+
+    /* Top Navigation */
+    nav {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(250, 250, 249, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1120px; margin: 0 auto; padding: 14px 24px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .brand { font-weight: 700; font-size: 0.98rem; letter-spacing: -0.01em; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+    .brand-mark { width: 24px; height: 24px; border-radius: 5px; background: var(--ink); color: #fff; display: inline-grid; place-items: center; font-size: 0.78rem; font-weight: 700; }
+    .nav-links { display: flex; gap: 22px; font-size: 0.9rem; color: var(--muted); align-items: center; }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta { background: var(--ink); color: #fff !important; padding: 8px 14px; border-radius: 6px; font-weight: 600; font-size: 0.85rem; }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Hero */
+    .hero { padding: 68px 0 54px; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 1.35fr 0.9fr; gap: 48px; align-items: start; }
+    .eyebrow { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 14px; }
+    h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 600; font-size: clamp(2rem, 3.6vw, 2.95rem); line-height: 1.14; letter-spacing: -0.025em; margin: 0 0 18px; }
+    .hero-lead { font-size: 1.06rem; color: var(--muted); max-width: 580px; margin: 0 0 26px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 11px 18px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.92rem; border: 1px solid var(--ink); cursor: pointer; }
+    .btn-primary { background: var(--ink); color: #fff; }
+    .btn-primary:hover { background: #27272a; }
+    .btn-ghost { background: transparent; color: var(--ink); border-color: #d4d4d8; }
+    .btn-ghost:hover { border-color: var(--ink); }
+
+    .spec-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 22px; }
+    .spec-box h2 { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--subtle); margin: 0 0 14px; }
+    .spec-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--surface-alt); font-size: 0.9rem; gap: 12px; }
+    .spec-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .spec-k { color: var(--muted); }
+    .spec-v { font-weight: 600; text-align: right; }
+
+    /* Sections */
+    section { padding: 56px 0; border-bottom: 1px solid var(--border); }
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 28px; gap: 16px; flex-wrap: wrap; }
+    .sec-head h2 { font-family: Georgia, "Times New Roman", serif; font-size: 1.7rem; font-weight: 600; letter-spacing: -0.02em; margin: 0; }
+    .sec-head p { margin: 0; color: var(--muted); font-size: 0.95rem; max-width: 500px; }
+
+    /* Case studies */
+    .case-list { display: grid; gap: 18px; }
+    .case-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 24px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: center;
+      transition: border-color 0.15s ease;
+    }
+    .case-card:hover { border-color: #a1a1aa; }
+    .case-meta { font-size: 0.78rem; color: var(--subtle); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+    .case-card h3 { margin: 0 0 8px; font-size: 1.2rem; letter-spacing: -0.01em; }
+    .case-card p { margin: 0 0 14px; color: var(--muted); font-size: 0.94rem; }
+    .case-links { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.88rem; font-weight: 600; }
+    .case-links a { text-decoration: none; color: var(--accent-dark); border-bottom: 1px solid transparent; }
+    .case-links a:hover { border-bottom-color: var(--accent-dark); }
+    .case-metrics { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .cm-label { font-size: 0.74rem; color: var(--subtle); }
+    .cm-val { font-size: 1.08rem; font-weight: 700; color: var(--ink); }
+
+    /* Services & Pricing */
+    .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .svc-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+    .svc-card h3 { margin: 0 0 8px; font-size: 1.1rem; }
+    .svc-card p { color: var(--muted); font-size: 0.92rem; margin: 0 0 16px; }
+    .svc-list { margin: 0 0 20px; padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .svc-list li { margin-bottom: 6px; }
+    .svc-price { border-top: 1px solid var(--border); padding-top: 14px; font-size: 0.9rem; display: flex; justify-content: space-between; }
+
+    /* Interactive ROI Calculator */
+    .calc-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+    .field { margin-bottom: 16px; }
+    .field label { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .calc-out { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 20px; }
+    .calc-big { font-size: 1.85rem; font-weight: 700; color: var(--accent-dark); margin: 4px 0 10px; }
+
+    /* Process */
+    .proc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .proc-step { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px; }
+    .proc-num { font-size: 0.78rem; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+    .proc-step h4 { margin: 0 0 6px; font-size: 0.98rem; }
+    .proc-step p { margin: 0; font-size: 0.86rem; color: var(--muted); }
+
+    footer { padding: 40px 0 56px; color: var(--subtle); font-size: 0.86rem; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+    @media (max-width: 860px) {
+      .hero, .case-card, .calc-box { grid-template-columns: 1fr; }
+      .svc-grid, .proc-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Sathishkumar S — Kaveri Analytics Studio</h1>
-    <p>Turning messy spreadsheets and raw databases into interactive Power BI dashboards, automated Python Excel workbooks, and decision-ready SQL analytics.</p>
-    <div class="badges">
-      <span class="badge">Power BI &amp; DAX</span>
-      <span class="badge">Python (Pandas &amp; NumPy)</span>
-      <span class="badge">SQL &amp; Star Schema</span>
-      <span class="badge">Excel Automation</span>
-      <span class="badge">Chennai, India (IST) • Global Clients</span>
-    </div>
-    <a class="cta" href="mailto:your-email@example.com?subject=Free%2015-Min%20Data%20Audit">Book a Free 15-Min Data Audit</a>
-  </header>
-
-  <main>
-    <h2>Core Services</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>1. Interactive Power BI Dashboards</h3>
-        <p class="muted">Star-schema data modeling, Power Query cleanup, custom DAX measures (YoY, MoM, Margin %, Retention), and executive UI layouts.</p>
-        <div class="metric"><strong>Starting:</strong> ₹4,500 (India) | $75 (International)</div>
-      </div>
-      <div class="card">
-        <h3>2. Python + Excel Automation</h3>
-        <p class="muted">Eliminate 5+ hours/week of manual CSV merging. Automated cleaning, duplicate checks, exception logs, and styled multi-tab Excel outputs.</p>
-        <div class="metric"><strong>Starting:</strong> ₹3,500 (India) | $60 (International)</div>
-      </div>
-      <div class="card">
-        <h3>3. SQL Business Analytics</h3>
-        <p class="muted">Clean CTE &amp; window-function reporting layers for cohort retention, RFM segmentation, failed-payment leakage, and KPI views.</p>
-        <div class="metric"><strong>Starting:</strong> ₹3,500 (India) | $60 (International)</div>
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="brand"><span class="brand-mark">K</span> Kaveri Analytics Studio</a>
+      <div class="nav-links">
+        <a href="#work">Case Studies</a>
+        <a href="#services">Services &amp; Rates</a>
+        <a href="#calculator">Time-Savings Estimator</a>
+        <a href="#process">How We Work</a>
+        <a href="./06_Client_Documents/pricing_sheet.md" class="nav-cta">Rate Card</a>
       </div>
     </div>
+  </nav>
 
-    <h2>Portfolio Case Studies (Synthetic &amp; Public Data Demonstrations)</h2>
-    <div class="grid">
-      <div class="card">
-        <span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">SQL</span>
-        <h3>1. Global Retail Sales Analytics</h3>
-        <p class="muted">Star-schema model uniting 3,000 orders across 8 international stores to uncover product margin and discount leakage.</p>
-        <div class="metric"><strong>Sample Findings:</strong> $359.7K Net Sales • 56.36% Margin • 20% discounts eroded margin by 11.1 pts.</div>
-        <a href="./02_Portfolio_Projects/01_Retail_Sales_Analytics/dashboard.html"><strong>Open Interactive Dashboard →</strong></a> &nbsp;|&nbsp;
-        <a href="./02_Portfolio_Projects/01_Retail_Sales_Analytics/README.md">Model &amp; DAX</a>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Independent BI &amp; Data Automation Practice &middot; Chennai, India</div>
+        <h1>Clean Power BI models and automated Excel pipelines for lean teams.</h1>
+        <p class="hero-lead">
+          Led by <strong>Sathishkumar S</strong>. I help retail operators, D2C e-commerce brands, and finance teams replace manual CSV merging with tested Python scripts, SQL reporting views, and executive Power BI dashboards.
+        </p>
+        <div class="hero-actions">
+          <a href="#work" class="btn btn-primary">Explore 5 Live Demos</a>
+          <a href="./06_Client_Documents/client_onboarding_questionnaire.md" class="btn btn-ghost">Request 15-Min Data Audit</a>
+        </div>
       </div>
 
-      <div class="card">
-        <span class="tag">Power BI</span><span class="tag">RFM</span><span class="tag">Unit Economics</span>
-        <h3>2. E-Commerce BI &amp; ROAS Suite</h3>
-        <p class="muted">Links 2,800 D2C orders, COGS, shipping, and ad spend to compare true Contribution Margin vs. channel ROAS and RFM segments.</p>
-        <div class="metric"><strong>Sample Findings:</strong> $84.9K Contribution Margin • Identified 192 At-Risk buyers ($37.5K past spend).</div>
-        <a href="./02_Portfolio_Projects/02_Ecommerce_BI_Dashboard/dashboard.html"><strong>Open Interactive Dashboard →</strong></a> &nbsp;|&nbsp;
-        <a href="./02_Portfolio_Projects/02_Ecommerce_BI_Dashboard/README.md">Model &amp; DAX</a>
-      </div>
-
-      <div class="card">
-        <span class="tag">Power BI</span><span class="tag">People Ops</span>
-        <h3>3. HR Workforce &amp; Attrition Dashboard</h3>
-        <p class="muted">Tracks 500 employee records and engagement surveys to isolate overtime burnout risk and department exit drivers.</p>
-        <div class="metric"><strong>Sample Findings:</strong> 16.0% Attrition • 20+ hrs/mo overtime showed 30.99% attrition vs. 11.68% moderate.</div>
-        <a href="./02_Portfolio_Projects/03_HR_Analytics_Dashboard/dashboard.html"><strong>Open Interactive Dashboard →</strong></a> &nbsp;|&nbsp;
-        <a href="./02_Portfolio_Projects/03_HR_Analytics_Dashboard/README.md">Model &amp; DAX</a>
-      </div>
-
-      <div class="card">
-        <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">OpenPyXL</span>
-        <h3>4. Multi-File Excel Automation</h3>
-        <p class="muted">Ingests messy regional CSVs with mixed dates, currency strings, and duplicates; outputs a clean 4-tab Excel report + Exceptions Log.</p>
-        <div class="metric"><strong>Verified Run:</strong> 396 raw rows → 312 clean + 84 flagged exceptions in under 1 second.</div>
-        <a href="./02_Portfolio_Projects/04_Python_Excel_Automation/output/Automated_Executive_Report.xlsx"><strong>Download Sample .xlsx →</strong></a> &nbsp;|&nbsp;
-        <a href="./02_Portfolio_Projects/04_Python_Excel_Automation/README.md">Python Code</a>
-      </div>
-
-      <div class="card">
-        <span class="tag">SQLite / PostgreSQL</span><span class="tag">CTEs &amp; Windows</span>
-        <h3>5. SaaS SQL Revenue Analytics</h3>
-        <p class="muted">15 tested business SQL queries analyzing MRR/ARR, MoM growth, failed-invoice leakage, CSAT correlation, and churn watchlists.</p>
-        <div class="metric"><strong>Sample Findings:</strong> $25.4K Active MRR • $31.3K uncollected invoice leakage • 48 at-risk accounts flagged.</div>
-        <a href="./02_Portfolio_Projects/05_SQL_Business_Analytics/dashboard.html"><strong>Open Interactive Dashboard →</strong></a> &nbsp;|&nbsp;
-        <a href="./02_Portfolio_Projects/05_SQL_Business_Analytics/queries.sql">15 SQL Queries</a>
-      </div>
+      <aside class="spec-box">
+        <h2>Practice Profile</h2>
+        <div class="spec-row"><span class="spec-k">Principal</span><span class="spec-v">Sathishkumar S</span></div>
+        <div class="spec-row"><span class="spec-k">Core Stack</span><span class="spec-v">Power BI, Python, SQL, Excel</span></div>
+        <div class="spec-row"><span class="spec-k">Time Zone</span><span class="spec-v">IST (UK, UAE &amp; US overlap)</span></div>
+        <div class="spec-row"><span class="spec-k">Turnaround</span><span class="spec-v">2 to 10 business days</span></div>
+        <div class="spec-row"><span class="spec-k">Confidentiality</span><span class="spec-v">NDA-ready &middot; Local execution</span></div>
+      </aside>
     </div>
-  </main>
 
-  <footer>
-    Built by Sathishkumar S • Chennai, India • Portfolio demos use synthetic datasets for client demonstration.
-  </footer>
+    <section id="work">
+      <div class="sec-head">
+        <h2>Selected Technical Demonstrations</h2>
+        <p>Built on synthetic and public-style datasets with full SQL schemas, DAX measures, and reproducible code. Nothing here is disguised as past client work.</p>
+      </div>
+
+      <div class="case-list">
+        <article class="case-card">
+          <div>
+            <div class="case-meta">01 &middot; Power BI + Star Schema + SQL</div>
+            <h3>Global Retail Sales &amp; Discount Margin Audit</h3>
+            <p>Consolidated 3,000 store orders across 8 hubs into a 4-table star schema to measure SKU margin after returns and promotional discounting.</p>
+            <div class="case-links">
+              <a href="./02_Portfolio_Projects/01_Retail_Sales_Analytics/dashboard.html">Open Interactive Dashboard &rarr;</a>
+              <a href="./02_Portfolio_Projects/01_Retail_Sales_Analytics/dax_measures.dax">DAX Measures</a>
+              <a href="./02_Portfolio_Projects/01_Retail_Sales_Analytics/queries.sql">SQL Queries</a>
+            </div>
+          </div>
+          <div class="case-metrics num">
+            <div><div class="cm-label">Completed Net Sales</div><div class="cm-val">$359,690.50</div></div>
+            <div><div class="cm-label">Profit Margin</div><div class="cm-val">56.36%</div></div>
+            <div><div class="cm-label">Completed Orders</div><div class="cm-val">2,850</div></div>
+            <div><div class="cm-label">20% Promo Margin</div><div class="cm-val">47.56% (-11.1 pts)</div></div>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div>
+            <div class="case-meta">02 &middot; E-Commerce BI + RFM + Unit Economics</div>
+            <h3>D2C Channel ROAS, CAC &amp; Retention Suite</h3>
+            <p>Joined 2,800 orders, COGS, shipping thresholds, and monthly ad spend across 5 acquisition channels to isolate true contribution margin and dormant buyers.</p>
+            <div class="case-links">
+              <a href="./02_Portfolio_Projects/02_Ecommerce_BI_Dashboard/dashboard.html">Open Interactive Dashboard &rarr;</a>
+              <a href="./02_Portfolio_Projects/02_Ecommerce_BI_Dashboard/dax_measures.dax">DAX Measures</a>
+              <a href="./02_Portfolio_Projects/02_Ecommerce_BI_Dashboard/queries.sql">SQL Queries</a>
+            </div>
+          </div>
+          <div class="case-metrics num">
+            <div><div class="cm-label">Delivered Revenue</div><div class="cm-val">$136,112.45</div></div>
+            <div><div class="cm-label">Contribution Margin</div><div class="cm-val">$84,979.45</div></div>
+            <div><div class="cm-label">Organic SEO ROAS</div><div class="cm-val">1.70x</div></div>
+            <div><div class="cm-label">At-Risk Buyers</div><div class="cm-val">192 ($37.5K spend)</div></div>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div>
+            <div class="case-meta">03 &middot; People Analytics + Survey Modeling</div>
+            <h3>Workforce Attrition &amp; Overtime Risk Model</h3>
+            <p>Linked HR employee records with engagement survey scores to surface department exit hotspots, promotion lag, and overtime burnout thresholds.</p>
+            <div class="case-links">
+              <a href="./02_Portfolio_Projects/03_HR_Analytics_Dashboard/dashboard.html">Open Interactive Dashboard &rarr;</a>
+              <a href="./02_Portfolio_Projects/03_HR_Analytics_Dashboard/dax_measures.dax">DAX Measures</a>
+              <a href="./02_Portfolio_Projects/03_HR_Analytics_Dashboard/queries.sql">SQL Queries</a>
+            </div>
+          </div>
+          <div class="case-metrics num">
+            <div><div class="cm-label">Employees Tracked</div><div class="cm-val">500 (420 active)</div></div>
+            <div><div class="cm-label">Overall Attrition</div><div class="cm-val">16.0%</div></div>
+            <div><div class="cm-label">20+ Hrs Overtime</div><div class="cm-val">30.99% attrition</div></div>
+            <div><div class="cm-label">Sales Dept Attrition</div><div class="cm-val">22.61%</div></div>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div>
+            <div class="case-meta">04 &middot; Python + Pandas + OpenPyXL Automation</div>
+            <h3>Multi-Region Messy CSV to Excel Pipeline</h3>
+            <p>Ingests inconsistent regional CSV exports (mixed dates, currency prefixes, duplicate IDs, negative quantities), logs exceptions, and builds a 4-sheet workbook.</p>
+            <div class="case-links">
+              <a href="./02_Portfolio_Projects/04_Python_Excel_Automation/dashboard.html">Inspect Clean vs. Exceptions &rarr;</a>
+              <a href="./02_Portfolio_Projects/04_Python_Excel_Automation/output/Automated_Executive_Report.xlsx">Download .xlsx Output</a>
+              <a href="./02_Portfolio_Projects/04_Python_Excel_Automation/excel_automation_pandas.py">Pandas Script</a>
+            </div>
+          </div>
+          <div class="case-metrics num">
+            <div><div class="cm-label">Raw Rows Ingested</div><div class="cm-val">396 rows</div></div>
+            <div><div class="cm-label">Exceptions Isolated</div><div class="cm-val">84 rows logged</div></div>
+            <div><div class="cm-label">Valid Paid Orders</div><div class="cm-val">164</div></div>
+            <div><div class="cm-label">Paid Net Revenue</div><div class="cm-val">$66,726.75</div></div>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div>
+            <div class="case-meta">05 &middot; SQLite / PostgreSQL Analytics Layer</div>
+            <h3>B2B SaaS Revenue &amp; Payment Leakage Suite</h3>
+            <p>15 tested SQL queries using CTEs and window functions to track MRR/ARR, MoM growth, failed-invoice leakage, CSAT correlation, and high-value churn watchlists.</p>
+            <div class="case-links">
+              <a href="./02_Portfolio_Projects/05_SQL_Business_Analytics/dashboard.html">Open Interactive Dashboard &rarr;</a>
+              <a href="./02_Portfolio_Projects/05_SQL_Business_Analytics/queries.sql">15 SQL Queries</a>
+              <a href="./02_Portfolio_Projects/05_SQL_Business_Analytics/run_queries.py">Runner Script</a>
+            </div>
+          </div>
+          <div class="case-metrics num">
+            <div><div class="cm-label">Active MRR / ARR</div><div class="cm-val">$25.4K / $304.7K</div></div>
+            <div><div class="cm-label">Gross MRR Retention</div><div class="cm-val">86.66%</div></div>
+            <div><div class="cm-label">Uncollected Invoices</div><div class="cm-val">$31,257.00</div></div>
+            <div><div class="cm-label">Watchlist Accounts</div><div class="cm-val">48 flagged</div></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="sec-head">
+        <h2>Fixed-Scope Service Packages</h2>
+        <p>Clear deliverables, tested source files, and structured revisions. No hourly billing surprises.</p>
+      </div>
+      <div class="svc-grid">
+        <div class="svc-card">
+          <div>
+            <h3>Power BI Dashboards</h3>
+            <p>For teams tired of reconciling disconnected Excel exports before every weekly meeting.</p>
+            <ul class="svc-list">
+              <li>Power Query cleanup &amp; Star Schema modeling</li>
+              <li>Custom DAX KPIs (Margin, YoY, Retention)</li>
+              <li>1 to 5 interactive executive pages</li>
+              <li>Clean `.pbix` + walkthrough recording</li>
+            </ul>
+          </div>
+          <div class="svc-price num"><span>Starter to Scale</span><strong>&#8377;4,500–&#8377;24,000 &middot; $75–$350</strong></div>
+        </div>
+
+        <div class="svc-card">
+          <div>
+            <h3>Python + Excel Automation</h3>
+            <p>For finance and ops teams spending hours formatting weekly CSVs by hand.</p>
+            <ul class="svc-list">
+              <li>Multi-file ingestion &amp; date/currency parsing</li>
+              <li>Duplicate detection &amp; `Exceptions_Log` tab</li>
+              <li>Formatted multi-sheet `.xlsx` output</li>
+              <li>One-click `.py` script &amp; plain README</li>
+            </ul>
+          </div>
+          <div class="svc-price num"><span>Starter to Scale</span><strong>&#8377;3,500–&#8377;18,000 &middot; $60–$280</strong></div>
+        </div>
+
+        <div class="svc-card">
+          <div>
+            <h3>SQL Reporting &amp; Cleanup</h3>
+            <p>For SaaS and commerce teams needing reliable database metrics without manual pulls.</p>
+            <ul class="svc-list">
+              <li>CTE &amp; window-function KPI queries</li>
+              <li>Cohort retention, RFM &amp; leakage checks</li>
+              <li>PostgreSQL, MySQL, or SQLite ready</li>
+              <li>Direct Power BI or CSV export integration</li>
+            </ul>
+          </div>
+          <div class="svc-price num"><span>Starter to Scale</span><strong>&#8377;3,500–&#8377;22,000 &middot; $60–$320</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculator">
+      <div class="sec-head">
+        <h2>Weekly Reporting Time-Savings Estimator</h2>
+        <p>Estimate how many analyst hours a one-time automation script or dashboard returns to your team each year.</p>
+      </div>
+      <div class="calc-box">
+        <div>
+          <div class="field">
+            <label><span>Manual reporting hours per week</span><span class="num" id="lblHrs">5 hrs</span></label>
+            <input type="range" id="rngHrs" min="1" max="20" value="5" oninput="updateCalc()" />
+          </div>
+          <div class="field">
+            <label><span>Internal hourly cost (USD)</span><span class="num" id="lblRate">$25/hr</span></label>
+            <input type="range" id="rngRate" min="10" max="80" step="5" value="25" oninput="updateCalc()" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label><span>Target automation reduction</span><span class="num" id="lblPct">80%</span></label>
+            <input type="range" id="rngPct" min="50" max="95" step="5" value="80" oninput="updateCalc()" />
+          </div>
+        </div>
+        <div class="calc-out num">
+          <div class="cm-label">Estimated Annual Time Recovered</div>
+          <div class="calc-big" id="outHours">208 hrs / year</div>
+          <div style="font-size:0.95rem;margin-bottom:8px;">Estimated Annual Cost Saved: <strong id="outMoney">$5,200</strong></div>
+          <div style="font-size:0.84rem;color:var(--muted);">Compared against a one-time Growth automation package ($140–$180 / &#8377;9,000–&#8377;12,000).</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" style="border-bottom:0;">
+      <div class="sec-head">
+        <h2>Four-Step Engagement Workflow</h2>
+        <p>Predictable from initial sample audit through documented handover.</p>
+      </div>
+      <div class="proc-grid">
+        <div class="proc-step"><div class="proc-num">STEP 01</div><h4>15-Min Data Audit</h4><p>You share anonymized sample files and the specific decision you want to speed up.</p></div>
+        <div class="proc-step"><div class="proc-num">STEP 02</div><h4>Fixed Scope &amp; Fee</h4><p>Written proposal listing exact KPIs, revision rounds, timeline, and 50/50 milestone terms.</p></div>
+        <div class="proc-step"><div class="proc-num">STEP 03</div><h4>Reconciled Build</h4><p>Every total is cross-checked against your raw files, with bad rows logged separately.</p></div>
+        <div class="proc-step"><div class="proc-num">STEP 04</div><h4>Clean Handover</h4><p>You receive source code/PBIX, plain-English run steps, and a short screen walkthrough.</p></div>
+      </div>
+    </section>
+
+    <footer>
+      <div><strong>Kaveri Analytics Studio</strong> &middot; Sathishkumar S &middot; Chennai, Tamil Nadu, India</div>
+      <div>Portfolio demos use synthetic data created specifically for technical verification.</div>
+    </footer>
+  </div>
+
+  <script>
+    function updateCalc() {
+      const h = Number(document.getElementById('rngHrs').value);
+      const r = Number(document.getElementById('rngRate').value);
+      const p = Number(document.getElementById('rngPct').value);
+      document.getElementById('lblHrs').textContent = h + ' hrs';
+      document.getElementById('lblRate').textContent = '$' + r + '/hr';
+      document.getElementById('lblPct').textContent = p + '%';
+      const savedHrs = Math.round(h * 52 * (p / 100));
+      const savedUsd = savedHrs * r;
+      document.getElementById('outHours').textContent = savedHrs.toLocaleString() + ' hrs / year';
+      document.getElementById('outMoney').textContent = '$' + savedUsd.toLocaleString();
+    }
+  </script>
 </body>
 </html>

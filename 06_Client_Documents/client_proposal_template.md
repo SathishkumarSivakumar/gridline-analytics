@@ -1,43 +1,43 @@
-# Client Proposal Template
+# Project Scope & Commercial Proposal
 
 **Prepared For:** [Client Name / Company Name]  
-**Prepared By:** Sathishkumar S — Kaveri Analytics Studio (Chennai, India)  
+**Prepared By:** Sathishkumar S (Kaveri Analytics Studio, Chennai)  
 **Date:** [YYYY-MM-DD]  
-**Valid Until:** [YYYY-MM-DD + 14 days]  
+**Proposal Validity:** 14 days  
 
 ---
 
-## 1. Executive Summary & Problem Statement
-[Company Name] currently spends significant manual time consolidating [POS / Shopify / Tally / SQL / CSV] data and lacks an automated view of [Key KPIs: e.g., net margin after discounts, channel ROAS, or weekly regional performance].
+## 1. Current Bottleneck
+[Company Name] currently spends recurring manual effort consolidating [POS / Shopify / Tally / SQL / CSV] exports and needs a reliable, automated view of [Key KPIs, e.g., net margin after discounts, channel ROAS, or weekly regional sales].
 
-This proposal outlines a fixed-price solution to deliver a clean, automated **[Power BI Dashboard / Python Excel Automation / SQL Analytics Layer]** within **[X] business days**.
-
----
-
-## 2. Proposed Solution & Deliverables
-1. **Data Audit & Cleaning:** Standardize incoming files/tables, remove duplicates, and flag invalid rows in an audit log.
-2. **Core Build:**
-   - *[Option A — Power BI]:* Star Schema data model + `[N]` custom DAX measures + `[N]` interactive dashboard pages.
-   - *[Option B — Python Excel]:* Reusable `.py` script (`Pandas` + `OpenPyXL`) producing a styled multi-tab `.xlsx` workbook in one click.
-   - *[Option C — SQL]:* `[N]` tested SQL queries/views + automated CSV/BI integration.
-3. **Handover & Training:** Complete source files (`.pbix` / `.py` / `.sql`), `README.md` setup guide, and a 5–10 minute walkthrough video.
+This proposal covers a fixed-scope **[Power BI Dashboard / Python Excel Automation / SQL Analytics Layer]** delivered within **[X] business days**.
 
 ---
 
-## 3. Timeline & Milestones
-| Milestone | Deliverable | Target Day |
+## 2. Deliverables & Technical Scope
+1. **Data Hygiene & Standardization:** Clean incoming columns, normalize date and currency formats, remove duplicate keys, and separate invalid rows into an audit log.
+2. **Core Implementation:**
+   - *If Power BI:* Star-schema data model, `[N]` reconciled DAX measures, and `[N]` interactive dashboard pages.
+   - *If Python Excel:* Tested `.py` automation script (`Pandas` + `OpenPyXL`) outputting a formatted multi-tab `.xlsx` workbook.
+   - *If SQL:* `[N]` tested analytical queries/views with CSV or BI export integration.
+3. **Documentation & Handover:** Clean source files (`.pbix`, `.py`, or `.sql`), a plain-English `README.md` run guide, and a 5-to-10-minute walkthrough recording.
+
+---
+
+## 3. Schedule
+| Phase | Milestone | Target |
 |---|---|---|
-| Day 1 | Kickoff, data access & KPI sign-off | Day 1 |
-| Day 2–4 | Data cleaning, model & draft build | Day 4 |
-| Day 5 | Client review & Revision Round 1 | Day 5 |
-| Day 6–7 | Final polish, documentation & handover | Day 7 |
+| Kickoff | Data access, anonymized sample check & KPI sign-off | Day 1 |
+| Build | Data model, script/DAX build & reconciliation | Day 4 |
+| Review | Client review & Revision Round 1 | Day 5 |
+| Handover | Final polish, walkthrough video & source transfer | Day 7 |
 
 ---
 
-## 4. Investment & Terms
-- **Selected Package:** [Starter / Growth / Scale]
-- **Total Fee:** [₹XX,XXX / $XXX USD]
-- **Revisions Included:** [1 / 2 / 3] rounds on agreed KPIs (new KPIs/pages outside scope quoted separately).
-- **Payment Terms:** 50% advance to start; 50% upon approved demo prior to final source-file transfer.
+## 4. Fee & Terms
+- **Selected Tier:** [Starter / Growth / Scale]
+- **Fixed Fee:** [₹XX,XXX / $XXX USD]
+- **Included Revisions:** [1 / 2 / 3] rounds on the agreed KPI list (new metrics or pages outside this scope are quoted separately).
+- **Payment Terms:** 50% advance to start; 50% upon demo sign-off prior to final source-file transfer.
 
-**Next Step:** Reply `"APPROVED"` or complete the onboarding form to lock in your Day 1 kickoff slot.
+Reply **"APPROVED"** or return the onboarding questionnaire to lock in Day 1 kickoff.

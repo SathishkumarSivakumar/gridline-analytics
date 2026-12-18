@@ -3,97 +3,158 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Project 2: E-Commerce BI &amp; Unit Economics Dashboard</title>
+  <title>E-Commerce Unit Economics &amp; ROAS</title>
   <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #0f172a; }
-    .topbar { background: #0f172a; color: #fff; padding: 18px 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-    .topbar h1 { margin: 0; font-size: 1.25rem; }
-    .topbar p { margin: 4px 0 0; color: #cbd5e1; font-size: 0.88rem; }
-    .topbar a { color: #5eead4; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
-    .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
-    .badge { background: rgba(255,255,255,0.12); padding: 2px 10px; border-radius: 999px; font-size: 0.75rem; }
-    .container { max-width: 1120px; margin: 24px auto; padding: 0 20px 40px; }
-    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 22px; }
-    .kpi { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; }
-    .kpi-title { font-size: 0.78rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.04em; }
-    .kpi-val { font-size: 1.5rem; font-weight: 700; color: #1e40af; margin: 6px 0 2px; }
-    .kpi-sub { font-size: 0.8rem; color: #475569; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; margin-bottom: 22px; }
-    .panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px; margin-bottom: 18px; }
-    .panel h2 { margin: 0 0 14px; font-size: 1.02rem; color: #0f172a; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px; }
-    .bar-row { margin-bottom: 11px; }
-    .bar-label { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 4px; }
-    .bar-val { font-weight: 600; }
-    .bar-val small { font-weight: 400; color: #64748b; }
-    .bar-track { height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 999px; }
-    .trend-svg { width: 100%; height: auto; display: block; }
-    .filter-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 12px; flex-wrap: wrap; }
-    input[type="search"] { padding: 7px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.88rem; min-width: 240px; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-    th { background: #f1f5f9; text-align: left; padding: 9px 10px; border-bottom: 2px solid #cbd5e1; }
-    td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; }
-    tr:hover td { background: #f8fafc; }
-  </style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif; background: #fafaf9; color: #09090b; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  .num { font-variant-numeric: tabular-nums; }
+  .topbar { background: #ffffff; border-bottom: 1px solid #e4e4e7; padding: 16px 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; position: sticky; top: 0; z-index: 30; }
+  .topbar h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.015em; }
+  .topbar p { margin: 2px 0 0; color: #52525b; font-size: 0.85rem; }
+  .nav-actions { display: flex; gap: 14px; align-items: center; font-size: 0.86rem; font-weight: 600; }
+  .nav-actions a { text-decoration: none; color: #115e59; }
+  .nav-actions a:hover { text-decoration: underline; }
+  .container { max-width: 1140px; margin: 24px auto; padding: 0 24px 48px; }
+  .slicer-bar { background: #ffffff; border: 1px solid #e4e4e7; border-radius: 8px; padding: 12px 16px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .slicer-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .slicer-group label { font-size: 0.8rem; font-weight: 600; color: #52525b; text-transform: uppercase; letter-spacing: 0.05em; }
+  select, input[type="search"] { padding: 7px 11px; border: 1px solid #d4d4d8; border-radius: 6px; font-size: 0.86rem; background: #fafaf9; color: #09090b; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 18px; }
+  .kpi { background: #ffffff; border: 1px solid #e4e4e7; border-radius: 8px; padding: 16px 18px; }
+  .kpi-title { font-size: 0.74rem; color: #71717a; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+  .kpi-val { font-size: 1.55rem; font-weight: 700; color: #09090b; margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
+  .kpi-sub { font-size: 0.8rem; color: #52525b; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 18px; margin-bottom: 18px; }
+  .panel { background: #ffffff; border: 1px solid #e4e4e7; border-radius: 8px; padding: 20px; margin-bottom: 18px; }
+  .panel h2 { margin: 0 0 14px; font-size: 0.96rem; font-weight: 600; color: #09090b; border-bottom: 1px solid #f4f4f5; padding-bottom: 8px; }
+  .bar-row { margin-bottom: 11px; }
+  .bar-label { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 4px; gap: 8px; }
+  .bar-val { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar-val small { font-weight: 400; color: #71717a; }
+  .bar-track { height: 8px; background: #f4f4f5; border-radius: 4px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; transition: width 0.25s ease; }
+  .trend-svg { width: 100%; height: auto; display: block; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+  th { background: #f4f4f5; text-align: left; padding: 9px 10px; border-bottom: 1px solid #d4d4d8; font-weight: 600; cursor: pointer; user-select: none; }
+  th:hover { background: #e4e4e7; }
+  td { padding: 8px 10px; border-bottom: 1px solid #f4f4f5; }
+  tr:hover td { background: #fafaf9; }
+  .note-strip { font-size: 0.82rem; color: #52525b; background: #f4f4f5; border-left: 3px solid #0f766e; padding: 10px 14px; border-radius: 4px; margin-bottom: 18px; }
+</style>
 </head>
 <body>
-  <div class="topbar">
+  <header class="topbar">
     <div>
-      <h1>Project 2: E-Commerce BI &amp; Unit Economics Dashboard</h1>
-      <p>Interactive web preview generated from verified SQLite ecommerce_bi.db (2,800 orders, 600 customers)</p>
-      <div class="badges"><span class="badge">Unit Economics</span> <span class="badge">ROAS &amp; CAC</span> <span class="badge">RFM Segmentation</span></div>
+      <h1>E-Commerce Unit Economics &amp; ROAS</h1>
+      <p>Project 02 · Orders, COGS, Shipping &amp; Ad Spend Attribution (Synthetic Dataset)</p>
     </div>
-    <div>
-      <a href="../../index.html">← Back to Portfolio</a> &nbsp;|&nbsp; <a href="./README.md">README &amp; DAX</a>
+    <div class="nav-actions">
+      <a href="../../index.html">&larr; Portfolio Home</a>
+      <a href="./README.md">Documentation &amp; Methodology</a>
     </div>
-  </div>
+  </header>
 
-  <div class="container">
-    <div class="kpis"><div class="kpi"><div class="kpi-title">Delivered Revenue</div><div class="kpi-val">$136,112.45</div><div class="kpi-sub">2,461 delivered orders</div></div>
-<div class="kpi"><div class="kpi-title">Contribution Margin</div><div class="kpi-val">$84,979.45</div><div class="kpi-sub">62.4% of delivered rev</div></div>
-<div class="kpi"><div class="kpi-title">Total Ad Spend</div><div class="kpi-val">$197,525.49</div><div class="kpi-sub">Blended ROAS: 0.69x</div></div>
-<div class="kpi"><div class="kpi-title">Avg Order Value</div><div class="kpi-val">$55.31</div><div class="kpi-sub">Delivered orders</div></div></div>
+  <main class="container">
+    <div class="note-strip">Slice by Acquisition Channel to compare ad spend against actual delivered contribution margin.</div>
+
+    <div class="slicer-bar">
+      <div class="slicer-group">
+        <label for="dimFilter">Acquisition Channel</label>
+        <select id="dimFilter" onchange="renderAll()"><option value="ALL">All</option><option value="Email / CRM">Email / CRM</option><option value="Google Search">Google Search</option><option value="Influencer">Influencer</option><option value="Meta Ads">Meta Ads</option><option value="Organic SEO">Organic SEO</option></select>
+      </div>
+      <div class="slicer-group">
+        <label for="tblSearch">Search</label>
+        <input type="search" id="tblSearch" placeholder="Filter table..." oninput="renderTableOnly()" />
+      </div>
+    </div>
+
+    <div class="kpis" id="kpiStrip"></div>
     
-    <div class="panel"><h2>Monthly Delivered Revenue Trend</h2><svg viewBox="0 0 760 220" class="trend-svg"><line x1="52" y1="20" x2="52" y2="186" stroke="#cbd5e1"/><line x1="52" y1="186" x2="740" y2="186" stroke="#cbd5e1"/><text x="46" y="28" text-anchor="end" font-size="10" fill="#64748b">$10,675</text><text x="46" y="186" text-anchor="end" font-size="10" fill="#64748b">$0</text><polygon points="52.0,186.0 52.0,179.3 83.3,165.7 114.5,154.8 145.8,154.0 177.1,127.5 208.4,139.0 239.6,124.7 270.9,88.7 302.2,100.7 333.5,81.8 364.7,94.6 396.0,77.4 427.3,68.7 458.5,41.0 489.8,53.5 521.1,54.0 552.4,44.6 583.6,29.9 614.9,20.0 646.2,29.8 677.5,44.1 708.7,117.6 740.0,169.7 740.0,186.0" fill="#0d9488" fill-opacity="0.12"/><polyline points="52.0,179.3 83.3,165.7 114.5,154.8 145.8,154.0 177.1,127.5 208.4,139.0 239.6,124.7 270.9,88.7 302.2,100.7 333.5,81.8 364.7,94.6 396.0,77.4 427.3,68.7 458.5,41.0 489.8,53.5 521.1,54.0 552.4,44.6 583.6,29.9 614.9,20.0 646.2,29.8 677.5,44.1 708.7,117.6 740.0,169.7" fill="none" stroke="#0d9488" stroke-width="2.5"/><circle cx="52.0" cy="179.3" r="3.5" fill="#0d9488"><title>2025-01: $428.30</title></circle><circle cx="83.3" cy="165.7" r="3.5" fill="#0d9488"><title>2025-02: $1,306.60</title></circle><circle cx="114.5" cy="154.8" r="3.5" fill="#0d9488"><title>2025-03: $2,005.55</title></circle><circle cx="145.8" cy="154.0" r="3.5" fill="#0d9488"><title>2025-04: $2,057.00</title></circle><circle cx="177.1" cy="127.5" r="3.5" fill="#0d9488"><title>2025-05: $3,760.05</title></circle><circle cx="208.4" cy="139.0" r="3.5" fill="#0d9488"><title>2025-06: $3,022.75</title></circle><circle cx="239.6" cy="124.7" r="3.5" fill="#0d9488"><title>2025-07: $3,940.55</title></circle><circle cx="270.9" cy="88.7" r="3.5" fill="#0d9488"><title>2025-08: $6,260.10</title></circle><circle cx="302.2" cy="100.7" r="3.5" fill="#0d9488"><title>2025-09: $5,482.40</title></circle><circle cx="333.5" cy="81.8" r="3.5" fill="#0d9488"><title>2025-10: $6,700.80</title></circle><circle cx="364.7" cy="94.6" r="3.5" fill="#0d9488"><title>2025-11: $5,875.45</title></circle><circle cx="396.0" cy="77.4" r="3.5" fill="#0d9488"><title>2025-12: $6,984.15</title></circle><circle cx="427.3" cy="68.7" r="3.5" fill="#0d9488"><title>2026-01: $7,540.80</title></circle><circle cx="458.5" cy="41.0" r="3.5" fill="#0d9488"><title>2026-02: $9,321.95</title></circle><circle cx="489.8" cy="53.5" r="3.5" fill="#0d9488"><title>2026-03: $8,518.60</title></circle><circle cx="521.1" cy="54.0" r="3.5" fill="#0d9488"><title>2026-04: $8,491.40</title></circle><circle cx="552.4" cy="44.6" r="3.5" fill="#0d9488"><title>2026-05: $9,091.55</title></circle><circle cx="583.6" cy="29.9" r="3.5" fill="#0d9488"><title>2026-06: $10,035.75</title></circle><circle cx="614.9" cy="20.0" r="3.5" fill="#0d9488"><title>2026-07: $10,675.05</title></circle><circle cx="646.2" cy="29.8" r="3.5" fill="#0d9488"><title>2026-08: $10,042.30</title></circle><circle cx="677.5" cy="44.1" r="3.5" fill="#0d9488"><title>2026-09: $9,125.75</title></circle><circle cx="708.7" cy="117.6" r="3.5" fill="#0d9488"><title>2026-10: $4,398.40</title></circle><circle cx="740.0" cy="169.7" r="3.5" fill="#0d9488"><title>2026-11: $1,047.20</title></circle><text x="52.0" y="210" text-anchor="middle" font-size="10" fill="#64748b">2025-01</text><text x="114.5" y="210" text-anchor="middle" font-size="10" fill="#64748b">2025-03</text><text x="177.1" y="210" text-anchor="middle" font-size="10" fill="#64748b">2025-05</text><text x="239.6" y="210" text-anchor="middle" font-size="10" fill="#64748b">2025-07</text><text x="302.2" y="210" text-anchor="middle" font-size="10" fill="#64748b">2025-09</text><text x="364.7" y="210" text-anchor="middle" font-size="10" fill="#64748b">2025-11</text><text x="427.3" y="210" text-anchor="middle" font-size="10" fill="#64748b">2026-01</text><text x="489.8" y="210" text-anchor="middle" font-size="10" fill="#64748b">2026-03</text><text x="552.4" y="210" text-anchor="middle" font-size="10" fill="#64748b">2026-05</text><text x="614.9" y="210" text-anchor="middle" font-size="10" fill="#64748b">2026-07</text><text x="677.5" y="210" text-anchor="middle" font-size="10" fill="#64748b">2026-09</text><text x="740.0" y="210" text-anchor="middle" font-size="10" fill="#64748b">2026-11</text></svg></div>
+    <div class="panel"><h2>Monthly Delivered Revenue Trend</h2><svg viewBox="0 0 760 200" class="trend-svg"><line x1="54" y1="18" x2="54" y2="170" stroke="#e4e4e7"/><line x1="54" y1="170" x2="742" y2="170" stroke="#e4e4e7"/><text x="48" y="26" text-anchor="end" font-size="10" fill="#71717a">$10,675</text><text x="48" y="170" text-anchor="end" font-size="10" fill="#71717a">$0</text><polygon points="54.0,170.0 54.0,163.9 85.3,151.4 116.5,141.4 147.8,140.7 179.1,116.5 210.4,127.0 241.6,113.9 272.9,80.9 304.2,91.9 335.5,74.6 366.7,86.3 398.0,70.6 429.3,62.6 460.5,37.3 491.8,48.7 523.1,49.1 554.4,40.5 585.6,27.1 616.9,18.0 648.2,27.0 679.5,40.1 710.7,107.4 742.0,155.1 742.0,170.0" fill="#0f766e" fill-opacity="0.10"/><polyline points="54.0,163.9 85.3,151.4 116.5,141.4 147.8,140.7 179.1,116.5 210.4,127.0 241.6,113.9 272.9,80.9 304.2,91.9 335.5,74.6 366.7,86.3 398.0,70.6 429.3,62.6 460.5,37.3 491.8,48.7 523.1,49.1 554.4,40.5 585.6,27.1 616.9,18.0 648.2,27.0 679.5,40.1 710.7,107.4 742.0,155.1" fill="none" stroke="#0f766e" stroke-width="2.2"/><circle cx="54.0" cy="163.9" r="3.2" fill="#0f766e"><title>2025-01: $428.30</title></circle><circle cx="85.3" cy="151.4" r="3.2" fill="#0f766e"><title>2025-02: $1,306.60</title></circle><circle cx="116.5" cy="141.4" r="3.2" fill="#0f766e"><title>2025-03: $2,005.55</title></circle><circle cx="147.8" cy="140.7" r="3.2" fill="#0f766e"><title>2025-04: $2,057.00</title></circle><circle cx="179.1" cy="116.5" r="3.2" fill="#0f766e"><title>2025-05: $3,760.05</title></circle><circle cx="210.4" cy="127.0" r="3.2" fill="#0f766e"><title>2025-06: $3,022.75</title></circle><circle cx="241.6" cy="113.9" r="3.2" fill="#0f766e"><title>2025-07: $3,940.55</title></circle><circle cx="272.9" cy="80.9" r="3.2" fill="#0f766e"><title>2025-08: $6,260.10</title></circle><circle cx="304.2" cy="91.9" r="3.2" fill="#0f766e"><title>2025-09: $5,482.40</title></circle><circle cx="335.5" cy="74.6" r="3.2" fill="#0f766e"><title>2025-10: $6,700.80</title></circle><circle cx="366.7" cy="86.3" r="3.2" fill="#0f766e"><title>2025-11: $5,875.45</title></circle><circle cx="398.0" cy="70.6" r="3.2" fill="#0f766e"><title>2025-12: $6,984.15</title></circle><circle cx="429.3" cy="62.6" r="3.2" fill="#0f766e"><title>2026-01: $7,540.80</title></circle><circle cx="460.5" cy="37.3" r="3.2" fill="#0f766e"><title>2026-02: $9,321.95</title></circle><circle cx="491.8" cy="48.7" r="3.2" fill="#0f766e"><title>2026-03: $8,518.60</title></circle><circle cx="523.1" cy="49.1" r="3.2" fill="#0f766e"><title>2026-04: $8,491.40</title></circle><circle cx="554.4" cy="40.5" r="3.2" fill="#0f766e"><title>2026-05: $9,091.55</title></circle><circle cx="585.6" cy="27.1" r="3.2" fill="#0f766e"><title>2026-06: $10,035.75</title></circle><circle cx="616.9" cy="18.0" r="3.2" fill="#0f766e"><title>2026-07: $10,675.05</title></circle><circle cx="648.2" cy="27.0" r="3.2" fill="#0f766e"><title>2026-08: $10,042.30</title></circle><circle cx="679.5" cy="40.1" r="3.2" fill="#0f766e"><title>2026-09: $9,125.75</title></circle><circle cx="710.7" cy="107.4" r="3.2" fill="#0f766e"><title>2026-10: $4,398.40</title></circle><circle cx="742.0" cy="155.1" r="3.2" fill="#0f766e"><title>2026-11: $1,047.20</title></circle><text x="54.0" y="192" text-anchor="middle" font-size="10" fill="#71717a">2025-01</text><text x="116.5" y="192" text-anchor="middle" font-size="10" fill="#71717a">2025-03</text><text x="179.1" y="192" text-anchor="middle" font-size="10" fill="#71717a">2025-05</text><text x="241.6" y="192" text-anchor="middle" font-size="10" fill="#71717a">2025-07</text><text x="304.2" y="192" text-anchor="middle" font-size="10" fill="#71717a">2025-09</text><text x="366.7" y="192" text-anchor="middle" font-size="10" fill="#71717a">2025-11</text><text x="429.3" y="192" text-anchor="middle" font-size="10" fill="#71717a">2026-01</text><text x="491.8" y="192" text-anchor="middle" font-size="10" fill="#71717a">2026-03</text><text x="554.4" y="192" text-anchor="middle" font-size="10" fill="#71717a">2026-05</text><text x="616.9" y="192" text-anchor="middle" font-size="10" fill="#71717a">2026-07</text><text x="679.5" y="192" text-anchor="middle" font-size="10" fill="#71717a">2026-09</text><text x="742.0" y="192" text-anchor="middle" font-size="10" fill="#71717a">2026-11</text></svg></div>
     <div class="grid-2">
-      <div class="panel"><h2>Channel ROAS (Revenue / Spend)</h2><div class="bar-row">  <div class="bar-label"><span>Organic SEO</span><span class="bar-val">1.70x <small>(CAC $128)</small></span></div>  <div class="bar-track"><div class="bar-fill" style="width:100.0%;background:#0d9488;"></div></div></div>
-<div class="bar-row">  <div class="bar-label"><span>Email / CRM</span><span class="bar-val">1.39x <small>(CAC $168)</small></span></div>  <div class="bar-track"><div class="bar-fill" style="width:81.8%;background:#0d9488;"></div></div></div>
-<div class="bar-row">  <div class="bar-label"><span>Google Search</span><span class="bar-val">0.63x <small>(CAC $386)</small></span></div>  <div class="bar-track"><div class="bar-fill" style="width:37.1%;background:#0d9488;"></div></div></div>
-<div class="bar-row">  <div class="bar-label"><span>Meta Ads</span><span class="bar-val">0.60x <small>(CAC $384)</small></span></div>  <div class="bar-track"><div class="bar-fill" style="width:35.3%;background:#0d9488;"></div></div></div>
-<div class="bar-row">  <div class="bar-label"><span>Influencer</span><span class="bar-val">0.33x <small>(CAC $554)</small></span></div>  <div class="bar-track"><div class="bar-fill" style="width:19.4%;background:#0d9488;"></div></div></div></div>
-      <div class="panel"><h2>RFM Segment Revenue</h2><div class="bar-row">  <div class="bar-label"><span>Loyal Customers</span><span class="bar-val">$37,953 <small>(149 buyers)</small></span></div>  <div class="bar-track"><div class="bar-fill" style="width:100.0%;background:#d97706;"></div></div></div>
-<div class="bar-row">  <div class="bar-label"><span>At Risk / Dormant</span><span class="bar-val">$37,480 <small>(192 buyers)</small></span></div>  <div class="bar-track"><div class="bar-fill" style="width:98.8%;background:#d97706;"></div></div></div>
-<div class="bar-row">  <div class="bar-label"><span>Potential Loyalists</span><span class="bar-val">$33,689 <small>(170 buyers)</small></span></div>  <div class="bar-track"><div class="bar-fill" style="width:88.8%;background:#d97706;"></div></div></div>
-<div class="bar-row">  <div class="bar-label"><span>Champions</span><span class="bar-val">$25,965 <small>(71 buyers)</small></span></div>  <div class="bar-track"><div class="bar-fill" style="width:68.4%;background:#d97706;"></div></div></div>
-<div class="bar-row">  <div class="bar-label"><span>Recent Buyers</span><span class="bar-val">$1,025 <small>(11 buyers)</small></span></div>  <div class="bar-track"><div class="bar-fill" style="width:2.7%;background:#d97706;"></div></div></div></div>
+      <div class="panel"><h2>Revenue by Country</h2><div id="chartCountry"></div></div>
+      <div class="panel"><h2>Contribution Margin by Category</h2><div id="chartCat"></div></div>
     </div>
     <div class="panel">
-      <div class="filter-bar">
-        <h2 style="margin:0;border:0;padding:0;">Detailed Breakdown Table</h2>
-        <input type="search" id="tblSearch" placeholder="Filter table rows..." oninput="filterRows()" />
-      </div>
+      <h2>Detailed Breakdown (Click any column header to sort)</h2>
       <div style="overflow-x:auto;">
         <table id="dataTbl">
-          <thead><tr><th>Acquisition Channel</th><th>ROAS</th><th>CAC ($)</th><th>Delivered Revenue ($)</th><th>Ad Spend ($)</th><th>Customers Acquired</th></tr></thead>
-          <tbody><tr><td>Organic SEO</td><td>1.7</td><td>128.32</td><td>28144.7</td><td>16553.6</td><td>129</td></tr>
-<tr><td>Email / CRM</td><td>1.39</td><td>167.54</td><td>11382.3</td><td>8209.61</td><td>49</td></tr>
-<tr><td>Google Search</td><td>0.63</td><td>386.31</td><td>36626.15</td><td>58332.65</td><td>151</td></tr>
-<tr><td>Meta Ads</td><td>0.6</td><td>383.93</td><td>48742.35</td><td>80624.91</td><td>210</td></tr>
-<tr><td>Influencer</td><td>0.33</td><td>554.18</td><td>11216.95</td><td>33804.72</td><td>61</td></tr></tbody>
+          <thead id="tblHead"></thead>
+          <tbody id="tblBody"></tbody>
         </table>
       </div>
     </div>
-  </div>
+  </main>
 
   <script>
-    function filterRows() {
-      const q = document.getElementById('tblSearch').value.toLowerCase();
-      const rows = document.querySelectorAll('#dataTbl tbody tr');
-      rows.forEach(r => {
-        r.style.display = r.innerText.toLowerCase().includes(q) ? '' : 'none';
-      });
+    const DATA = {"rows": [{"channel": "Email / CRM", "country": "Australia", "category": "Bundles", "orders": 2, "rev": 156.8, "cm": 103.8}, {"channel": "Email / CRM", "country": "Australia", "category": "Nutrition", "orders": 5, "rev": 323.0, "cm": 195.0}, {"channel": "Email / CRM", "country": "Australia", "category": "Skincare", "orders": 8, "rev": 391.4, "cm": 242.1}, {"channel": "Email / CRM", "country": "Australia", "category": "Wellness", "orders": 6, "rev": 326.2, "cm": 202.4}, {"channel": "Email / CRM", "country": "Canada", "category": "Bundles", "orders": 4, "rev": 357.7, "cm": 251.7}, {"channel": "Email / CRM", "country": "Canada", "category": "Nutrition", "orders": 6, "rev": 238.45, "cm": 127.15}, {"channel": "Email / CRM", "country": "Canada", "category": "Skincare", "orders": 26, "rev": 1062.6, "cm": 631.1}, {"channel": "Email / CRM", "country": "Canada", "category": "Wellness", "orders": 6, "rev": 355.6, "cm": 213.1}, {"channel": "Email / CRM", "country": "India", "category": "Bundles", "orders": 4, "rev": 548.8, "cm": 389.8}, {"channel": "Email / CRM", "country": "India", "category": "Nutrition", "orders": 14, "rev": 595.95, "cm": 319.15}, {"channel": "Email / CRM", "country": "India", "category": "Skincare", "orders": 22, "rev": 988.8, "cm": 609.1}, {"channel": "Email / CRM", "country": "India", "category": "Wellness", "orders": 7, "rev": 288.4, "cm": 169.2}, {"channel": "Email / CRM", "country": "UAE", "category": "Bundles", "orders": 2, "rev": 245.0, "cm": 165.5}, {"channel": "Email / CRM", "country": "UAE", "category": "Nutrition", "orders": 3, "rev": 147.9, "cm": 84.0}, {"channel": "Email / CRM", "country": "UAE", "category": "Skincare", "orders": 9, "rev": 394.8, "cm": 234.8}, {"channel": "Email / CRM", "country": "UAE", "category": "Wellness", "orders": 4, "rev": 179.2, "cm": 89.4}, {"channel": "Email / CRM", "country": "UK", "category": "Bundles", "orders": 1, "rev": 98.0, "cm": 71.5}, {"channel": "Email / CRM", "country": "UK", "category": "Nutrition", "orders": 1, "rev": 87.0, "cm": 62.4}, {"channel": "Email / CRM", "country": "UK", "category": "Skincare", "orders": 7, "rev": 542.2, "cm": 380.6}, {"channel": "Email / CRM", "country": "UK", "category": "Wellness", "orders": 2, "rev": 106.4, "cm": 55.4}, {"channel": "Email / CRM", "country": "USA", "category": "Bundles", "orders": 6, "rev": 646.8, "cm": 461.3}, {"channel": "Email / CRM", "country": "USA", "category": "Nutrition", "orders": 20, "rev": 802.8, "cm": 433.0}, {"channel": "Email / CRM", "country": "USA", "category": "Skincare", "orders": 40, "rev": 1932.9, "cm": 1228.8}, {"channel": "Email / CRM", "country": "USA", "category": "Wellness", "orders": 12, "rev": 565.6, "cm": 301.3}, {"channel": "Google Search", "country": "Australia", "category": "Bundles", "orders": 3, "rev": 284.2, "cm": 204.7}, {"channel": "Google Search", "country": "Australia", "category": "Nutrition", "orders": 9, "rev": 395.25, "cm": 210.15}, {"channel": "Google Search", "country": "Australia", "category": "Skincare", "orders": 27, "rev": 1245.0, "cm": 760.7}, {"channel": "Google Search", "country": "Australia", "category": "Wellness", "orders": 9, "rev": 641.2, "cm": 390.1}, {"channel": "Google Search", "country": "Canada", "category": "Bundles", "orders": 7, "rev": 749.7, "cm": 537.7}, {"channel": "Google Search", "country": "Canada", "category": "Nutrition", "orders": 8, "rev": 357.5, "cm": 203.6}, {"channel": "Google Search", "country": "Canada", "category": "Skincare", "orders": 44, "rev": 2128.4, "cm": 1324.9}, {"channel": "Google Search", "country": "Canada", "category": "Wellness", "orders": 15, "rev": 663.6, "cm": 394.0}, {"channel": "Google Search", "country": "India", "category": "Bundles", "orders": 16, "rev": 2317.7, "cm": 1655.2}, {"channel": "Google Search", "country": "India", "category": "Nutrition", "orders": 20, "rev": 761.65, "cm": 398.35}, {"channel": "Google Search", "country": "India", "category": "Skincare", "orders": 39, "rev": 2087.0, "cm": 1353.0}, {"channel": "Google Search", "country": "India", "category": "Wellness", "orders": 22, "rev": 1115.8, "cm": 643.0}, {"channel": "Google Search", "country": "UAE", "category": "Bundles", "orders": 4, "rev": 377.3, "cm": 271.3}, {"channel": "Google Search", "country": "UAE", "category": "Nutrition", "orders": 7, "rev": 427.2, "cm": 263.3}, {"channel": "Google Search", "country": "UAE", "category": "Skincare", "orders": 23, "rev": 1136.2, "cm": 716.6}, {"channel": "Google Search", "country": "UAE", "category": "Wellness", "orders": 10, "rev": 392.0, "cm": 198.0}, {"channel": "Google Search", "country": "UK", "category": "Bundles", "orders": 9, "rev": 1225.0, "cm": 880.5}, {"channel": "Google Search", "country": "UK", "category": "Nutrition", "orders": 38, "rev": 1562.4, "cm": 820.9}, {"channel": "Google Search", "country": "UK", "category": "Skincare", "orders": 88, "rev": 4476.1, "cm": 2881.8}, {"channel": "Google Search", "country": "UK", "category": "Wellness", "orders": 25, "rev": 964.6, "cm": 531.1}, {"channel": "Google Search", "country": "USA", "category": "Bundles", "orders": 17, "rev": 2606.8, "cm": 1864.8}, {"channel": "Google Search", "country": "USA", "category": "Nutrition", "orders": 51, "rev": 2505.25, "cm": 1445.25}, {"channel": "Google Search", "country": "USA", "category": "Skincare", "orders": 118, "rev": 5998.5, "cm": 3811.5}, {"channel": "Google Search", "country": "USA", "category": "Wellness", "orders": 40, "rev": 2207.8, "cm": 1283.9}, {"channel": "Influencer", "country": "Australia", "category": "Bundles", "orders": 4, "rev": 450.8, "cm": 318.3}, {"channel": "Influencer", "country": "Australia", "category": "Nutrition", "orders": 1, "rev": 26.1, "cm": 11.4}, {"channel": "Influencer", "country": "Australia", "category": "Skincare", "orders": 14, "rev": 732.8, "cm": 465.7}, {"channel": "Influencer", "country": "Australia", "category": "Wellness", "orders": 4, "rev": 176.4, "cm": 86.6}, {"channel": "Influencer", "country": "Canada", "category": "Bundles", "orders": 1, "rev": 78.4, "cm": 51.9}, {"channel": "Influencer", "country": "Canada", "category": "Nutrition", "orders": 6, "rev": 263.9, "cm": 147.7}, {"channel": "Influencer", "country": "Canada", "category": "Skincare", "orders": 13, "rev": 678.4, "cm": 446.1}, {"channel": "Influencer", "country": "Canada", "category": "Wellness", "orders": 7, "rev": 408.8, "cm": 247.3}, {"channel": "Influencer", "country": "India", "category": "Bundles", "orders": 2, "rev": 186.2, "cm": 133.2}, {"channel": "Influencer", "country": "India", "category": "Nutrition", "orders": 12, "rev": 448.4, "cm": 227.4}, {"channel": "Influencer", "country": "India", "category": "Skincare", "orders": 10, "rev": 534.0, "cm": 342.4}, {"channel": "Influencer", "country": "India", "category": "Wellness", "orders": 3, "rev": 103.6, "cm": 51.5}, {"channel": "Influencer", "country": "UAE", "category": "Bundles", "orders": 3, "rev": 470.4, "cm": 337.9}, {"channel": "Influencer", "country": "UAE", "category": "Nutrition", "orders": 5, "rev": 227.6, "cm": 126.1}, {"channel": "Influencer", "country": "UAE", "category": "Skincare", "orders": 11, "rev": 478.2, "cm": 291.0}, {"channel": "Influencer", "country": "UAE", "category": "Wellness", "orders": 3, "rev": 126.0, "cm": 61.7}, {"channel": "Influencer", "country": "UK", "category": "Bundles", "orders": 4, "rev": 357.7, "cm": 251.7}, {"channel": "Influencer", "country": "UK", "category": "Nutrition", "orders": 14, "rev": 499.85, "cm": 242.95}, {"channel": "Influencer", "country": "UK", "category": "Skincare", "orders": 26, "rev": 1129.2, "cm": 685.5}, {"channel": "Influencer", "country": "UK", "category": "Wellness", "orders": 14, "rev": 648.2, "cm": 362.4}, {"channel": "Influencer", "country": "USA", "category": "Bundles", "orders": 4, "rev": 445.9, "cm": 313.4}, {"channel": "Influencer", "country": "USA", "category": "Nutrition", "orders": 13, "rev": 547.6, "cm": 310.4}, {"channel": "Influencer", "country": "USA", "category": "Skincare", "orders": 38, "rev": 1905.9, "cm": 1199.9}, {"channel": "Influencer", "country": "USA", "category": "Wellness", "orders": 7, "rev": 292.6, "cm": 156.1}, {"channel": "Meta Ads", "country": "Australia", "category": "Bundles", "orders": 11, "rev": 1768.9, "cm": 1265.4}, {"channel": "Meta Ads", "country": "Australia", "category": "Nutrition", "orders": 28, "rev": 1223.85, "cm": 668.75}, {"channel": "Meta Ads", "country": "Australia", "category": "Skincare", "orders": 55, "rev": 2810.8, "cm": 1795.1}, {"channel": "Meta Ads", "country": "Australia", "category": "Wellness", "orders": 16, "rev": 963.2, "cm": 558.0}, {"channel": "Meta Ads", "country": "Canada", "category": "Bundles", "orders": 9, "rev": 1200.5, "cm": 856.0}, {"channel": "Meta Ads", "country": "Canada", "category": "Nutrition", "orders": 19, "rev": 803.3, "cm": 451.3}, {"channel": "Meta Ads", "country": "Canada", "category": "Skincare", "orders": 50, "rev": 2558.8, "cm": 1642.3}, {"channel": "Meta Ads", "country": "Canada", "category": "Wellness", "orders": 12, "rev": 439.6, "cm": 219.0}, {"channel": "Meta Ads", "country": "India", "category": "Bundles", "orders": 9, "rev": 984.9, "cm": 693.4}, {"channel": "Meta Ads", "country": "India", "category": "Nutrition", "orders": 34, "rev": 1293.3, "cm": 660.0}, {"channel": "Meta Ads", "country": "India", "category": "Skincare", "orders": 96, "rev": 4848.0, "cm": 3119.1}, {"channel": "Meta Ads", "country": "India", "category": "Wellness", "orders": 28, "rev": 1310.4, "cm": 761.5}, {"channel": "Meta Ads", "country": "UAE", "category": "Bundles", "orders": 2, "rev": 279.3, "cm": 199.8}, {"channel": "Meta Ads", "country": "UAE", "category": "Nutrition", "orders": 23, "rev": 874.2, "cm": 455.3}, {"channel": "Meta Ads", "country": "UAE", "category": "Skincare", "orders": 33, "rev": 1747.7, "cm": 1133.0}, {"channel": "Meta Ads", "country": "UAE", "category": "Wellness", "orders": 12, "rev": 625.8, "cm": 343.6}, {"channel": "Meta Ads", "country": "UK", "category": "Bundles", "orders": 17, "rev": 2405.9, "cm": 1716.9}, {"channel": "Meta Ads", "country": "UK", "category": "Nutrition", "orders": 37, "rev": 1518.05, "cm": 814.15}, {"channel": "Meta Ads", "country": "UK", "category": "Skincare", "orders": 101, "rev": 5261.6, "cm": 3385.2}, {"channel": "Meta Ads", "country": "UK", "category": "Wellness", "orders": 29, "rev": 2126.6, "cm": 1280.3}, {"channel": "Meta Ads", "country": "USA", "category": "Bundles", "orders": 19, "rev": 2254.0, "cm": 1618.0}, {"channel": "Meta Ads", "country": "USA", "category": "Nutrition", "orders": 66, "rev": 2642.15, "cm": 1385.35}, {"channel": "Meta Ads", "country": "USA", "category": "Skincare", "orders": 131, "rev": 6576.9, "cm": 4189.5}, {"channel": "Meta Ads", "country": "USA", "category": "Wellness", "orders": 38, "rev": 2224.6, "cm": 1316.6}, {"channel": "Organic SEO", "country": "Australia", "category": "Bundles", "orders": 4, "rev": 426.3, "cm": 293.8}, {"channel": "Organic SEO", "country": "Australia", "category": "Nutrition", "orders": 10, "rev": 351.7, "cm": 171.8}, {"channel": "Organic SEO", "country": "Australia", "category": "Skincare", "orders": 14, "rev": 753.4, "cm": 480.8}, {"channel": "Organic SEO", "country": "Australia", "category": "Wellness", "orders": 10, "rev": 663.6, "cm": 387.3}, {"channel": "Organic SEO", "country": "Canada", "category": "Bundles", "orders": 9, "rev": 1107.4, "cm": 789.4}, {"channel": "Organic SEO", "country": "Canada", "category": "Nutrition", "orders": 11, "rev": 455.6, "cm": 242.8}, {"channel": "Organic SEO", "country": "Canada", "category": "Skincare", "orders": 37, "rev": 1861.9, "cm": 1200.5}, {"channel": "Organic SEO", "country": "Canada", "category": "Wellness", "orders": 10, "rev": 589.4, "cm": 344.6}, {"channel": "Organic SEO", "country": "India", "category": "Bundles", "orders": 6, "rev": 1102.5, "cm": 784.5}, {"channel": "Organic SEO", "country": "India", "category": "Nutrition", "orders": 15, "rev": 714.05, "cm": 404.55}, {"channel": "Organic SEO", "country": "India", "category": "Skincare", "orders": 36, "rev": 1844.5, "cm": 1189.4}, {"channel": "Organic SEO", "country": "India", "category": "Wellness", "orders": 13, "rev": 938.0, "cm": 582.9}, {"channel": "Organic SEO", "country": "UAE", "category": "Bundles", "orders": 5, "rev": 578.2, "cm": 419.2}, {"channel": "Organic SEO", "country": "UAE", "category": "Nutrition", "orders": 14, "rev": 827.2, "cm": 517.4}, {"channel": "Organic SEO", "country": "UAE", "category": "Skincare", "orders": 20, "rev": 920.3, "cm": 566.0}, {"channel": "Organic SEO", "country": "UAE", "category": "Wellness", "orders": 8, "rev": 368.2, "cm": 199.4}, {"channel": "Organic SEO", "country": "UK", "category": "Bundles", "orders": 7, "rev": 1205.4, "cm": 860.9}, {"channel": "Organic SEO", "country": "UK", "category": "Nutrition", "orders": 26, "rev": 1033.7, "cm": 532.8}, {"channel": "Organic SEO", "country": "UK", "category": "Skincare", "orders": 64, "rev": 3216.3, "cm": 2047.4}, {"channel": "Organic SEO", "country": "UK", "category": "Wellness", "orders": 10, "rev": 463.4, "cm": 256.9}, {"channel": "Organic SEO", "country": "USA", "category": "Bundles", "orders": 11, "rev": 1401.4, "cm": 1003.9}, {"channel": "Organic SEO", "country": "USA", "category": "Nutrition", "orders": 45, "rev": 1813.25, "cm": 962.45}, {"channel": "Organic SEO", "country": "USA", "category": "Skincare", "orders": 86, "rev": 3784.2, "cm": 2277.2}, {"channel": "Organic SEO", "country": "USA", "category": "Wellness", "orders": 30, "rev": 1724.8, "cm": 1001.5}], "spend": {"Email / CRM": 8209.61, "Google Search": 58332.65, "Influencer": 33804.72, "Meta Ads": 80624.91, "Organic SEO": 16553.6}};
+    let sortCol = -1;
+    let sortAsc = true;
+
+    function esc(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
     }
+
+    function drawBars(elId, items, fmtFn, color) {
+      const el = document.getElementById(elId);
+      if (!items.length) { el.innerHTML = '<p style="color:#71717a;font-size:0.86rem;">No rows in selection.</p>'; return; }
+      const mx = Math.max(...items.map(x => x.val)) || 1;
+      el.innerHTML = items.map(it => {
+        const pct = Math.max(2, (it.val / mx) * 100).toFixed(1);
+        return `<div class="bar-row">
+          <div class="bar-label"><span>${esc(it.label)}</span><span class="bar-val">${esc(fmtFn(it.val))} <small>${esc(it.sub || '')}</small></span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${color};"></div></div>
+        </div>`;
+      }).join('');
+    }
+
+    function sortBy(idx) {
+      if (sortCol === idx) sortAsc = !sortAsc;
+      else { sortCol = idx; sortAsc = false; }
+      renderTableOnly();
+    }
+
+    
+    let currentRows = [];
+    function renderAll() {
+      const ch = document.getElementById('dimFilter').value;
+      const sub = ch === 'ALL' ? DATA.rows : DATA.rows.filter(d => d.channel === ch);
+      const rev = sub.reduce((a,b) => a + b.rev, 0);
+      const cm = sub.reduce((a,b) => a + b.cm, 0);
+      const ords = sub.reduce((a,b) => a + b.orders, 0);
+      const adSpend = ch === 'ALL' ? Object.values(DATA.spend).reduce((a,b)=>a+b,0) : (DATA.spend[ch] || 0);
+      const roas = adSpend ? (rev / adSpend).toFixed(2) : '0.00';
+
+      document.getElementById('kpiStrip').innerHTML = [
+        ['Delivered Revenue', '$' + rev.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}), ords.toLocaleString() + ' delivered orders'],
+        ['Contribution Margin', '$' + cm.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}), (rev ? (cm/rev*100).toFixed(1) : '0') + '% of revenue'],
+        ['Ad Spend', '$' + adSpend.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}), ch === 'ALL' ? 'All 5 channels' : ch],
+        ['Channel ROAS', roas + 'x', 'Delivered rev / ad spend']
+      ].map(([t,v,s]) => `<div class="kpi"><div class="kpi-title">${t}</div><div class="kpi-val">${v}</div><div class="kpi-sub">${s}</div></div>`).join('');
+
+      const byCtry = {};
+      sub.forEach(d => { byCtry[d.country] = (byCtry[d.country]||0) + d.rev; });
+      drawBars('chartCountry', Object.entries(byCtry).map(([k,v]) => ({label:k, val:v})).sort((a,b)=>b.val-a.val), v => '$'+v.toLocaleString(undefined,{maximumFractionDigits:0}), '#18181b');
+
+      const byCat = {};
+      sub.forEach(d => { byCat[d.category] = (byCat[d.category]||0) + d.cm; });
+      drawBars('chartCat', Object.entries(byCat).map(([k,v]) => ({label:k, val:v})).sort((a,b)=>b.val-a.val), v => '$'+v.toLocaleString(undefined,{maximumFractionDigits:0}), '#0f766e');
+
+      currentRows = sub.map(d => [d.channel, d.country, d.category, d.orders, d.rev, d.cm, Number((d.cm/d.rev*100).toFixed(1))]);
+      renderTableOnly();
+    }
+    function renderTableOnly() {
+      const headers = ['Channel','Country','Category','Delivered Orders','Net Revenue ($)','Contribution Margin ($)','Margin %'];
+      document.getElementById('tblHead').innerHTML = '<tr>' + headers.map((h,i) => `<th onclick="sortBy(${i})">${h}</th>`).join('') + '</tr>';
+      const q = document.getElementById('tblSearch').value.toLowerCase();
+      let rows = currentRows.filter(r => r.join(' ').toLowerCase().includes(q));
+      if (sortCol >= 0) {
+        rows = [...rows].sort((a,b) => typeof a[sortCol]==='number' ? (sortAsc ? a[sortCol]-b[sortCol] : b[sortCol]-a[sortCol]) : (sortAsc ? String(a[sortCol]).localeCompare(b[sortCol]) : String(b[sortCol]).localeCompare(a[sortCol])));
+      }
+      document.getElementById('tblBody').innerHTML = rows.map(r => '<tr>' + r.map((c,i) => `<td>${i===4||i===5 ? '$'+c.toLocaleString(undefined,{minimumFractionDigits:2}) : i===6 ? c+'%' : esc(c)}</td>`).join('') + '</tr>').join('');
+    }
+
+    renderAll();
   </script>
 </body>
 </html>

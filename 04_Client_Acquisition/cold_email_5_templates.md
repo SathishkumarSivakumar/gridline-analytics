@@ -1,86 +1,87 @@
-# 5 Cold Email Templates (Short, Personalized, High-Reply)
+# 5 Cold Email Templates (Plain English, Short & Direct)
 
-> **Best Practice:** Send from a clean personal/business Gmail (`sathishkumar.bi@...` or `hello@...`). Never blast bulk emails — send 5–10 researched, customized emails/day.
+> **Rule:** Keep emails under 110 words. No buzzwords, no fake familiarity, no attachments on cold touch 1.
 
 ---
 
-### Email 1: D2C / Shopify Brand Founder (Unit Economics & Retention)
-**Subject:** Quick question about [Brand Name]'s repeat customer reporting
+### Email 1: D2C / Shopify Brand (Contribution Margin & Retention)
+**Subject:** Question on [Brand Name]'s repeat buyer reporting
+
 Hi [First Name],
 
-I've been following [Brand Name] in the [Category] space — great product positioning.
+I have been following [Brand Name] in the [Category] space.
 
-Quick question: when your team reviews weekly performance, do you already have an automated view connecting ad spend, shipping/COGS, and repeat-buyer retention, or is someone still pulling CSVs into Excel?
+Quick question: when your team checks weekly numbers, are you tracking net contribution margin (after shipping, COGS, and returns) alongside ad ROAS, or mostly pulling CSVs into Excel by hand?
 
-I build automated **Power BI & Python reporting systems** for e-commerce teams. Recently put together a D2C unit-economics model that highlights channel ROAS vs. actual contribution margin and flags dormant customers for win-back campaigns.
+I build Power BI and Python reporting tools for D2C teams. I put together an interactive e-commerce unit-economics demo that separates channel ROAS from actual margin and flags dormant repeat buyers.
 
-If helpful, I'd be glad to record a 2-minute walkthrough of that sample dashboard for you — no strings attached.
+Happy to send the live link if you want to take a quick look.
 
 Best,
 Sathishkumar S
-Power BI & Python Automation | Chennai, India
+Kaveri Analytics Studio | Chennai
 
 ---
 
-### Email 2: Retail / Multi-Store Operations Manager (Discount & Margin Leak)
-**Subject:** Idea to cut weekly Excel work at [Company Name]
+### Email 2: Retail / Multi-Store Operations (Margin & Excel Rollup)
+**Subject:** Cutting weekly Excel cleanup time at [Company Name]
+
 Hi [First Name],
 
-Noticed [Company Name] operates across multiple [stores/channels]. Usually at that stage, ops teams end up spending hours every week combining POS/Tally/Excel exports and checking SKU margins manually.
+Because [Company Name] sells across multiple channels, I imagine someone on your team spends hours each week combining POS, marketplace, or Tally sheets and checking SKU margins.
 
-I help retail teams automate that exact workflow with Python (`Pandas` + `OpenPyXL`) and Power BI — turning messy store CSVs into a clean executive margin & inventory dashboard in seconds, complete with an error log for bad/duplicate rows.
+I write Python scripts (`Pandas` + `OpenPyXL`) and Power BI models that take messy regional CSVs, log duplicate or broken rows separately, and generate clean executive workbooks in seconds.
 
-Would you be open to a quick 15-minute chat this week to see if your current reporting setup can be automated?
+Would you be open to a 15-minute call this week to see if your current reporting flow is a good fit to automate?
+
+Regards,
+Sathishkumar S
+Chennai, India
+
+---
+
+### Email 3: Fractional CFO / E-Commerce Accounting Firm (Partner Support)
+**Subject:** Overflow Power BI & Python Excel support for [Agency Name]
+
+Hi [First Name],
+
+I came across [Agency Name] and your finance work with [Shopify / SME] brands.
+
+A common bottleneck for advisory firms is senior analysts spending billable hours fixing client spreadsheets before any real CFO analysis happens. I handle the technical cleanup layer: Python CSV automation, SQL KPI views, and Power BI dashboards.
+
+If you ever need reliable fixed-price overflow help on client builds, I can share two interactive sample dashboards. Worth a brief intro chat?
+
+Best,
+Sathishkumar S
+
+---
+
+### Email 4: Indian SME / Distribution / Manufacturing (Chennai & Metro Hubs)
+**Subject:** Automating daily dispatch and sales sheets for [Company Name]
+
+Hi [First Name],
+
+I am a data and BI consultant based in Chennai. I work with SME operations teams to automate daily Excel reporting (dispatch logs, vendor billing, regional sales) using Python and Power BI.
+
+Most teams I look at lose 4 to 6 hours every week copying rows between sheets and fixing formula errors. If you have a sample report format (with sensitive customer names removed), I would be happy to take a quick look and show how cleanly it can run.
+
+Can we speak for 10 minutes this week?
 
 Regards,
 Sathishkumar S
 
 ---
 
-### Email 3: Fractional CFO / Accounting / Ops Agency (White-Label Partner)
-**Subject:** Overflow Power BI & Excel automation support for your clients
+### Email 5: B2B / Subscription SaaS (SQL Leakage & Churn)
+**Subject:** Catching failed-invoice leakage in [Company Name]'s billing data
+
 Hi [First Name],
 
-I came across [Agency Name] and saw the advisory work you do with [SME/D2C/SaaS] clients.
+Small B2B subscription teams often keep signup, invoice, and support ticket data in separate tables, which makes it easy to miss high-value accounts with failed payments or low CSAT before renewal.
 
-Many CFO/ops consultants I speak with spend too much billable time cleaning messy client spreadsheets before they can even analyze the numbers. I specialize in the technical backend: **Python Excel cleanup scripts, SQL KPI views, and Power BI dashboards**.
+I built a 15-query SQL and Power BI SaaS revenue demo that tracks active MRR, failed-invoice leakage, and an automatic churn watchlist.
 
-If you ever need reliable overflow support on a fixed-price project basis (clean `.pbix` + `.py` files + documentation), I'd love to share two sample portfolio projects.
-
-Worth a quick intro call?
-
-Best,
-Sathishkumar S
-
----
-
-### Email 4: SME / Logistics / Manufacturing (Chennai / India Local)
-**Subject:** Automating daily Excel & dispatch reports for [Company Name]
-Hi [First Name],
-
-I'm a Data & BI Automation specialist based in Chennai. I work with growing SMEs to replace manual daily Excel consolidation (dispatch, inventory, vendor billing, sales) with automated Python scripts and interactive Power BI dashboards.
-
-Teams typically save 4–6 hours every week and eliminate copy-paste errors. If your team currently manages multiple daily sheets manually, I'd be happy to look at a sample template (anonymized) and show you how fast it can run.
-
-Can we connect for 10 minutes this week?
-
-Best regards,
-Sathishkumar S
-Chennai, India
-
----
-
-### Email 5: SaaS / B2B Startup (SQL Churn & Failed Payment Leakage)
-**Subject:** Spotting failed-invoice & churn risk in [Company Name]'s SQL data
-Hi [First Name],
-
-Congrats on the momentum at [Company Name].
-
-Early-stage B2B teams often have billing, subscription, and support data sitting in separate tables — making it hard to see which accounts have failed payments or low CSAT right before renewal.
-
-I recently built a 15-query SQL + Power BI SaaS revenue suite that surfaces **active MRR, cohort retention, payment leakage, and an active churn-risk watchlist** automatically.
-
-Happy to send over the SQL/BI blueprint if your team is building out internal reporting right now.
+If your team is organizing internal reporting right now, happy to send the link over.
 
 Best,
 Sathishkumar S

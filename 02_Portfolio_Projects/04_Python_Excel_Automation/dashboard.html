@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python &amp; Excel Automation Inspector</title>
+  <style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif; background: #fafaf9; color: #09090b; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  .num { font-variant-numeric: tabular-nums; }
+  .topbar { background: #ffffff; border-bottom: 1px solid #e4e4e7; padding: 16px 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; position: sticky; top: 0; z-index: 30; }
+  .topbar h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.015em; }
+  .topbar p { margin: 2px 0 0; color: #52525b; font-size: 0.85rem; }
+  .nav-actions { display: flex; gap: 14px; align-items: center; font-size: 0.86rem; font-weight: 600; }
+  .nav-actions a { text-decoration: none; color: #115e59; }
+  .nav-actions a:hover { text-decoration: underline; }
+  .container { max-width: 1140px; margin: 24px auto; padding: 0 24px 48px; }
+  .slicer-bar { background: #ffffff; border: 1px solid #e4e4e7; border-radius: 8px; padding: 12px 16px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .slicer-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .slicer-group label { font-size: 0.8rem; font-weight: 600; color: #52525b; text-transform: uppercase; letter-spacing: 0.05em; }
+  select, input[type="search"] { padding: 7px 11px; border: 1px solid #d4d4d8; border-radius: 6px; font-size: 0.86rem; background: #fafaf9; color: #09090b; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 18px; }
+  .kpi { background: #ffffff; border: 1px solid #e4e4e7; border-radius: 8px; padding: 16px 18px; }
+  .kpi-title { font-size: 0.74rem; color: #71717a; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+  .kpi-val { font-size: 1.55rem; font-weight: 700; color: #09090b; margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
+  .kpi-sub { font-size: 0.8rem; color: #52525b; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 18px; margin-bottom: 18px; }
+  .panel { background: #ffffff; border: 1px solid #e4e4e7; border-radius: 8px; padding: 20px; margin-bottom: 18px; }
+  .panel h2 { margin: 0 0 14px; font-size: 0.96rem; font-weight: 600; color: #09090b; border-bottom: 1px solid #f4f4f5; padding-bottom: 8px; }
+  .bar-row { margin-bottom: 11px; }
+  .bar-label { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 4px; gap: 8px; }
+  .bar-val { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar-val small { font-weight: 400; color: #71717a; }
+  .bar-track { height: 8px; background: #f4f4f5; border-radius: 4px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; transition: width 0.25s ease; }
+  .trend-svg { width: 100%; height: auto; display: block; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+  th { background: #f4f4f5; text-align: left; padding: 9px 10px; border-bottom: 1px solid #d4d4d8; font-weight: 600; cursor: pointer; user-select: none; }
+  th:hover { background: #e4e4e7; }
+  td { padding: 8px 10px; border-bottom: 1px solid #f4f4f5; }
+  tr:hover td { background: #fafaf9; }
+  .note-strip { font-size: 0.82rem; color: #52525b; background: #f4f4f5; border-left: 3px solid #0f766e; padding: 10px 14px; border-radius: 4px; margin-bottom: 18px; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Python &amp; Excel Automation Inspector</h1>
+      <p>Project 04 · Automated Data Cleaning, Hygiene Audit &amp; Excel Workbook Generator</p>
+    </div>
+    <div class="nav-actions">
+      <a href="../../index.html">&larr; Portfolio Home</a>
+      <a href="./README.md">Documentation &amp; Methodology</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="note-strip">Inspect how the Python pipeline isolates duplicate IDs, bad dates, and invalid quantities into Exceptions_Log while preserving clean output.</div>
+
+    <div class="slicer-bar">
+      <div class="slicer-group">
+        <label for="dimFilter">Exception Reason</label>
+        <select id="dimFilter" onchange="renderAll()"><option value="ALL">All</option><option value="Duplicate Order ID">Duplicate Order ID</option><option value="Invalid Order Date">Invalid Order Date</option><option value="Invalid or Missing Qty">Invalid or Missing Qty</option></select>
+      </div>
+      <div class="slicer-group">
+        <label for="tblSearch">Search</label>
+        <input type="search" id="tblSearch" placeholder="Filter table..." oninput="renderTableOnly()" />
+      </div>
+    </div>
+
+    <div class="kpis" id="kpiStrip"></div>
+    
+    <div class="grid-2">
+      <div class="panel"><h2>Exceptions Caught by Validation Rule</h2><div id="chartExc"></div></div>
+      <div class="panel"><h2>Sample Clean Standardized Output (First 12 Rows)</h2>
+        <div style="overflow-x:auto;"><table><thead><tr><th>Order ID</th><th>ISO Date</th><th>Country</th><th>Qty</th><th>Net ($)</th><th>Status</th></tr></thead>
+        <tbody id="cleanSampleBody"></tbody></table></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Detailed Breakdown (Click any column header to sort)</h2>
+      <div style="overflow-x:auto;">
+        <table id="dataTbl">
+          <thead id="tblHead"></thead>
+          <tbody id="tblBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const DATA = {"clean_count": 312, "paid_orders": 164, "paid_rev": 66726.75, "clean_sample": [["INV-1243", "2026-03-17", "Australia", "Automation Pack", 3, 720.0, "Paid"], ["INV-1244", "2026-03-14", "India", "Executive Support", 1, 315.0, "Paid"], ["INV-1246", "2026-06-02", "Singapore", "Cloud Analytics Seat", 1, 120.0, "Pending"], ["INV-1247", "2026-05-15", "Australia", "Executive Support", 1, 315.0, "Refunded"], ["INV-1248", "2026-03-14", "India", "Automation Pack", 1, 228.0, "Paid"], ["INV-1249", "2026-05-12", "India", "BI Connector Pro", 1, 72.25, "Paid"], ["INV-1250", "2026-09-20", "Singapore", "Cloud Analytics Seat", 1, 114.0, "Paid"], ["INV-1251", "2026-09-08", "India", "BI Connector Pro", 3, 216.75, "Paid"], ["INV-1252", "2026-10-15", "India", "Automation Pack", 3, 720.0, "Cancelled"], ["INV-1253", "2026-05-16", "India", "BI Connector Pro", 1, 85.0, "Pending"], ["INV-1254", "2026-10-06", "Australia", "Automation Pack", 2, 480.0, "Pending"], ["INV-1255", "2026-06-03", "Australia", "BI Connector Pro", 2, 170.0, "Paid"], ["INV-1256", "2026-01-06", "India", "BI Connector Pro", 2, 170.0, "Pending"], ["INV-1257", "2026-07-26", "Australia", "Executive Support", 1, 350.0, "Paid"], ["INV-1258", "2026-06-17", "India", "Executive Support", 1, 332.5, "Cancelled"], ["INV-1259", "2026-08-28", "Singapore", "Executive Support", 1, 297.5, "Paid"], ["INV-1260", "2026-01-08", "Australia", "Executive Support", 1, 350.0, "Refunded"], ["INV-1261", "2026-10-15", "India", "BI Connector Pro", 2, 161.5, "Paid"], ["INV-1262", "2026-09-20", "Australia", "Cloud Analytics Seat", 1, 120.0, "Paid"], ["INV-1263", "2026-10-25", "Singapore", "Automation Pack", 2, 408.0, "Paid"], ["INV-1264", "2026-03-14", "Australia", "Cloud Analytics Seat", 2, 228.0, "Cancelled"], ["INV-1265", "2026-11-21", "India", "Automation Pack", 1, 228.0, "Pending"], ["INV-1266", "2026-07-10", "India", "BI Connector Pro", 1, 85.0, "Paid"], ["INV-1267", "2026-08-02", "India", "Automation Pack", 1, 204.0, "Paid"], ["INV-1269", "2026-08-09", "India", "Automation Pack", 1, 228.0, "Paid"], ["INV-1270", "2026-10-23", "Australia", "Cloud Analytics Seat", 1, 108.0, "Paid"], ["INV-1271", "2026-04-04", "Australia", "Automation Pack", 2, 408.0, "Pending"], ["INV-1274", "2026-10-05", "Australia", "Executive Support", 3, 1050.0, "Paid"], ["INV-1277", "2026-05-27", "India", "BI Connector Pro", 1, 80.75, "Cancelled"], ["INV-1278", "2026-09-13", "India", "Automation Pack", 1, 228.0, "Paid"], ["INV-1279", "2026-11-04", "India", "BI Connector Pro", 2, 153.0, "Paid"], ["INV-1280", "2026-07-08", "India", "Automation Pack", 5, 1140.0, "Paid"], ["INV-1281", "2026-07-27", "Australia", "BI Connector Pro", 2, 170.0, "Paid"], ["INV-1282", "2026-03-23", "India", "Automation Pack", 1, 228.0, "Pending"], ["INV-1283", "2026-05-22", "India", "Automation Pack", 5, 1020.0, "Paid"], ["INV-1284", "2026-08-08", "Australia", "Automation Pack", 5, 1080.0, "Paid"], ["INV-1286", "2026-11-13", "India", "Executive Support", 1, 350.0, "Pending"], ["INV-1287", "2026-01-21", "Australia", "BI Connector Pro", 2, 170.0, "Cancelled"], ["INV-1288", "2026-05-22", "India", "Executive Support", 1, 350.0, "Paid"], ["INV-1289", "2026-02-19", "Singapore", "Cloud Analytics Seat", 2, 204.0, "Paid"]], "exceptions": [["INV-1244", "2026-03-14", "India", "1", "USD 350.00", "apac_sales.csv", "Duplicate Order ID"], ["INV-1245", "05-17-2026", "Singapore", "", "USD 240.00", "apac_sales.csv", "Invalid or Missing Qty"], ["INV-1268", "10-01-2026", "India", "-1", "120.00", "apac_sales.csv", "Invalid or Missing Qty"], ["INV-1270", "23/10/2026", "Australia", "1", "$120.00", "apac_sales.csv", "Duplicate Order ID"], ["INV-1272", "2026-02-11", "India", "-1", "240.00", "apac_sales.csv", "Invalid or Missing Qty"], ["INV-1273", "2026-04-18", "India", "", "240.00", "apac_sales.csv", "Invalid or Missing Qty"], ["INV-1275", "16/05/2026", "India", "", "85.00", "apac_sales.csv", "Invalid or Missing Qty"], ["INV-1276", "09-11-2026", "India", "-1", "85.00", "apac_sales.csv", "Invalid or Missing Qty"], ["INV-1280", "2026-07-08", "India", "5", "$240.00", "apac_sales.csv", "Duplicate Order ID"], ["INV-1281", "2026-07-27", "Australia", "2", "85.00", "apac_sales.csv", "Duplicate Order ID"], ["INV-1283", "22/05/2026", "India", "5", "240.00", "apac_sales.csv", "Duplicate Order ID"], ["INV-1285", "24/08/2026", "India", "", "USD 85.00", "apac_sales.csv", "Invalid or Missing Qty"], ["INV-1287", "2026-01-21", "Australia", "2", "$85.00", "apac_sales.csv", "Duplicate Order ID"], ["INV-1293", "10/10/2026", "Singapore", "-1", "$240.00", "apac_sales.csv", "Invalid or Missing Qty"], ["INV-1299", "2026-09-04", "India", "", "USD 120.00", "apac_sales.csv", "Invalid or Missing Qty"], ["INV-1306", "02-01-2026", "Australia", "", "350.00", "apac_sales.csv", "Invalid or Missing Qty"], ["INV-1306", "02-01-2026", "Australia", "", "350.00", "apac_sales.csv", "Invalid or Missing Qty"], ["INV-1319", "22/01/2026", "India", "1", "$240.00", "apac_sales.csv", "Duplicate Order ID"], ["INV-1325", "2026-06-05", "India", "", "$240.00", "apac_sales.csv", "Invalid or Missing Qty"], ["INV-1326", "2026-10-26", "India", "", "350.00", "apac_sales.csv", "Invalid or Missing Qty"], ["INV-1333", "07-26-2026", "Australia", "1", "USD 350.00", "apac_sales.csv", "Duplicate Order ID"], ["INV-1335", "03-03-2026", "India", "-1", "USD 120.00", "apac_sales.csv", "Invalid or Missing Qty"], ["INV-1340", "2026-11-28", "India", "-1", "350.00", "apac_sales.csv", "Invalid or Missing Qty"], ["INV-1341", "2026-05-28", "India", "-1", "$350.00", "apac_sales.csv", "Invalid or Missing Qty"], ["INV-1347", "05-13-2026", "India", "-1", "240.00", "apac_sales.csv", "Invalid or Missing Qty"], ["INV-1350", "2026-05-23", "India", "5", "USD 240.00", "apac_sales.csv", "Duplicate Order ID"], ["INV-1355", "21/02/2026", "India", "-1", "120.00", "apac_sales.csv", "Invalid or Missing Qty"], ["INV-1363", "2026-99-99", "India", "2", "$240.00", "apac_sales.csv", "Invalid Order Date"], ["INV-1126", "04-02-2026", "UK", "", "350.00", "europe_sales.csv", "Invalid or Missing Qty"], ["INV-1133", "02-13-2026", "Germany", "2", "120.00", "europe_sales.csv", "Duplicate Order ID"], ["INV-1135", "2026-11-21", "UK", "-1", "240.00", "europe_sales.csv", "Invalid or Missing Qty"], ["INV-1144", "2026-06-08", "France", "-1", "$350.00", "europe_sales.csv", "Invalid or Missing Qty"], ["INV-1145", "01-22-2026", "Germany", "", "$85.00", "europe_sales.csv", "Invalid or Missing Qty"], ["INV-1149", "24/08/2026", "UK", "", "350.00", "europe_sales.csv", "Invalid or Missing Qty"], ["INV-1150", "01-03-2026", "UK", "", "$85.00", "europe_sales.csv", "Invalid or Missing Qty"], ["INV-1152", "2026-05-05", "UK", "-1", "120.00", "europe_sales.csv", "Invalid or Missing Qty"], ["INV-1157", "2026-08-04", "France", "1", "85.00", "europe_sales.csv", "Duplicate Order ID"], ["INV-1160", "2026-05-18", "UK", "5", "120.00", "europe_sales.csv", "Duplicate Order ID"], ["INV-1166", "06-14-2026", "Germany", "", "$85.00", "europe_sales.csv", "Invalid or Missing Qty"], ["INV-1172", "2026-05-11", "UK", "2", "350.00", "europe_sales.csv", "Duplicate Order ID"], ["INV-1173", "15/01/2026", "UK", "", "USD 85.00", "europe_sales.csv", "Invalid or Missing Qty"], ["INV-1182", "2026-09-23", "France", "1", "350.00", "europe_sales.csv", "Duplicate Order ID"], ["INV-1185", "07-18-2026", "Germany", "", "240.00", "europe_sales.csv", "Invalid or Missing Qty"], ["INV-1202", "01-19-2026", "UK", "", "USD 350.00", "europe_sales.csv", "Invalid or Missing Qty"], ["INV-1203", "03-08-2026", "UK", "-1", "350.00", "europe_sales.csv", "Invalid or Missing Qty"], ["INV-1207", "07-16-2026", "UK", "1", "USD 120.00", "europe_sales.csv", "Duplicate Order ID"], ["INV-1211", "2026-10-07", "Germany", "", "$85.00", "europe_sales.csv", "Invalid or Missing Qty"], ["INV-1221", "2026-08-03", "France", "-1", "USD 85.00", "europe_sales.csv", "Invalid or Missing Qty"], ["INV-1225", "2026-05-01", "UK", "-1", "240.00", "europe_sales.csv", "Invalid or Missing Qty"], ["INV-1229", "25/05/2026", "UK", "-1", "$350.00", "europe_sales.csv", "Invalid or Missing Qty"], ["INV-1231", "08-12-2026", "Germany", "-1", "120.00", "europe_sales.csv", "Invalid or Missing Qty"], ["INV-1231", "08-12-2026", "Germany", "-1", "120.00", "europe_sales.csv", "Invalid or Missing Qty"], ["INV-1234", "2026-08-08", "France", "3", "USD 85.00", "europe_sales.csv", "Duplicate Order ID"], ["INV-1235", "16/05/2026", "Germany", "-1", "240.00", "europe_sales.csv", "Invalid or Missing Qty"], ["INV-1236", "2026-09-16", "Germany", "2", "$350.00", "europe_sales.csv", "Duplicate Order ID"], ["INV-1240", "23/03/2026", "France", "-1", "240.00", "europe_sales.csv", "Invalid or Missing Qty"], ["INV-1242", "2026-99-99", "UK", "2", "$240.00", "europe_sales.csv", "Invalid Order Date"], ["INV-1005", "02-04-2026", "Canada", "", "120.00", "north_america_sales.csv", "Invalid or Missing Qty"], ["INV-1016", "25/04/2026", "USA", "-1", "350.00", "north_america_sales.csv", "Invalid or Missing Qty"], ["INV-1020", "01-15-2026", "Canada", "2", "350.00", "north_america_sales.csv", "Duplicate Order ID"], ["INV-1032", "2026-07-08", "USA", "1", "350.00", "north_america_sales.csv", "Duplicate Order ID"], ["INV-1037", "09-11-2026", "USA", "", "240.00", "north_america_sales.csv", "Invalid or Missing Qty"], ["INV-1037", "09-11-2026", "USA", "", "240.00", "north_america_sales.csv", "Invalid or Missing Qty"], ["INV-1041", "2026-08-17", "USA", "", "USD 350.00", "north_america_sales.csv", "Invalid or Missing Qty"], ["INV-1042", "2026-06-15", "USA", "", "85.00", "north_america_sales.csv", "Invalid or Missing Qty"], ["INV-1046", "2026-10-15", "USA", "1", "USD 350.00", "north_america_sales.csv", "Duplicate Order ID"], ["INV-1048", "23/02/2026", "Canada", "1", "350.00", "north_america_sales.csv", "Duplicate Order ID"], ["INV-1050", "10-17-2026", "Canada", "-1", "USD 85.00", "north_america_sales.csv", "Invalid or Missing Qty"], ["INV-1050", "10-17-2026", "Canada", "-1", "USD 85.00", "north_america_sales.csv", "Invalid or Missing Qty"], ["INV-1053", "2026-09-20", "USA", "1", "USD 240.00", "north_america_sales.csv", "Duplicate Order ID"], ["INV-1063", "07-04-2026", "Canada", "3", "$120.00", "north_america_sales.csv", "Duplicate Order ID"], ["INV-1067", "11/08/2026", "USA", "-1", "USD 350.00", "north_america_sales.csv", "Invalid or Missing Qty"], ["INV-1071", "02/07/2026", "USA", "-1", "$240.00", "north_america_sales.csv", "Invalid or Missing Qty"], ["INV-1079", "17/05/2026", "Canada", "", "85.00", "north_america_sales.csv", "Invalid or Missing Qty"], ["INV-1081", "10-12-2026", "Canada", "2", "USD 350.00", "north_america_sales.csv", "Duplicate Order ID"], ["INV-1082", "11-26-2026", "Canada", "3", "USD 240.00", "north_america_sales.csv", "Duplicate Order ID"], ["INV-1085", "27/06/2026", "Canada", "", "USD 240.00", "north_america_sales.csv", "Invalid or Missing Qty"], ["INV-1086", "09/02/2026", "USA", "-1", "$240.00", "north_america_sales.csv", "Invalid or Missing Qty"], ["INV-1091", "10-01-2026", "USA", "", "$120.00", "north_america_sales.csv", "Invalid or Missing Qty"], ["INV-1101", "09/05/2026", "USA", "5", "120.00", "north_america_sales.csv", "Duplicate Order ID"], ["INV-1108", "2026-05-12", "USA", "2", "$120.00", "north_america_sales.csv", "Duplicate Order ID"], ["INV-1117", "2026-01-05", "USA", "1", "USD 350.00", "north_america_sales.csv", "Duplicate Order ID"], ["INV-1120", "10-05-2026", "Canada", "1", "120.00", "north_america_sales.csv", "Duplicate Order ID"], ["INV-1121", "2026-99-99", "USA", "2", "$240.00", "north_america_sales.csv", "Invalid Order Date"]]};
+    let sortCol = -1;
+    let sortAsc = true;
+
+    function esc(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    function drawBars(elId, items, fmtFn, color) {
+      const el = document.getElementById(elId);
+      if (!items.length) { el.innerHTML = '<p style="color:#71717a;font-size:0.86rem;">No rows in selection.</p>'; return; }
+      const mx = Math.max(...items.map(x => x.val)) || 1;
+      el.innerHTML = items.map(it => {
+        const pct = Math.max(2, (it.val / mx) * 100).toFixed(1);
+        return `<div class="bar-row">
+          <div class="bar-label"><span>${esc(it.label)}</span><span class="bar-val">${esc(fmtFn(it.val))} <small>${esc(it.sub || '')}</small></span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${color};"></div></div>
+        </div>`;
+      }).join('');
+    }
+
+    function sortBy(idx) {
+      if (sortCol === idx) sortAsc = !sortAsc;
+      else { sortCol = idx; sortAsc = false; }
+      renderTableOnly();
+    }
+
+    
+    let currentRows = [];
+    function renderAll() {
+      const reason = document.getElementById('dimFilter').value;
+      const excAll = DATA.exceptions;
+      const excSub = reason === 'ALL' ? excAll : excAll.filter(r => r[6] === reason);
+      const rawTotal = DATA.clean_count + excAll.length;
+
+      document.getElementById('kpiStrip').innerHTML = [
+        ['Raw Rows Ingested', rawTotal.toLocaleString(), '3 regional CSV files'],
+        ['Clean Standardized Rows', DATA.clean_count.toLocaleString(), 'ISO dates & numeric prices'],
+        ['Exceptions Isolated', excAll.length.toLocaleString(), 'Logged instead of silent drop'],
+        ['Paid Net Revenue', '$' + DATA.paid_rev.toLocaleString(undefined,{minimumFractionDigits:2}), DATA.paid_orders + ' paid orders']
+      ].map(([t,v,s]) => `<div class="kpi"><div class="kpi-title">${t}</div><div class="kpi-val">${v}</div><div class="kpi-sub">${s}</div></div>`).join('');
+
+      const byR = {};
+      excAll.forEach(r => { byR[r[6]] = (byR[r[6]]||0) + 1; });
+      drawBars('chartExc', Object.entries(byR).map(([k,v]) => ({label:k, val:v})).sort((a,b)=>b.val-a.val), v => v + ' rows', '#b45309');
+
+      document.getElementById('cleanSampleBody').innerHTML = DATA.clean_sample.slice(0,10).map(r =>
+        `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${r[4]}</td><td>$${r[5].toFixed(2)}</td><td>${esc(r[6])}</td></tr>`
+      ).join('');
+
+      currentRows = excSub;
+      renderTableOnly();
+    }
+    function renderTableOnly() {
+      const headers = ['Order ID','Raw Date','Country','Raw Qty','Raw Price','Source File','Exception Reason'];
+      document.getElementById('tblHead').innerHTML = '<tr>' + headers.map((h,i) => `<th onclick="sortBy(${i})">${h}</th>`).join('') + '</tr>';
+      const q = document.getElementById('tblSearch').value.toLowerCase();
+      let rows = currentRows.filter(r => r.join(' ').toLowerCase().includes(q));
+      if (sortCol >= 0) {
+        rows = [...rows].sort((a,b) => sortAsc ? String(a[sortCol]).localeCompare(b[sortCol]) : String(b[sortCol]).localeCompare(a[sortCol]));
+      }
+      document.getElementById('tblBody').innerHTML = rows.map(r => '<tr>' + r.map(c => `<td>${esc(c)}</td>`).join('') + '</tr>').join('');
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
