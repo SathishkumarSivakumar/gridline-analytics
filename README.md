@@ -1,4 +1,4 @@
-# Kaveri Analytics Studio — Freelance BI & Automation HQ
+# Gridline Analytics — Freelance BI & Automation HQ
 
 **Owner:** Sathishkumar S (Chennai, India)  
 **Core Stack:** Power BI, Python (Pandas, NumPy, OpenPyXL), SQL, Advanced Excel  

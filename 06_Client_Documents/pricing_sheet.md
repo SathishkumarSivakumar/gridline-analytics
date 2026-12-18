@@ -1,4 +1,4 @@
-# Service Rate Card (Kaveri Analytics Studio)
+# Service Rate Card (Gridline Analytics)
 
 **Capabilities:** Power BI Dashboards, Python & Excel Automation, SQL Analytics  
 **Turnaround:** 2 to 10 Business Days | **Location:** Chennai, India (IST, overlapping UAE, UK & US mornings)

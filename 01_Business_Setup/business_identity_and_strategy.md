@@ -1,7 +1,7 @@
 # Business Identity & Freelance Strategy
 
-**Brand Name:** Kaveri Analytics Studio *(or operate under your own name: **Sathishkumar S — Data & BI Automation**)*  
-> **Recommendation:** Use your personal name (**Sathishkumar S**) on Upwork, Fiverr, and LinkedIn to build immediate trust as a solo specialist, and use **Kaveri Analytics Studio** on proposals, invoices, and your portfolio website header.
+**Brand Name:** Gridline Analytics *(or operate under your own name: **Sathishkumar S — Data & BI Automation**)*  
+> **Recommendation:** Use your personal name (**Sathishkumar S**) on Upwork, Fiverr, and LinkedIn to build immediate trust as a solo specialist, and use **Gridline Analytics** on proposals, invoices, and your portfolio website header.
 
 **Tagline:** *Turn messy spreadsheets into automated Excel reports & interactive Power BI dashboards.*  
 **Location:** Chennai, India (IST / UTC+5:30 — overlaps smoothly with UAE, Singapore, UK/EU mornings, and US East Coast mornings/early afternoons).  

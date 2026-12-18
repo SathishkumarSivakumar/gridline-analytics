@@ -19,7 +19,7 @@ Happy to send the live link if you want to take a quick look.
 
 Best,
 Sathishkumar S
-Kaveri Analytics Studio | Chennai
+Gridline Analytics | Chennai
 
 ---
 

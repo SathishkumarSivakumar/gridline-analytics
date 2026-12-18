@@ -28,7 +28,7 @@ Based in Chennai, working comfortably across IST, UAE, UK, and US morning hours.
 ## 2. Instagram Bio
 
 **Name:** `Sathish | Power BI & Python`  
-**Handle Ideas:** `@sathish.bi.studio` / `@kaveri.analytics`  
+**Handle Ideas:** `@sathish.bi.studio` / `@gridline.analytics`  
 **Bio:**
 ```
 Power BI dashboards & Python Excel automation

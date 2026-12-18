@@ -1,7 +1,7 @@
 # Project Scope & Commercial Proposal
 
 **Prepared For:** [Client Name / Company Name]  
-**Prepared By:** Sathishkumar S (Kaveri Analytics Studio, Chennai)  
+**Prepared By:** Sathishkumar S (Gridline Analytics, Chennai)  
 **Date:** [YYYY-MM-DD]  
 **Proposal Validity:** 14 days  
 

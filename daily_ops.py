@@ -1,5 +1,5 @@
 """
-Daily Command Center for Kaveri Analytics Studio (Zero-Cost Python CLI)
+Daily Command Center for Gridline Analytics (Zero-Cost Python CLI)
 Run: python daily_ops.py --status
      python daily_ops.py --prospects
      python daily_ops.py --invoice "Acme Store" "BI Growth Dashboard" "12000" "INR"
@@ -51,7 +51,7 @@ def generate_invoice(client: str, service: str, amount: str, currency: str):
 .hdr{{display:flex;justify-content:space-between;border-bottom:2px solid #1e40af;padding-bottom:14px;margin-bottom:20px}}
 table{{width:100%;border-collapse:collapse;margin:20px 0}}th{{background:#1e40af;color:#fff;text-align:left;padding:10px}}
 td{{padding:10px;border-bottom:1px solid #e2e8f0}}.r{{text-align:right}}.tot{{font-size:18px;font-weight:bold;color:#1e40af;text-align:right}}</style></head>
-<body><div class="hdr"><div><h2 style="margin:0;color:#1e40af">INVOICE</h2><div>Sathishkumar S — Kaveri Analytics Studio</div><div>Chennai, India</div></div>
+<body><div class="hdr"><div><h2 style="margin:0;color:#1e40af">INVOICE</h2><div>Sathishkumar S — Gridline Analytics</div><div>Chennai, India</div></div>
 <div class="r"><div><strong>Invoice:</strong> {inv_num}</div><div><strong>Date:</strong> {today.isoformat()}</div><div><strong>Due:</strong> {due.isoformat()}</div></div></div>
 <p><strong>Billed To:</strong> {escape(client)}</p>
 <table><thead><tr><th>Service</th><th class="r">Amount ({escape(currency.upper())})</th></tr></thead>
